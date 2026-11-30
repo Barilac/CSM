@@ -1,41 +1,115 @@
 <resources>
     <string name="app_name">Czech Soil Map</string>
     <string name="navigation_drawer_open">Otevři navigaci</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="navigation_drawer_close">Zavři navigaci</string>
     <string name="nav_header_title">Půdní mapa České republiky</string>
     <string name="nav_header_subtitle">janovskym@email.cz</string>
-    <string name="nav_header_desc">Navigation header</string>
+    <string name="nav_header_desc">Hlavička navigace</string>
     <string name="action_settings">Nastavení</string>
 
     <string name="menu_map">Mapa</string>
     <string name="menu_soillist">Seznam půd</string>
     <string name="menu_license">Licence</string>
+    <string name="menu_datasources">Datové zdroje</string>
+    <string name="menu_privacy">Ochrana soukromí</string>
+    <string name="menu_about">O aplikaci</string>
 
-    <string name="license_text">MIT License
+    <string name="license_text">LICENCE SOFTWARU (MIT)
 
-Copyright (c) 2023 Roman and Martin Janovský
+Copyright (c) 2020-2026 Roman a Martin Janovský
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Tímto se bezplatně udeluje povolení každé osobe, která získá kopii tohoto softwaru a souvisejících souboru dokumentace ("Software"), používat Software bez omezení, vcetne práv na užívání, kopírování, úpravy, slucování, publikování, distribuci, poskytování podlicencí a/nebo prodej kopií Softwaru.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Výše uvedené oznámení o autorských právech a toto svolení musí být zahrnuty ve všech kopiích nebo podstatných cástech Softwaru.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-        \n
+SOFTWARE JE POSKYTOVÁN "TAK JAK JE", BEZ ZÁRUKY JAKÉHOKOLI DRUHU. AUTOŘI ANI DRŽITELÉ AUTORSKÝCH PRÁV NENESOU ODPOVĚDNOST ZA ŽÁDNÉ NÁROKY, ŠKODY ANI JINÉ ZÁVAZKY.
+
+--------------------------------------------------
+KNIHOVNY TŘETÍCH STRAN
+
+• Leaflet 1.9.4 (BSD-2-Clause)
+Copyright (c) 2010-2023 Volodymyr Agafonkin. Všechna práva vyhrazena.
+
+• AndroidX &amp; Material Components (Apache License 2.0)
+Copyright (C) The Android Open Source Project.
     </string>
-    <string name="menu_acknowledgment">Poděkování</string>
-    <string name="acknowledgment_text">Tato aplikace byla vytvořena na Ústavu pro archeologii, Filozofická fakulta, Univerzita Karlova.</string>
-    <string name="search_soil_hint">Hledat půdní typ…</string>
 
+    <string name="menu_acknowledgment">O aplikaci a autorech</string>
+    <string name="acknowledgment_text">Půdní mapa ČR je otevřená terénní aplikace pro prohlížení a terénní dokumentaci půdních, geologických a výškových dat v ČR.\n\nAplikaci vyvíjejí Roman a Martin Janovský.\n\nVeřejné vydání připraveno pro Human Earth Lab (https://humanearthlab.eu/).\n\nZdrojový kód softwaru: https://github.com/Barilac/CSM</string>
+
+    <string name="datasources_text">REGISTROVANÉ MAPOVÉ ZDROJE DATA
+
+1. OpenStreetMap (OSM)
+   • Poskytovatel: Přispěvatelé OpenStreetMap
+   • Licence: Open Data Commons Open Database License (ODbL 1.0)
+   • Použití: Základní mapové dlaždice s viditelnou citací.
+
+2. Letecké snímky (Ortofoto ČR)
+   • Poskytovatel: Zeměměřický úřad (ČÚZK)
+   • Licence: Creative Commons Uveďte původ 4.0 International (CC BY 4.0)
+   • Použití: Podkladová ortofotomapa.
+
+3. Výškový model DMR 5G
+   • Poskytovatel: Zeměměřický úřad (ČÚZK)
+   • Licence: Creative Commons Uveďte původ 4.0 International (CC BY 4.0)
+   • Použití: Stínování, sklonitost a terénní profil (výškový systém Bpv).
+
+4. Půdní typy 1:50 000 (TKSP &amp; WRB 2022)
+   • Poskytovatel: Česká geologická služba (ČGS)
+   • Licence: Veřejná mapová služba ČGS pro prohlížení a bodové dotazy.
+
+5. Geologická mapa GEOČR50
+   • Poskytovatel: Česká geologická služba (ČGS)
+   • Licence: Veřejná mapová služba ČGS pro prohlížení a bodové dotazy.
+    </string>
+
+    <string name="privacy_text">ZÁSADY OCHRANY OSOBNÍCH ÚDAJŮ A SOUKROMÍ
+
+1. Správce a kontakt
+   • Aplikace: Czech Soil Map (csm.czechsoilmap)
+   • Autoři: Roman a Martin Janovský (janovskym@email.cz)
+   • Distribuce: Human Earth Lab (https://humanearthlab.eu/)
+
+2. Lokální ukládání dat
+   • Všechny vaše terénní záznamy, vzorky, půdní horizonty, transektové trasy a fotografie se ukládají výhradně lokálně ve vašem zařízení (IndexedDB / localStorage).
+   • Žádná terénní data ani fotografie se neodesílají na externí servery ani se nezpracovávají žádnou analytikou.
+
+3. Použití polohy (GPS)
+   • Polohová oprávnění slouží výhradně k zobrazení vaší aktuální polohy v mapě a k zaznamenávání terénního transektu na váš pokyn.
+
+4. Síťové požadavky a mapové služby
+   • Při načítání mapových vrstev se zařízení připojuje přímo k oficiálním poskytovatelům map (OpenStreetMap, ČÚZK, ČGS).
+   • Zařízení zasílá standardní HTTP hlavičky (User-Agent: CzechSoilMap/0.5).
+
+5. Žádné reklamy ani sledování
+   • Aplikace neobsahuje žádné reklamy, sledovací kódy ani analytické nástroje.
+    </string>
+
+    <string name="search_soil_hint">Hledat půdní typ…</string>
+    <string name="file_saved">Soubor uložen: %1$s</string>
+    <string name="file_save_error">Chyba při ukládání: %1$s</string>
+    <string name="soil_icon_desc">Ikona půdního profilu</string>
+
+    <!-- Map FAB overlay & Legend -->
+    <string name="fab_layers_desc">Vrstvy</string>
+    <string name="fab_location_desc">Moje poloha</string>
+    <string name="fab_legend_desc">Legenda půd</string>
+    <string name="fab_compare_desc">Srovnání vrstev</string>
+    <string name="fab_records_desc">Záznamy</string>
+
+    <string name="legend_title">Legenda půdních typů (TKSP)</string>
+    <string name="legend_kambi">Kambizemě (Cambisols) – Hnědé půdy vrchohatin a pahorkatin</string>
+    <string name="legend_cerno">Černozemě (Chernozems) – Úrodné tmavé nížinné půdy</string>
+    <string name="legend_wet">Gleje a Nivní půdy – Zamokřené půdy kolem řek a údolí</string>
+    <string name="legend_podzol">Podzoly – Kyselé horské a lesní půdy</string>
+    <string name="legend_calc">Rendziny a Pararendziny – Vápnité a jílovité půdy</string>
+    <string name="legend_antropo">Antropogenní půdy – Lidskou činností vytvořené půdy</string>
+
+    <!-- Soil Profile Detail -->
+    <string name="btn_show_on_map">Zobrazit na mapě</string>
+    <string name="horizon_profile_title">Grafický profil půdního horizontu</string>
+    <string name="horizon_o">O – Organický nadložní horizont (0–5 cm)</string>
+    <string name="horizon_a">A – Humusový horizont (5–25 cm)</string>
+    <string name="horizon_b">B – Kambrický / Diagnostický horizont (25–65 cm)</string>
+    <string name="horizon_c">C – Mateční hornina / Substrát (&gt;65 cm)</string>
 </resources>

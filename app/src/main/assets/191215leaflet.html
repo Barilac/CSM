@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#f7f8f6"><title>Soil Map Field | Czech Republic</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" onerror="this.onerror=null;this.removeAttribute('integrity');this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
+    <link rel="stylesheet" href="leaflet.css">
     <link rel="stylesheet" href="soil_profile.css">
     <style>
         :root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#20302f;--line:#dbe3e1;--accent:#126b59;--mute:#53645f;--paper:#fff;--sand:#f1f5f3}
@@ -45,12 +45,9 @@
     <div class="frow"><label for="base" id="l_baseLabel">Base map</label><select id="base"><option value="osm">OpenStreetMap</option><option value="ortho" id="l_orthoOpt">ČÚZK aerial imagery</option></select></div>
     <label class="check"><input type="checkbox" id="soilOn" checked><span id="l_soilOnLabel">ČGS soils, TKSP 1:50,000</span></label>
     <label class="check"><input type="checkbox" id="geolOn"><span id="l_geolOnLabel">ČGS geological map 1:50,000</span></label>
-    <label class="check"><input type="checkbox" id="archiveOn"><span id="l_archiveOnLabel">ČGS archival soil maps (scans)</span></label>
-    <div class="frow"><label for="kpp">KPP 1961–1970</label><select id="kpp"><option value="" id="l_kppOff">Off</option><option value="pudni_typ_rastr" id="l_kppType">Historical soil type</option><option value="substrat_rastr" id="l_kppSub">Parent material</option><option value="hloubka_rastr" id="l_kppDepth">Soil depth</option><option value="zrnitost_ornice" id="l_kppTex">Topsoil texture</option><option value="sondyKPP_zaklad,sondyKPP_vyber" id="l_kppPits">Soil survey pits</option><option value="a5a_data" id="l_kppA5">Scanned map 1:5,000 A</option><option value="a10a_data" id="l_kppA10">Scanned map 1:10,000 A</option></select></div>
     <div class="frow"><label for="relief" id="l_reliefLabel">ČÚZK terrain</label><select id="relief"><option value="" id="l_reliefOff">Off</option><option value="GrayscaleHillshade" id="l_reliefHill">DMR 5G: hillshade</option><option value="SlopeRGBMap" id="l_reliefSlope">DMR 5G: slope</option></select></div>
     <div class="frow"><label for="opacity" id="l_opacityLabel">Layer opacity</label><input type="range" id="opacity" min="15" max="100" value="66"></div>
-    <p class="muted tiny" id="l_kppDesc">KPP display depends on the availability of the VÚMOP service. Historical KPP uses the genetic-agronomic soil classification rather than the current TKSP. Zooming does not increase the scale or accuracy of the source data.</p>
-    <p class="tiny"><a href="https://kpp.vumop.cz/" target="_blank" rel="noopener">KPP portal</a> · <a href="https://cgs.gov.cz/mapy-a-data/webove-sluzby" target="_blank" rel="noopener">ČGS</a></p>
+    <p class="tiny"><a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a> · <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a></p>
 </section>
 
 <section class="panel" id="inspectPanel">
@@ -91,8 +88,7 @@
     <div id="recordsList"></div>
 </section>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-<script>if(!window.L){document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>')}</script>
+<script src="leaflet.js"></script>
 <script src="soil_profile_data.js"></script>
 <script src="soil_profile_component.js"></script>
 <script>
@@ -332,18 +328,30 @@
     };
 
     function detectLang() {
+        if (window.AndroidBridge && typeof window.AndroidBridge.getLanguage === 'function') {
+            try {
+                const l = window.AndroidBridge.getLanguage();
+                if (l) return l.startsWith('cs') ? 'cs' : 'en';
+            } catch(e) {}
+        }
         const q = new URLSearchParams(window.location.search);
         if (q.has('lang')) return q.get('lang') === 'cs' ? 'cs' : 'en';
-        if (window.AndroidBridge && typeof window.AndroidBridge.getLanguage === 'function') {
-            const l = window.AndroidBridge.getLanguage();
-            if (l) return l.startsWith('cs') ? 'cs' : 'en';
-        }
         return document.documentElement.lang === 'cs' ? 'cs' : 'en';
     }
 
-    const currentLang = detectLang();
-    const t = I18N[currentLang] || I18N.en;
+    let currentLang = detectLang();
+    let t = I18N[currentLang] || I18N.cs;
     document.documentElement.lang = currentLang;
+
+    window.setAppLanguage = function(lang) {
+        if (lang === 'cs' || lang === 'en') {
+            currentLang = lang;
+            t = I18N[currentLang] || I18N.cs;
+            document.documentElement.lang = currentLang;
+            applyI18n();
+            if (typeof renderInspect === 'function') renderInspect();
+        }
+    };
 
     function applyI18n() {
         const setTxt = (id, text) => { const el = $(id); if (el) el.textContent = text; };
@@ -367,21 +375,11 @@
         setTxt('l_orthoOpt', t.orthoOpt);
         setTxt('l_soilOnLabel', t.soilOnLabel);
         setTxt('l_geolOnLabel', t.geolOnLabel);
-        setTxt('l_archiveOnLabel', t.archiveOnLabel);
-        setTxt('l_kppOff', t.kppOff);
-        setTxt('l_kppType', t.kppType);
-        setTxt('l_kppSub', t.kppSub);
-        setTxt('l_kppDepth', t.kppDepth);
-        setTxt('l_kppTex', t.kppTex);
-        setTxt('l_kppPits', t.kppPits);
-        setTxt('l_kppA5', t.kppA5);
-        setTxt('l_kppA10', t.kppA10);
         setTxt('l_reliefLabel', t.reliefLabel);
         setTxt('l_reliefOff', t.reliefOff);
         setTxt('l_reliefHill', t.reliefHill);
         setTxt('l_reliefSlope', t.reliefSlope);
         setTxt('l_opacityLabel', t.opacityLabel);
-        setTxt('l_kppDesc', t.kppDesc);
 
         setTxt('l_inspectTitle', t.inspectTitle);
         setTxt('l_docTitle', t.docTitle);
@@ -425,11 +423,19 @@
         setTxt('l_recordsNotice', t.recordsNotice);
     }
 
+    const DATA_SOURCE_REGISTRY = {
+        osm: { provider: 'OpenStreetMap contributors', licence: 'ODbL 1.0', status: 'ACTIVE', url: 'https://www.openstreetmap.org/copyright' },
+        ortho: { provider: 'Zeměměřický úřad (ČÚZK)', dataset: 'Ortofoto ČR', licence: 'CC BY 4.0', status: 'ACTIVE', url: 'https://ags.cuzk.cz/opendata/' },
+        dmr5g: { provider: 'Zeměměřický úřad (ČÚZK)', dataset: 'DMR 5G', licence: 'CC BY 4.0', status: 'ACTIVE', url: 'https://ags.cuzk.cz/opendata/' },
+        cgs_soil: { provider: 'Česká geologická služba', dataset: 'Půdní typy 1:50 000', licence: 'ČGS terms', status: 'ACTIVE', url: 'https://cgs.gov.cz/copyright' },
+        cgs_geol: { provider: 'Česká geologická služba', dataset: 'GEOČR50', licence: 'ČGS terms', status: 'ACTIVE', url: 'https://cgs.gov.cz/copyright' },
+        kpp: { provider: 'VÚMOP / MZe', dataset: 'KPP 1961–1970', status: 'DISABLED_UNVERIFIED', reason: 'Unverified public distribution terms' },
+        archive_soil: { provider: 'ČGS', dataset: 'Archivní půdní mapa 1:50 000', status: 'DISABLED_UNVERIFIED', reason: 'Unverified archival raster terms' }
+    };
+
     const SOIL='https://mapy.geology.cz/arcgis/rest/services/Pudy/pudni_typy50/MapServer';
     const GEOL='https://mapy.geology.cz/arcgis/rest/services/Geologie/GEOCR50_mobil/MapServer';
-    const ARCH='https://mapy.geology.cz/arcgis/rest/services/Pudy/pudni_mapa50_rastr/MapServer';
     const DMR='https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer';
-    const KPP='https://kpp.vumop.cz/wms/kpp.php';
     const soilFields=['p1_jednot','p2_jednot','p3_jednot','p1_wrb22_sign','p1_wrb22_soilname','p2_wrb22_sign','p2_wrb22_soilname','p3_wrb22_sign','p3_wrb22_soilname','sg_txt','n_txt','index_kart_mapa'];
     const geoFields=['hor_karto','hor_typ','geneze','era','utvar','oddeleni','stupen','souvrstvi','vrstvy','soustava','oblast','region','reg_jed','mineralni_slozeni','zrnitost','mapid'];
 
@@ -439,25 +445,22 @@
     applyI18n();
 
     const map=L.map('map',{zoomControl:false,preferCanvas:true}).setView([50.073658,14.418540],12);L.control.scale({imperial:false,metric:true,position:'bottomleft'}).addTo(map);L.control.zoom({position:'bottomright'}).addTo(map);
-    const baseOSM=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
-    const baseOrtho=L.tileLayer('https://ags.cuzk.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'© ČÚZK'});
+    const baseOSM=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+    const baseOrtho=L.tileLayer('https://ags.cuzk.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'© <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a>, Ortofoto ČR (CC BY 4.0)'});
     let statusTimer=0;function notify(s,ms=3400){$('status').innerHTML='<span>'+esc(s)+'</span>';$('status').className='show';clearTimeout(statusTimer);statusTimer=setTimeout(()=>{$('status').className=''},ms)}
     baseOSM.on('tileerror',()=>notify(t.osmErr,5500));
     const spanWorld=20037508.342789244;
     function bbox3857(c){const s=spanWorld*2/Math.pow(2,c.z),minX=-spanWorld+c.x*s,maxY=spanWorld-c.y*s;return [minX,maxY-s,minX+s,maxY].join(',')}
     const EsriTiles=L.TileLayer.extend({initialize:function(service,extra,options){this._service=service;this._extra=extra||'';L.TileLayer.prototype.initialize.call(this,'',options)},getTileUrl:function(c){return this._service+'/export?bbox='+encodeURIComponent(bbox3857(c))+'&bboxSR=3857&imageSR=3857&size=256%2C256&format=png32&transparent=true&f=image'+this._extra}});
-    const SoilTiles=new EsriTiles(SOIL,'&layers=show%3A1',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© ČGS'}).addTo(map);
-    const GeolTiles=new EsriTiles(GEOL,'&layers=show%3A0%2C1%2C2',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© ČGS'});
-    const ArchTiles=new EsriTiles(ARCH,'',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© ČGS, archive'});
+    const SoilTiles=new EsriTiles(SOIL,'&layers=show%3A1',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© <a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a>, Půdní typy 1:50 000'}).addTo(map);
+    const GeolTiles=new EsriTiles(GEOL,'&layers=show%3A0%2C1%2C2',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© <a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a>, GEOČR50'});
     const DmrTiles=L.TileLayer.extend({initialize:function(fn,options){this.fn=fn;L.TileLayer.prototype.initialize.call(this,'',options)},getTileUrl:function(c){const q=new URLSearchParams({f:'image',bbox:bbox3857(c),bboxSR:'3857',imageSR:'3857',size:'256,256',format:'png32',transparent:'true',renderingRule:JSON.stringify({rasterFunction:this.fn})});return DMR+'/exportImage?'+q.toString()}});
-    let reliefLayer=null,kppLayer=null;
-    const KppTiles=L.TileLayer.extend({initialize:function(name,options){this.layerNames=name;L.TileLayer.prototype.initialize.call(this,'',options)},getTileUrl:function(c){const nw=map.unproject([c.x*256,c.y*256],c.z),se=map.unproject([(c.x+1)*256,(c.y+1)*256],c.z);const q=new URLSearchParams({SERVICE:'WMS',VERSION:'1.1.1',REQUEST:'GetMap',LAYERS:this.layerNames,STYLES:'',FORMAT:'image/png',TRANSPARENT:'TRUE',SRS:'EPSG:4326',BBOX:[nw.lng,se.lat,se.lng,nw.lat].join(','),WIDTH:'256',HEIGHT:'256'});return KPP+'?'+q.toString()}});
-    function layerOn(el,layer){if(el.checked){if(!map.hasLayer(layer))layer.addTo(map)}else if(map.hasLayer(layer))map.removeLayer(layer)}
+    let reliefLayer=null;
+    function layerOn(el,layer){if(el&&el.checked){if(!map.hasLayer(layer))layer.addTo(map)}else if(layer&&map.hasLayer(layer))map.removeLayer(layer)}
     $('base').onchange=()=>{if($('base').value==='ortho'){map.removeLayer(baseOSM);baseOrtho.addTo(map)}else{map.removeLayer(baseOrtho);baseOSM.addTo(map)}};
-    $('soilOn').onchange=()=>layerOn($('soilOn'),SoilTiles);$('geolOn').onchange=()=>layerOn($('geolOn'),GeolTiles);$('archiveOn').onchange=()=>layerOn($('archiveOn'),ArchTiles);
-    $('opacity').oninput=()=>{const a=Number($('opacity').value)/100;for(const layer of [SoilTiles,GeolTiles,ArchTiles,kppLayer,reliefLayer])if(layer)layer.setOpacity(a)};
-    $('kpp').onchange=()=>{if(kppLayer)map.removeLayer(kppLayer);const v=$('kpp').value;if(!v){kppLayer=null;return}kppLayer=new KppTiles(v,{opacity:Number($('opacity').value)/100,maxZoom:19,minZoom:11,attribution:'© VÚMOP / MZe, KPP 1961–1970'}).addTo(map);kppLayer.on('tileerror',()=>notify(t.kppErr,5200))};
-    $('relief').onchange=()=>{if(reliefLayer)map.removeLayer(reliefLayer);const fn=$('relief').value;reliefLayer=fn?new DmrTiles(fn,{opacity:Number($('opacity').value)/100,maxZoom:19,maxNativeZoom:16,minZoom:8,attribution:'© ČÚZK, DMR 5G'}).addTo(map):null;if(reliefLayer)reliefLayer.on('tileerror',()=>notify(t.dmrErr,5200))};
+    $('soilOn').onchange=()=>layerOn($('soilOn'),SoilTiles);$('geolOn').onchange=()=>layerOn($('geolOn'),GeolTiles);
+    $('opacity').oninput=()=>{const a=Number($('opacity').value)/100;for(const layer of [SoilTiles,GeolTiles,reliefLayer])if(layer)layer.setOpacity(a)};
+    $('relief').onchange=()=>{if(reliefLayer)map.removeLayer(reliefLayer);const fn=$('relief').value;reliefLayer=fn?new DmrTiles(fn,{opacity:Number($('opacity').value)/100,maxZoom:19,maxNativeZoom:16,minZoom:8,attribution:'© <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a>, DMR 5G (CC BY 4.0)'}).addTo(map):null;if(reliefLayer)reliefLayer.on('tileerror',()=>notify(t.dmrErr,5200))};
     function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));if(id)$(id).classList.add('show')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show(null));
     $('layersBtn').onclick=()=>show('layersPanel');
 
@@ -479,7 +482,19 @@
     try{let x=JSON.parse(localStorage.getItem(storeKey)||localStorage.getItem('soilmap_field_notes_v2')||'[]');if(Array.isArray(x))records=x}catch(e){};
     try{let x=JSON.parse(localStorage.getItem(tracksKey)||localStorage.getItem('soilmap_transects_v2')||'[]');if(Array.isArray(x))tracks=x}catch(e){}
 
-    function persist(){try{localStorage.setItem(storeKey,JSON.stringify(records));localStorage.setItem(tracksKey,JSON.stringify(tracks));return true}catch(e){notify(t.storageFull,8000);return false}}
+    function persist(){
+        try{
+            localStorage.setItem(storeKey,JSON.stringify(records));
+            localStorage.setItem(tracksKey,JSON.stringify(tracks));
+            if(window.AndroidBridge && typeof window.AndroidBridge.backupData === 'function'){
+                window.AndroidBridge.backupData(JSON.stringify({records, tracks}));
+            }
+            return true;
+        }catch(e){
+            notify(t.storageFull,8000);
+            return false;
+        }
+    }
 
     let photoDB=null;const photoDbReady=new Promise(resolve=>{if(!window.indexedDB){resolve(null);return}const req=indexedDB.open('soilmap_field_photos_' + currentLang,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos',{keyPath:'id'})};req.onsuccess=()=>{photoDB=req.result;resolve(photoDB)};req.onerror=()=>resolve(null)});
     async function photoPut(v){const db=await photoDbReady;if(!db)throw Error(t.photoStoreErr);return new Promise((res,rej)=>{const tx=db.transaction('photos','readwrite');tx.objectStore('photos').put(v);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
@@ -508,9 +523,11 @@
     let sections={};
     function renderInspect(){
         if(!active)return;
+        currentLang = detectLang();
+        t = I18N[currentLang] || I18N.cs;
         const {lat,lon}=active;
         const isCs = currentLang === 'cs';
-        let h=kv(isCs?'Souřadnice WGS 84':'WGS 84 coordinates',lat.toFixed(7)+', '+lon.toFixed(7))+kv(isCs?'Zdroj polohy':'Coordinate source',active.coordinateSource==='gps'?(isCs?'GPS zařízení':'Device GPS'):(isCs?'Kliknutí do mapy':'Map selection'));
+        let h=kv(isCs?'Souřadnice WGS 84':'WGS 84 coordinates',lat.toFixed(7)+', '+lon.toFixed(7))+kv(isCs?'Zdroj polohy':'Coordinate source',active.coordinateSource==='gps'?(isCs?'GPS zařízení':'Device GPS'):(active.coordinateSource==='search'?(isCs?'Katalog půd':'Soil catalogue'):(isCs?'Kliknutí do mapy':'Map selection')));
         if(active.gpsAccuracy!=null)h+=kv(isCs?'Odhad přesnosti GPS':'Reported GPS accuracy','±'+Math.round(active.gpsAccuracy)+' m');
         h+='<p class="tiny muted">'+(isCs?'Přesnost GPS není podrobností ani přesností půdní či geologické mapy.':'GPS accuracy is separate from the scale and positional accuracy of the soil or geological map.')+'</p>';
         h+='<div class="sectionTitle">'+(isCs?'Půda · ČGS 1 : 50 000':'Soil · ČGS 1:50,000')+'</div>';
@@ -545,6 +562,8 @@
     }
 
     function addHorizon(data={}){
+        currentLang = detectLang();
+        t = I18N[currentLang] || I18N.cs;
         const div=document.createElement('div');
         div.className='horizon';
         div.innerHTML='<div class="hgrid"><label>'+(currentLang==='cs'?'Označení':'Horizon')+'<input data-k="name" placeholder="'+esc(t.hzNamePh)+'" value="'+esc(data.name||'')+'"></label><label>Munsell / '+(currentLang==='cs'?'barva':'colour')+'<input data-k="color" placeholder="'+esc(t.hzColorPh)+'" value="'+esc(data.color||'')+'"></label><label>'+esc(t.hzTopPh)+'<input data-k="top" type="number" min="0" step="0.5" value="'+esc(data.top??'')+'"></label><label>'+esc(t.hzBottomPh)+'<input data-k="bottom" type="number" min="0" step="0.5" value="'+esc(data.bottom??'')+'"></label><label>'+(currentLang==='cs'?'Textura':'Texture')+'<input data-k="texture" placeholder="'+esc(t.hzTexPh)+'" value="'+esc(data.texture||'')+'"></label><label>'+(currentLang==='cs'?'Struktura':'Structure')+'<input data-k="structure" placeholder="'+esc(t.hzStructPh)+'" value="'+esc(data.structure||'')+'"></label></div><div class="bar"><button class="danger removeHorizon">'+esc(t.removeHz)+'</button></div>';
@@ -559,6 +578,8 @@
     function resetField(){for(const id of ['sampleId','fieldSoil','fieldNote'])$(id).value='';$('fieldMoisture').value='';$('horizons').innerHTML='';pendingPhotos=[];$('photoInput').value='';$('pendingPhotoInfo').textContent='';addHorizon()}
 
     async function inspect(lat,lon,source='map'){
+        currentLang = detectLang();
+        t = I18N[currentLang] || I18N.cs;
         active={lat,lon,coordinateSource:source,gpsAccuracy:source==='gps'?lastGPS?.accuracy??null:null};
         resetField();
         sections={soil:{loading:true},geol:{loading:true},terrain:{loading:true}};
@@ -571,6 +592,28 @@
             Promise.resolve(promise).then(data=>{if(seq!==requestSerial)return;sections[kind]={data};if(active)active[kind]=data;renderInspect()}).catch(e=>{if(seq!==requestSerial)return;sections[kind]={error:e.message||(currentLang==='cs'?'Chyba služby':'Service error')};renderInspect()});
         }
     }
+
+    window.searchSoilOnMap = function(soilName) {
+        if (!soilName) return;
+        currentLang = detectLang();
+        t = I18N[currentLang] || I18N.cs;
+        active = { lat: 49.8175, lon: 15.4730, coordinateSource: 'search' };
+        show('inspectPanel');
+        renderInspect();
+        const c = $('soilProfileContainer');
+        if (c && window.CSMSoilProfile && typeof window.CSMSoilProfile.mount === 'function') {
+            window.CSMSoilProfile.mount(c, { p1_jednot: soilName }, {
+                lang: currentLang,
+                onCuesSelected: function(txt) {
+                    const el = $('fieldNote');
+                    if (el) { el.value = el.value ? el.value + '\n\n' + txt : txt; }
+                }
+            });
+        }
+        if (typeof notify === 'function') {
+            notify((currentLang === 'cs' ? 'Zobrazen profil z katalogu: ' : 'Catalog soil profile: ') + soilName);
+        }
+    };
 
     function gpsReceived(pos){
         const lat=pos.coords.latitude,lon=pos.coords.longitude,acc=Number.isFinite(pos.coords.accuracy)?pos.coords.accuracy:null;
@@ -794,11 +837,11 @@
 
     function csv(v){return '"'+String(v??'').replace(/"/g,'""').replace(/^([=+\-@])/,'\'$1')+'"'}
     function csvText(rows){return '\uFEFF'+rows.map(r=>r.map(csv).join(';')).join('\r\n')+'\r\n'}
-    function csvPoints(){const cols=['id','time','sample_id','latitude','longitude','gps_accuracy_m','coordinate_source','soil_TKSP','WRB2022','soil_substrate','geology_lithology','geology_age','elevation_Bpv_m','slope_degree_40m','field_soil','moisture','note','horizons_JSON','photo_ids','photo_names'];return csvText([cols,...records.map(p=>[p.id,p.time,p.sampleId,p.lat,p.lon,p.gpsAccuracy_m,p.coordinateSource,p.soil?.p1_jednot,p.soil?.p1_wrb22_soilname,p.soil?.sg_txt,p.geology?.hor_karto,p.geology?.utvar,p.terrain?.z,p.terrain?.slope,p.fieldSoil,p.moisture,p.note,JSON.stringify(p.horizons||[]),(p.photoIds||[]).join('|'),(p.photoNames||[]).join('|')])])}
-    function csvTrackText(){return csvText([['id','name','time','mode','length_m','vertices','elevation_samples','profile_error','coordinates_lon_lat_JSON','profile_lon_lat_height_JSON'],...tracks.map(t=>[t.id,t.name,t.time,t.mode,t.length_m,t.coords.length,t.profile?.length||0,t.profileError||'',JSON.stringify(t.coords),JSON.stringify(t.profile||[])])])}
-    function geoJSON(){const features=[...records.map(p=>({type:'Feature',geometry:{type:'Point',coordinates:[p.lon,p.lat]},properties:{...p,lat:undefined,lon:undefined,soil_source:'ČGS TKSP 1:50000',geology_source:'ČGS GEOČR50 1:50000',terrain_source:'ČÚZK DMR 5G'}})),...tracks.map(t=>({type:'Feature',geometry:{type:'LineString',coordinates:t.coords},properties:{...t,coords:undefined}}))];return JSON.stringify({type:'FeatureCollection',name:'Soil Map Field Czech Republic',features},null,2)}
+    function csvPoints(){const cols=['user_record_id','record_time','sample_id','latitude','longitude','gps_accuracy_m','coordinate_source','user_field_soil','moisture','note','horizons_JSON','photo_ids','photo_names','cgs_soil_TKSP','cgs_soil_WRB2022','cgs_soil_substrate','cgs_geology_lithology','cgs_geology_age','cuzk_elevation_Bpv_m','cuzk_slope_degree_40m','export_notice'];const exportNotice='User field observations exported under user control. Third-party terrain attributes (DMR 5G) provided under CC BY 4.0 (Zeměměřický úřad). Third-party soil and geological data provided by ČGS.';return csvText([cols,...records.map(p=>[p.id,p.time,p.sampleId,p.lat,p.lon,p.gpsAccuracy_m,p.coordinateSource,p.fieldSoil,p.moisture,p.note,JSON.stringify(p.horizons||[]),(p.photoIds||[]).join('|'),(p.photoNames||[]).join('|'),p.soil?.p1_jednot,p.soil?.p1_wrb22_soilname,p.soil?.sg_txt,p.geology?.hor_karto,p.geology?.utvar,p.terrain?.z,p.terrain?.slope,exportNotice])])}
+    function csvTrackText(){return csvText([['user_transect_id','name','record_time','mode','length_m','vertices_count','elevation_samples_count','profile_error','coordinates_lon_lat_JSON','profile_lon_lat_height_JSON','export_notice'],...tracks.map(t=>[t.id,t.name,t.time,t.mode,t.length_m,t.coords.length,t.profile?.length||0,t.profileError||'',JSON.stringify(t.coords),JSON.stringify(t.profile||[]),'User field observations. Elevations from ČÚZK DMR 5G (CC BY 4.0).'])])}
+    function geoJSON(){const features=[...records.map(p=>({type:'Feature',geometry:{type:'Point',coordinates:[p.lon,p.lat]},properties:{user_observation:{record_id:p.id,sample_id:p.sampleId,field_soil:p.fieldSoil,moisture:p.moisture,note:p.note,horizons:p.horizons||[],photos:p.photoNames||[],time:p.time,coordinate_source:p.coordinateSource,gps_accuracy_m:p.gpsAccuracy_m},external_attributes:{cgs_soil:p.soil||null,cgs_geology:p.geology||null,cuzk_terrain:p.terrain||null},attributions:{cuzk_terrain:'Zeměměřický úřad, DMR 5G (CC BY 4.0)',cgs_data:'Česká geologická služba'}}})),...tracks.map(t=>({type:'Feature',geometry:{type:'LineString',coordinates:t.coords},properties:{user_transect:{id:t.id,name:t.name,time:t.time,mode:t.mode,length_m:t.length_m,profile:t.profile||[]},attributions:{cuzk_terrain:'Zeměměřický úřad, DMR 5G (CC BY 4.0)'}}}))];return JSON.stringify({type:'FeatureCollection',name:'Soil Map Field Czech Republic',metadata:{exported_at:new Date().toISOString(),application:'Czech Soil Map 0.5.0',license_notice:'User field observations exported under user control. External map attributes provided by ČÚZK (CC BY 4.0) and ČGS.'},features},null,2)}
     function xml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
-    function gpx(){const wp=records.map(p=>'<wpt lat="'+p.lat+'" lon="'+p.lon+'"><name>'+xml(p.sampleId||p.fieldSoil||t.fieldPointFallback)+'</name><time>'+xml(p.time)+'</time><desc>'+xml(p.note||'')+'</desc>'+(Number.isFinite(p.terrain?.z)?'<ele>'+p.terrain.z+'</ele>':'')+'</wpt>').join('');const tr=tracks.map(t=>'<trk><name>'+xml(t.name)+'</name><trkseg>'+t.coords.map(c=>{const sample=(t.profile||[]).find(v=>map.distance([c[1],c[0]],[v.lat,v.lon])<7);return '<trkpt lat="'+c[1]+'" lon="'+c[0]+'">'+(sample&&Number.isFinite(sample.z)?'<ele>'+sample.z+'</ele>':'')+'</trkpt>'}).join('')+'</trkseg></trk>').join('');return '<?xml version="1.0" encoding="UTF-8"?><gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="Soil Map Field">'+wp+tr+'</gpx>'}
+    function gpx(){const wp=records.map(p=>'<wpt lat="'+p.lat+'" lon="'+p.lon+'"><name>'+xml(p.sampleId||p.fieldSoil||t.fieldPointFallback)+'</name><time>'+xml(p.time)+'</time><desc>'+xml((p.note||'')+' [Soil: '+(p.soil?.p1_jednot||'N/A')+', Geol: '+(p.geology?.hor_karto||'N/A')+']')+'</desc>'+(Number.isFinite(p.terrain?.z)?'<ele>'+p.terrain.z+'</ele>':'')+'</wpt>').join('');const tr=tracks.map(t=>'<trk><name>'+xml(t.name)+'</name><trkseg>'+t.coords.map(c=>{const sample=(t.profile||[]).find(v=>map.distance([c[1],c[0]],[v.lat,v.lon])<7);return '<trkpt lat="'+c[1]+'" lon="'+c[0]+'">'+(sample&&Number.isFinite(sample.z)?'<ele>'+sample.z+'</ele>':'')+'</trkpt>'}).join('')+'</trkseg></trk>').join('');return '<?xml version="1.0" encoding="UTF-8"?><gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="Czech Soil Map 0.5.0 (https://humanearthlab.eu/)">'+wp+tr+'</gpx>'}
 
     function base64Utf8(data){const bytes=new TextEncoder().encode(data);let out='';for(let i=0;i<bytes.length;i+=8192)out+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(out)}
     function download(name,mime,data){if(window.AndroidBridge&&typeof window.AndroidBridge.saveFile==='function'){window.AndroidBridge.saveFile(name,mime,base64Utf8(data));return}const blob=new Blob([data],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
@@ -809,24 +852,9 @@
     $('geoExport').onclick=()=>download('soilmap_field.geojson','application/geo+json',geoJSON());
     $('gpxExport').onclick=()=>download('soilmap_field.gpx','application/gpx+xml',gpx());
 
-    if(typeof caches!=='undefined'){
-        const originalCreateTile = L.TileLayer.prototype.createTile;
-        L.TileLayer.prototype.createTile = function(coords, done){
-            const tile = originalCreateTile.call(this, coords, done);
-            const url = this.getTileUrl(coords);
-            if(url && url.startsWith('http')){
-                caches.open('csm_tile_cache_v1').then(cache=>{
-                    cache.match(url).then(resp=>{
-                        if(resp){
-                            resp.blob().then(b=>{ tile.src = URL.createObjectURL(b); });
-                        } else if(navigator.onLine){
-                            fetch(url, {mode:'cors'}).then(r=>{ if(r.ok) cache.put(url, r.clone()); }).catch(()=>{});
-                        }
-                    });
-                }).catch(()=>{});
-            }
-            return tile;
-        };
+    // Safely remove custom persistent tile cache csm_tile_cache_v1 if present without deleting user records
+    if(typeof caches !== 'undefined'){
+        caches.delete('csm_tile_cache_v1').catch(()=>{});
     }
 
     let swipeActive = false, swipeX = window.innerWidth / 2;

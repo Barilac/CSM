@@ -10,32 +10,107 @@
     <string name="menu_map">Map</string>
     <string name="menu_soillist">Soil list</string>
     <string name="menu_license">License</string>
+    <string name="menu_datasources">Data Sources</string>
+    <string name="menu_privacy">Privacy Policy</string>
+    <string name="menu_about">About &amp; Credits</string>
 
-    <string name="license_text">MIT License
+    <string name="license_text">SOFTWARE LICENSE (MIT)
 
-Copyright (c) 2023 Roman and Martin Janovský
+Copyright (c) 2020-2026 Roman and Martin Janovský
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-        \n
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------
+THIRD-PARTY LIBRARIES
+
+• Leaflet 1.9.4 (BSD-2-Clause)
+Copyright (c) 2010-2023 Volodymyr Agafonkin. All rights reserved.
+
+• AndroidX &amp; Material Components (Apache License 2.0)
+Copyright (C) The Android Open Source Project.
     </string>
-    <string name="menu_acknowledgment">Acknowledgment</string>
-    <string name="acknowledgment_text">This project was created at the Department of Archeology, Faculty of Arts, Charles University.</string>
-    <string name="search_soil_hint">Search soil type…</string>
 
+    <string name="menu_acknowledgment">About &amp; Credits</string>
+    <string name="acknowledgment_text">Czech Soil Map is an open field application for inspecting soil, geological, and terrain data in the Czech Republic.\n\nDeveloped and maintained by Roman and Martin Janovský.\n\nPublic distribution prepared for Human Earth Lab (https://humanearthlab.eu/).\n\nSoftware Source Code: https://github.com/Barilac/CSM</string>
+
+    <string name="datasources_text">REGISTERED MAP DATA SOURCES
+
+1. OpenStreetMap (OSM)
+   • Provider: OpenStreetMap contributors
+   • License: Open Data Commons Open Database License (ODbL 1.0)
+   • Usage: Base map tiles with linked copyright attribution.
+
+2. Aerial Imagery (Ortofoto ČR)
+   • Provider: Zeměměřický úřad (ČÚZK)
+   • License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   • Usage: WMS / WMTS map layer with required attribution.
+
+3. Terrain Model DMR 5G
+   • Provider: Zeměměřický úřad (ČÚZK)
+   • License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   • Usage: Digital elevation model hillshade, slope, and elevation sampling (Bpv datum).
+
+4. Soil Types 1:50,000 (TKSP &amp; WRB 2022)
+   • Provider: Czech Geological Survey (ČGS)
+   • License: Public web map service for viewing and location point query.
+
+5. Geological Map GEOČR50
+   • Provider: Czech Geological Survey (ČGS)
+   • License: Public web map service for viewing and location point query.
+    </string>
+
+    <string name="privacy_text">PRIVACY POLICY &amp; DATA PROTECTION
+
+1. Controller &amp; Contact
+   • Application: Czech Soil Map (csm.czechsoilmap)
+   • Maintainer: Roman and Martin Janovský (janovskym@email.cz)
+   • Distribution: Human Earth Lab (https://humanearthlab.eu/)
+
+2. Local Data Storage
+   • All user observations, soil horizons, transect tracks, and photographs are stored strictly locally on your Android device in IndexedDB and local storage.
+   • No user field notes, photos, or personal records are uploaded to external servers or analytics.
+
+3. Location (GPS) Usage
+   • GPS permissions are requested solely to position your location on the map and record field transects upon your request.
+   • Coordinates are processed on-device and in direct map service point queries.
+
+4. Network Requests &amp; Map Tile Providers
+   • When displaying map layers, your device connects directly to tile providers (OpenStreetMap, ČÚZK, ČGS).
+   • Standard HTTP headers (such as User-Agent: CzechSoilMap/0.5) are sent to comply with tile usage policies.
+
+5. No Advertising, Tracking, or Analytics
+   • This application contains no third-party advertisements, tracking SDKs, or user analytics.
+    </string>
+
+    <string name="search_soil_hint">Search soil type…</string>
+    <string name="file_saved">File saved: %1$s</string>
+    <string name="file_save_error">Error saving file: %1$s</string>
+    <string name="soil_icon_desc">Soil profile icon</string>
+
+    <!-- Map FAB overlay & Legend -->
+    <string name="fab_layers_desc">Layers</string>
+    <string name="fab_location_desc">My Location</string>
+    <string name="fab_legend_desc">Soil Legend</string>
+    <string name="fab_compare_desc">Compare Layers</string>
+    <string name="fab_records_desc">Records</string>
+
+    <string name="legend_title">TKSP Soil Legend</string>
+    <string name="legend_kambi">Cambisols (Kambizemě) - Brown soils of hills and highlands</string>
+    <string name="legend_cerno">Chernozems (Černozemě) - Fertile dark lowland soils</string>
+    <string name="legend_wet">Gleysols &amp; Fluvisols - Wet, alluvial river valley soils</string>
+    <string name="legend_podzol">Podzols - Acidic mountain and forest soils</string>
+    <string name="legend_calc">Leptosols &amp; Vertisols - Calcareous, limestone, and clay soils</string>
+    <string name="legend_antropo">Anthrosols - Man-made and urban soils</string>
+
+    <!-- Soil Profile Detail -->
+    <string name="btn_show_on_map">Show on Map</string>
+    <string name="horizon_profile_title">Soil Horizon Profile Breakdown</string>
+    <string name="horizon_o">O - Organic horizon (0–5 cm)</string>
+    <string name="horizon_a">A - Topsoil humus horizon (5–25 cm)</string>
+    <string name="horizon_b">B - Cambic / Diagnostic horizon (25–65 cm)</string>
+    <string name="horizon_c">C - Parent material / Substrate (&gt;65 cm)</string>
 </resources>

@@ -12,17 +12,22 @@
             android:id="@+id/nav_soillist"
             android:icon="@drawable/ic_action_gallery"
             android:title="@string/menu_soillist" />
-
+        <item
+            android:id="@+id/nav_datasources"
+            android:icon="@drawable/ic_menu_acknowledgment"
+            android:title="@string/menu_datasources" />
+        <item
+            android:id="@+id/nav_privacy"
+            android:icon="@drawable/ic_action_camera"
+            android:title="@string/menu_privacy" />
         <item
             android:id="@+id/nav_license"
             android:icon="@drawable/ic_action_camera"
-            android:title="@string/menu_license"
-            />
+            android:title="@string/menu_license" />
         <item
             android:id="@+id/nav_acknowledgment"
             android:icon="@drawable/ic_menu_acknowledgment"
-            android:title="@string/menu_acknowledgment"
-            />
+            android:title="@string/menu_acknowledgment" />
     </group>
 
 </menu>

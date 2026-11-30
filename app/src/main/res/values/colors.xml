@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#A77622</color>
-    <color name="colorPrimaryDark">#744300</color>
-    <color name="colorAccent">#76A722</color>
+    <!-- Soil themed primary & secondary palette -->
+    <color name="colorPrimary">#126B59</color>
+    <color name="colorPrimaryDark">#0B473B</color>
+    <color name="colorAccent">#A77622</color>
+    <color name="colorSecondary">#53645F</color>
+    <color name="colorTertiary">#7A5813</color>
     <color name="gray">#FF777777</color>
+
+    <!-- Surface and background colors -->
+    <color name="surface_light">#F7F8F6</color>
+    <color name="surface_container_light">#F1F5F3</color>
+    <color name="surface_container_high_light">#E3E8E5</color>
+    <color name="on_surface_light">#20302F</color>
+    <color name="outline_light">#DBE3E1</color>
+    <color name="badge_text_light">#126B59</color>
 </resources>

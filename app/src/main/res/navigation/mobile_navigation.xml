@@ -18,10 +18,23 @@
         tools:layout="@layout/fragment_gallery" />
 
     <fragment
+        android:id="@+id/nav_datasources"
+        android:name="csm.czechsoilmap.ui.datasources.DataSourcesFragment"
+        android:label="@string/menu_datasources"
+        tools:layout="@layout/fragment_datasources" />
+
+    <fragment
+        android:id="@+id/nav_privacy"
+        android:name="csm.czechsoilmap.ui.privacy.PrivacyFragment"
+        android:label="@string/menu_privacy"
+        tools:layout="@layout/fragment_privacy" />
+
+    <fragment
         android:id="@+id/nav_license"
         android:name="csm.czechsoilmap.ui.license.LicenseFragment"
         android:label="@string/menu_license"
         tools:layout="@layout/fragment_license" />
+
     <fragment
         android:id="@+id/nav_acknowledgment"
         android:name="csm.czechsoilmap.ui.acknowledgment.AcknowledgmentFragment"
