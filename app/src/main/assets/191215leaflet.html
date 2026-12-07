@@ -21,10 +21,21 @@
         .swipe-slider{position:fixed;top:0;bottom:0;width:4px;background:#126b59;z-index:900;cursor:ew-resize;touch-action:none;box-shadow:0 0 8px rgba(0,0,0,0.4)}
         .swipe-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid #126b59;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0004}
         .swipe-handle::after{content:'⇹';font-weight:bold;color:#126b59;font-size:16px}
+        body.dark-mode { --paper:#1a2421; --sand:#24312d; --line:#354540; --accent:#32a88e; --mute:#a1b5ae; color:#e4ece9; }
+        body.dark-mode #map { background:#141c19; }
+        body.dark-mode #map .leaflet-tile-pane { filter: invert(90%) hue-rotate(180deg) brightness(85%) contrast(90%); }
+        body.dark-mode button, body.dark-mode select, body.dark-mode input, body.dark-mode textarea { background:#24312d; color:#e4ece9; border-color:#354540; }
+        body.dark-mode .panel { background:#1a2421; border-color:#354540; }
+        body.dark-mode .horizon { background:#202c28; border-color:#354540; }
+        body.dark-mode #hint span { background:#1a2421dd; color:#e4ece9; }
+        body.dark-mode .leaflet-control-attribution { background:rgba(26,36,33,0.8)!important; color:#a1b5ae!important; }
+        body.dark-mode .leaflet-control-attribution a { color:#32a88e!important; }
+        #offlineBanner { position:fixed; top:0; left:0; right:0; z-index:2500; background:#b03a2e; color:#fff; text-align:center; padding:5px 10px; font-size:12px; font-weight:600; display:none; box-shadow:0 2px 5px #0004; }
         @media (max-width:700px){.toolbar{gap:5px}.toolbar button{font-size:12px;min-height:36px;padding:6px 9px}.panel{max-height:77vh;padding:12px}.kv{grid-template-columns:minmax(100px,37%) 1fr}}
     </style>
 </head>
 <body>
+<div id="offlineBanner" role="alert">⚠️ Offline mode – using local field data</div>
 <main id="map" aria-label="Interactive soil and geological map"></main>
 <div id="swipeSlider" class="swipe-slider" style="display:none;"><div class="swipe-handle"></div></div>
 <div class="toolbar">
@@ -84,7 +95,8 @@
     <h2 id="l_recordsTitle">Saved field records</h2>
     <div id="recordsSummary"></div>
     <div class="bar"><button id="csvExport">Points CSV</button><button id="csvTracks">Transects CSV</button><button id="geoExport">GeoJSON</button><button id="gpxExport">GPX</button></div>
-    <p class="tiny muted" id="l_recordsNotice">Points, horizons and transects are stored on the device and available offline. Export photographs separately. Back up your data before uninstalling the app.</p>
+    <div class="bar"><button id="fullBackupExport" class="primary">Backup JSON</button><button id="fullBackupImportBtn">Import Backup</button><input type="file" id="fullBackupInput" accept=".json" style="display:none;"></div>
+    <p class="tiny muted" id="l_recordsNotice">Points, horizons and transects are stored on the device and available offline. Export photographs separately or create a full JSON backup. Back up your data before uninstalling the app.</p>
     <div id="recordsList"></div>
 </section>
 
@@ -851,6 +863,126 @@
     $('csvTracks').onclick=()=>download('soilmap_transects.csv','text/csv',csvTrackText());
     $('geoExport').onclick=()=>download('soilmap_field.geojson','application/geo+json',geoJSON());
     $('gpxExport').onclick=()=>download('soilmap_field.gpx','application/gpx+xml',gpx());
+
+    async function exportFullBackup(){
+        notify(currentLang==='cs'?'Příprava zálohy dat...':'Preparing data backup...', 3000);
+        const allPhotos=[];
+        for(const p of records){
+            if(p.photoIds&&p.photoIds.length){
+                for(const id of p.photoIds){
+                    const photo=await photoGet(id);
+                    if(photo)allPhotos.push(photo);
+                }
+            }
+        }
+        const backupObj={
+            version:1,
+            exportedAt:new Date().toISOString(),
+            application:'Czech Soil Map 0.5.0',
+            records:records,
+            tracks:tracks,
+            photos:allPhotos
+        };
+        const jsonStr=JSON.stringify(backupObj,null,2);
+        const dateTag=new Date().toISOString().slice(0,10);
+        download('csm_full_backup_'+dateTag+'.json','application/json',jsonStr);
+    }
+
+    function importFullBackupFile(file){
+        if(!file)return;
+        const reader=new FileReader();
+        reader.onload=async function(e){
+            try{
+                const data=JSON.parse(e.target.result);
+                if(!data||(!data.records&&!data.tracks)){
+                    throw new Error(currentLang==='cs'?'Neplatný soubor zálohy.':'Invalid backup file.');
+                }
+                let importedRecords=0,importedTracks=0,importedPhotos=0;
+                if(Array.isArray(data.records)){
+                    for(const r of data.records){
+                        if(!records.some(existing=>existing.id===r.id)){
+                            records.push(r);
+                            importedRecords++;
+                        }
+                    }
+                }
+                if(Array.isArray(data.tracks)){
+                    for(const tr of data.tracks){
+                        if(!tracks.some(existing=>existing.id===tr.id)){
+                            tracks.push(tr);
+                            importedTracks++;
+                        }
+                    }
+                }
+                if(Array.isArray(data.photos)){
+                    for(const ph of data.photos){
+                        if(ph&&ph.id&&ph.dataUrl){
+                            await photoPut(ph);
+                            importedPhotos++;
+                        }
+                    }
+                }
+                persist();
+                plotRecords();
+                plotTracks();
+                listRecords();
+                notify((currentLang==='cs'?`Import dokončen: ${importedRecords} bodů, ${importedTracks} transektů, ${importedPhotos} fotografií.`:`Import complete: ${importedRecords} points, ${importedTracks} tracks, ${importedPhotos} photos.`),6000);
+            }catch(ex){
+                notify((currentLang==='cs'?'Chyba importu: ':'Import error: ')+ex.message,6000);
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    const fullExportBtn=$('fullBackupExport'),fullImportBtn=$('fullBackupImportBtn'),fullInput=$('fullBackupInput');
+    if(fullExportBtn)fullExportBtn.onclick=exportFullBackup;
+    if(fullImportBtn&&fullInput){
+        fullImportBtn.onclick=()=>fullInput.click();
+        fullInput.onchange=e=>{
+            if(e.target.files&&e.target.files[0]){
+                importFullBackupFile(e.target.files[0]);
+                e.target.value='';
+            }
+        };
+    }
+
+    function updateOnlineStatus(){
+        const banner=$('offlineBanner');
+        if(banner){
+            if(!navigator.onLine){
+                banner.textContent=currentLang==='cs'?'⚠️ Offline režim – terénní data a kešované mapy jsou k dispozici':'⚠️ Offline mode – local field data and cached maps available';
+                banner.style.display='block';
+            }else{
+                banner.style.display='none';
+            }
+        }
+    }
+    window.addEventListener('online',updateOnlineStatus);
+    window.addEventListener('offline',updateOnlineStatus);
+    updateOnlineStatus();
+
+    window.setDarkMode=function(enabled){
+        document.body.classList.toggle('dark-mode',!!enabled);
+    };
+
+    let currentHeading=null;
+    function handleOrientation(e){
+        let heading=e.webkitCompassHeading||(e.alpha!=null?(360-e.alpha)%360:null);
+        if(heading!=null&&Number.isFinite(heading)){
+            currentHeading=heading;
+            if(gpsMarker){
+                const el=gpsMarker.getElement();
+                if(el){
+                    el.style.transformOrigin='center center';
+                    el.style.transform=(el.style.transform.replace(/rotate\([^)]*\)/g,'')+' rotate('+Math.round(heading)+'deg)').trim();
+                }
+            }
+        }
+    }
+    if(window.DeviceOrientationEvent){
+        window.addEventListener('deviceorientationabsolute',handleOrientation,true);
+        window.addEventListener('deviceorientation',handleOrientation,true);
+    }
 
     // Safely remove custom persistent tile cache csm_tile_cache_v1 if present without deleting user records
     if(typeof caches !== 'undefined'){
