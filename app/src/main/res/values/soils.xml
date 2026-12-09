@@ -2,123 +2,288 @@
 <resources>
     <string-array name="soil_names">
         <item>Alpine soils</item>
-        <item>Anthrosol</item>
+        <item>Anthrosols</item>
         <item>Arenosols</item>
-        <item>Cambisol</item>
-        <item>Cambisols (Alumic)</item>
-        <item>Cambisols (Clayic)</item>
-        <item>Cambisols (Dystric)</item>
-        <item>Cambisols (Eutric)</item>
-        <item>Cambisols and Leptosols</item>
-        <item>Cambisols and Podzols on terrace sediments</item>
-        <item>Entic Podzols and Podzols</item>
-        <item>Fluvisols</item>
-        <item>Gleyic Chernozems</item>
-        <item>Gleysols</item>
-        <item>Histosols</item>
+        <item>Gleyic Chernozems (Černice)</item>
         <item>Chernozems</item>
         <item>Chernozems and Gleyic Chernozems</item>
-        <item>Leptosol (Calcaric)</item>
-        <item>Luvic Greyic Phaeozems</item>
-        <item>Luvisols</item>
+        <item>Fluvisols</item>
+        <item>Gleysols</item>
+        <item>Luvisols (Hnědozemě)</item>
+        <item>Cambisols</item>
+        <item>Cambisols (Dystric)</item>
+        <item>Cambisols (Eutric)</item>
+        <item>Cambisols (Acidic)</item>
+        <item>Cambisols and Podzols on terrace sediments</item>
+        <item>Cambisols and Leptosols</item>
+        <item>Cryptopodzols and Podzols</item>
+        <item>Luvisols and Stagnic Luvisols</item>
+        <item>Histosols (Organozemě)</item>
+        <item>Pararendzinas (Calcaric Leptosols)</item>
+        <item>Pelosols (Clayey Cambisols)</item>
         <item>Podzols</item>
-        <item>Rendzic Leptosols</item>
-        <item>Retisols and Stagnic Retisols</item>
-        <item>Saline soils</item>
-        <item>Stagnosols and Stagnic Cambisols</item>
-        <item>Technosols</item>
-        <item>Vertisols</item>
-
-
-
+        <item>Stagnosols and Stagnic Cambisols (Pseudogleje)</item>
+        <item>Regosols, Cambisols and Arenic Podzols</item>
+        <item>Rendzinas (Rendzic Leptosols)</item>
+        <item>Smonice (Vertisols)</item>
+        <item>Greyic Phaeozems (Šedozemě)</item>
+        <item>Saline soils (Solonchaks &amp; Solonetz)</item>
+        <item>Terra Rossa (Mediterranean Red Soil)</item>
+        <item>Hamra (Coastal Red Sandy Loam)</item>
+        <item>Grumusol (Israeli Vertisol)</item>
+        <item>Arid Calcisol / Reg (Negev Desert Soil)</item>
+        <item>Desert Rendzina (Israeli Chalk Soil)</item>
     </string-array>
 
     <string-array name="soil_texts">
-        <item>Alpine soils are located above the upper border of the forest with shrubs in the Czech Republic (e.g. Giant Mountains, Bohemian Forest).</item>
+        <item>Alpine soil forms in the Czech Republic are located above the timberline in the highest mountain ranges (Krkonoše, Hrubý Jeseník, Šumava, Bohemian Forest).
 
-        <item>An anthrosol (or anthropogenic soil) in the World Reference Base for Soil Resources (WRB) is a type of soil that has been formed or heavily modified due to long-term human activity, such as from irrigation, addition of organic waste or wet-field cultivation used to create paddy fields.
-        \n\n
-            Such soils can be formed from any parent soil, and are commonly found in areas where agriculture has been practised for centuries. Anthrosols can be found worldwide, though they tend to have different soil horizons in different regions. For example, in northwestern Europe anthrosols commonly have plaggic or terric (strongly affected by manure) horizons, and together they cover some 500,000 hectares.
-        </item>
+Pedogenesis occurs under cool and perennially humid alpine climate on frost-shattered rocks (granite, gneiss, schist). Characterized by raw organic mor accumulation and cryoturbation (frost sorting of stones, solifluction).
 
-        <item>Arenosols, regozemě, kambizemě a podzoly arenické</item>
+Profile stratigraphy: O - Ah - C - R (Cryosols and Mountain Leptosols).
 
-        <item>Cambisols are characterized by the absence of a layer of accumulated clay, humus, soluble salts, or iron and aluminum oxides. They differ from unweathered parent material in their aggregate structure, colour, clay content, carbonate content, or other properties that give some evidence of soil-forming processes. Because of their favourable aggregate structure and high content of weatherable minerals, they usually can be exploited for agriculture subject to the limitations of terrain and climate. Cambisols are the second most extensive soil group on Earth, occupying 12 percent of the total continental land area—mainly in boreal polar regions, in landscapes with high rates of erosion, and in regions of parent material resistant to clay movement. They are not common in humid tropical climates.</item>
+Source: Czech Geological Survey / Soil Taxonomy of Czechia</item>
 
-        <item>
-            Cambisols (Alumic) are highly saturated with aluminum (more than 30%), agricultural soils have a saturation of the horizon Bv up to 30%, forest soils up to 20%.
-        </item>
+        <item>Anthrosols and Technosols are soils created or profoundly altered by long-term human activity — urban fills, mining spoil heaps, land reclamation, or centuries of organic additions.
 
-        <item>Cambisols (Clayic), pelozemě</item>
+Profile composition is highly variable, frequently containing technogenic artifacts (bricks, ash, glass, slag, industrial debris). Common in urban, industrial, and mining regions.
 
-        <item>Cambisols (Dystric), kambizemě kyselé</item>
+Profile stratigraphy: Ap - M - C (buried original profile).
 
-        <item>Cambisols (Eutric), kambizemě eutrofní</item>
+Source: WRB 2022 / Soil Science Encyclopedia</item>
 
-        <item>Cambisols and Leptosols, kambizemě s rankery a litozeměmi</item>
+        <item>Arenosols are deep, sandy soils developed from eolian (wind-blown) or alluvial quartz sands. Characterized by coarse texture (&gt;85% sand) and very low clay and organic matter content.
 
-        <item>Cambisols and Podzols on terrace sediments, they are evolved on fluvial deposits of running water. Fluvial deposit are one of the most important sediments, as it forms a continuous system of terrace accumulations along river flows.
-        \n\n
-        A classic example of the terraces in the Czech Republic are terraces in the vicinity of Vltava or Elbe rivers.
-        </item>
+They feature excessively high water permeability and low nutrient retention, making them prone to drought and wind erosion. In Czechia, found in the Elbe river basin, South Bohemian basins, and South Moravian sand dunes.
 
-        <item>Entic Podzols and Podzols, kryptopodzoly s podzoly</item>
+Profile stratigraphy: Ah - C1 - C2 (Arenosols / Arenic Regosols).
 
-        <item>Fluvisols, fluvizemě</item>
+Source: WRB 2022 / ČGS</item>
 
-        <item>Gleyic Chernozems, Černice</item>
+        <item>Gleyic Chernozems (Černice) develop from unconsolidated calcareous sediments in depressional positions of Chernozem regions and on heavy floodplain deposits.
 
-        <item>A Gley is a wetland soil (hydric soil) that, unless drained, is saturated with groundwater for long enough periods to develop a characteristic gleyic colour pattern. This pattern is essentially made up of reddish, brownish, or yellowish colours at surfaces of soil particles and/or in the upper soil horizons mixed with greyish/blueish colours inside the peds and/or deeper in the soil. Gleysols are also known as Gleyzems, meadow soils, Aqu-suborders of Entisols, Inceptisols and Mollisols (USDA soil taxonomy), or as groundwater soils and hydro-morphic soils.
-\n\n
-Gleysols occur within a wide range of unconsolidated materials, mainly fluvial, marine and lacustrine sediments of Pleistocene or Holocene age, having basic to acidic mineralogy. They are found in depression areas and low landscape positions with shallow groundwater.
-        \n\n
-        Source: https://en.wikipedia.org/wiki/Gleysol
-        </item>
+They are semi-hydromorphic, deep humic soils (chernic horizon Acn &gt;30-60 cm) influenced by periodic groundwater tables. Redoximorphic features (rusty mottles, Fe-Mn nodules) and gley reduced matrix appear in the subsoil.
 
+Profile stratigraphy: Acn - ACg - Cg or Ap - Acn - Gro - Gr.
 
-        <item>Histosol is a soil consisting primarily of organic materials. They are defined as having 40 centimetres or more of organic soil material in the upper 80 centimetres. Organic soil material has an organic carbon content (by weight) of 12 to 18 percent, or more, depending on the clay content of the soil. These materials include muck (sapric soil material), mucky peat (hemic soil material), or peat (fibric soil material). Aquic conditions or artificial drainage are required. Typically, Histosols have very low bulk density and are poorly drained because the organic matter holds water very well. Most are acidic and many are very deficient in major plant nutrients which are washed away in the consistently moist soil.
-           \n\n
-Histosols form whenever organic matter forms at a more rapid rate than it is destroyed. This occurs because of restricted drainage precluding aerobic decomposition, and the remains of plants and animals remain within the soil. Thus, Histosols are very important ecologically because they store large quantities of organic carbon. If accumulation continues for a long enough period, coal forms.
-            \n\n
-            Histosols are generally very difficult to cultivate because of the poor drainage and often low chemical fertility. However, Histosols formed on very recent glacial lands can often be very productive when drained and produce high-grade pasture for dairying or beef cattle. They can sometimes be used for fruit if carefully managed, but there is a great risk of the organic matter becoming dry powder and eroding under the influence of drying winds. A tendency towards shrinkage and compaction is also evident with crops.
-         \n\n
-        Source: https://en.wikipedia.org/wiki/Histosol
-        </item>
+Source: Wikipedia / Pedology of Czechia</item>
 
-        <item>Chernozem (from Russian: chernozyom; "black soil") is a black-colored soil containing a high percentage of humus (4% to 16%) and high percentages of phosphoric acids, phosphorus, and ammonia. Chernozem is very fertile and can produce high agricultural yields with its high moisture storage capacity. Chernozems are also a Reference Soil Group of the World Reference Base for Soil Resources (WRB).</item>
+        <item>Chernozems are highly fertile soils formed on loose calcareous deposits (loess, loess loam, calcareous sands) in warm dry lowlands below 300 m a.s.l.
 
-        <item>Chernozems and Gleyic Chernozems, černozemě s černicemi</item>
+The primary soil-forming process is intense humification under steppe and forest-steppe vegetation. Characterized by a thick, dark blackish-grey chernic horizon Ac (up to 60 cm) with granular structure and intense faunal activity (krotovinas). Leached carbonates accumulate deeper as a calcic horizon Ck.
 
-        <item>Leptosol (Calcaric), pararendziny</item>
+Profile stratigraphy: Ap - Ac - A/Ck - Ck.
 
-        <item>Luvic Greyic Phaeozems, šedozemě</item>
+In Czechia, located in Moravian basins, Central Elbe, Lower Vltava and Poohří regions.
 
-             <item>Luvisol has the mixed mineralogy, high nutrient content, and good drainage of these soils make them suitable for a wide range of agriculture, from grains to orchards to vineyards. Luvisols form on flat or gently sloping landscapes under climatic regimes that range from cool temperate to warm Mediterranean. Occupying just over 5 percent of the total continental land area on Earth, they are found typically in west-central Russia, the United States, central Europe, the Mediterranean basin, and southern Australia.
-           \n\n
-Luvisols are technically characterized by a surface accumulation of humus overlying an extensively leached layer that is nearly devoid of clay and iron-bearing minerals. Below the latter lies a layer of mixed clay accumulation that has high levels of available nutrient ions comprising calcium, magnesium, sodium, or potassium. Luvisols are often associated with Cambisols. Albeluvisols are a related FAO soil group also exhibiting clay migration.
-        </item>
+Source: Wikipedia / Chernozem</item>
 
-        <item>In soil science, podzols are the typical soils of coniferous or boreal forests. In Western Europe, podzols develop on heathland, which is often a construct of human interference through grazing and burning. In some British moorlands with podzolic soils, cambisols are preserved under Bronze Age barrows.
-           \n\n
-Podzol means "under-ash" and is derived from the Russian под (pod) + зола́ (zola); the full form is "подзо́листая по́чва" (podzolistaya pochva, "under-ashed soil"). The term was first given in middle of 1875 by Vasily Dokuchaev. It refers to the common experience of Russian peasants of plowing up an apparent under-layer of ash (leached or E horizon) during first plowing of a virgin soil of this type.
-            \n\n
-Podzols can occur on almost any parent material but generally derive from either quartz-rich sands and sandstone or sedimentary debris from magmatic rocks, provided there is high precipitation. Most Podzols are poor soils for agriculture due to the sandy portion, resulting in a low level of moisture and nutrients. Some are sandy and excessively drained. Others have shallow rooting zones and poor drainage due to subsoil cementation. A low pH further compounds issues, along with phosphate deficiencies and aluminum toxicity. The best agricultural use of Podzols is for grazing, although well-drained loamy types can be very productive for crops if lime and fertilizer are used.
-         \n\n
-The E horizon, which is usually 4 to 8 centimetres thick, is low in Fe and Al oxides and humus. It is formed under moist, cool and acidic conditions, especially where the parent material, such as granite or sandstone, is rich in quartz. It is found under a layer of organic material in the process of decomposition, which is usually 5 to 10 centimetres thick. In the middle, there is often a thin horizon of 0.5 to 1 centimetre. The bleached soil horizon goes over into a red or red-brown horizon (so-called Podzolic B). The colour is strongest in the upper part, and change at a depth of 50 to 100 centimetres progressively to the part of the soil that is mainly not affected by processes; that is the parent material. The soil profiles are designated by the letters A (topsoil), E (eluviated soil), B (subsoil) and C (parent material).
-        </item>
+        <item>Soil association of Chernozems on elevated plateaux transitioning into Gleyic Chernozems (Černice) in terrain depressions.
 
-        <item>Rendzic Leptosols, rendziny</item>
+Elevated sites feature well-drained loess Chernozems, whereas hollows with shallow groundwater host hydromorphic Černice with deep dark humic horizons and gleyed subsoils.
 
-        <item>Retisols and Stagnic Retisols, luvizemě s luvizeměmi oglejenými</item>
+Source: ČGS Soil Map 1:50,000</item>
 
-        <item>Saline soils, zasolené půdy</item>
+        <item>Fluvisols (alluvial river soils) form from recent flood sediments in stream and river valleys.
 
-        <item>Stagnosols and Stagnic Cambisols are soils referred as pseudoglej in Czech. Stagnosol is a soil type widespread throughout the Czech Republic, mainly in the Tertiary basins (around cities Cheb, Třeboň, České Budějovice). Stagnosols have periodically over-wetting and drying of the soil profile, they arise mainly in places of terrain depressions and in flooded areas around rivers. Due to this, their occurrence is limited to approximately a maximum altitude of 800 meters. In lower positions, they are formed mainly on heavy soil-forming substrates. With increasing altitude, they also occur on medium or light substrates.</item>
+Characterized by fluvic properties — sedimentary stratification and irregular organic matter distribution corresponding to flood events. Texture ranges from coarse sands and gravels near riverbeds to heavy silt loams on floodplain margins.
 
-        <item>Technosols, antropogenní půdy</item>
+Profile stratigraphy: O - Ah - M1 - M2 - C.
 
-        <item>Vertisols, smonice</item>
+Source: Wikipedia / Fluvisol</item>
 
+        <item>Gleysols are hydromorphic soils under the persistent or dominant influence of shallow groundwater.
+
+Permanent saturation induces oxygen depletion and anaerobic reduction. Ferric iron is reduced to ferrous iron, imparting a steel-grey to bluish-green colour to the Gr horizon. The fluctuating water table zone Gro features prominent rusty mottles.
+
+Profile stratigraphy: At/O - Gro - Gr.
+
+Source: Wikipedia / Gleysol</item>
+
+        <item>Hnědozemě (Luvisols) are fertile agricultural soils of plains and gentle slopes formed on loess and silty deposits in lowlands and uplands.
+
+Formed by illimerization (clay translocation from the pale eluviated Ev horizon into the subsoil argic/luvic Bt horizon). The Bt horizon exhibits rich brown color and shiny clay coatings (argillans) on aggregate faces.
+
+Profile stratigraphy: Ap - Ev - Bt - C/Ck.
+
+Source: Wikipedia / Hnědozem</item>
+
+        <item>Cambisols (formerly brown forest soils) are the most widespread soil group in the Czech Republic, covering over 45% of the land area.
+
+They develop in uplands and mountains on weathered silicate and sedimentary bedrock. Defined by a brown cambic horizon Bv formed by in-situ siallitic weathering without significant clay translocation.
+
+Profile stratigraphy: O/Ah - Bv - BC - C.
+
+Source: Wikipedia / Cambisol</item>
+
+        <item>Dystric Cambisols are strongly acidic, nutrient-poor Cambisols with an exchange complex dominated by aluminum and hydrogen (&gt;30% Al saturation in Bv).
+
+Developed in higher uplands on acidic igneous and metamorphic rocks under coniferous and mixed forests. Overlain by moder or mor humus forms.
+
+Source: Soil Taxonomy of Czechia</item>
+
+        <item>Eutric Cambisols are fertile, base-saturated Cambisols formed on basic and ultrabasic rocks (basalt, phonolite, serpentinite, amphibolite).
+
+They feature favorable neutral to slightly acid reaction, high base supply (Ca, Mg), and high-quality mull humus. Among the most productive forest and arable soils of uplands.
+
+Source: Pedology Encyclopedia</item>
+
+        <item>Acidic Cambisols represent a transitional group between modal and dystric Cambisols.
+
+Characterized by low pH (4.0-5.5) and base unsaturation caused by leaching on poor crystalline rocks under mixed forests.
+
+Source: Wikipedia / Cambisol</item>
+
+        <item>Soil mosaic of Cambisols and Podzols developed on ancient river terraces along major streams (Vltava, Elbe, Morava).
+
+Terrace deposits consist of siliceous gravels and sands. Loamy terrace sectors host Cambisols, whereas excessively drained acidic gravels undergo intense podzolization forming Podzols.
+
+Source: Wikipedia / River terrace geology</item>
+
+        <item>Complex soil cover of dissected mountain terrain on silicate rocks.
+
+Gentle slopes with deeper regolith host Cambisols, steep rocky ridges host shallow Rankers (Ah-Cr-R), and bare rock outcrops feature Lithic Leptosols (Ah-R &lt;10 cm).
+
+Source: Wikipedia / Leptosol</item>
+
+        <item>Cryptopodzols and Podzols are strongly acidic soils of mountain zones and sandstone rock formations.
+
+Cryptopodzols feature a rusty sesquioxide spodic Bsv horizon rich in amorphous Fe and Al, but lack the distinct bleached eluviated Ep horizon typical of fully developed Podzols (O-Ep-Bhs-C).
+
+Source: UHÚL / Czech Soil Classification</item>
+
+        <item>Luvisols (Retisols) feature intense clay illuviation with a pale eluviated El horizon and a dense luvic Btd horizon with interfingering clay coatings.
+
+Impeded subsoil drainage creates stagnic properties with rusty mottles. Common on loess loams of plains and uplands.
+
+Source: Czech Soil Classification</item>
+
+        <item>Histosols (organic peat soils) consist of organic soil material exceeding 40 cm in thickness within the upper 80 cm of the profile.
+
+Formed in saturated peatlands, bogs, and fens where organic matter accumulation exceeds decomposition. They retain vast amounts of water and store significant organic carbon.
+
+Profile stratigraphy: Of (fibric) - Om (hemic) - Oh (sapric peat).
+
+Source: Wikipedia / Histosol</item>
+
+        <item>Pararendzinas (Calcaric Leptosols) are shallow to moderately deep soils on mixed calcareous-silicate rocks (marlstone, calcareous sandstone, flysch, calcarenite).
+
+Unlike pure limestone Rendzinas, they contain higher silt and clay proportions. They feature a deeper Ah horizon and gradual transition into weathered rock Crk. Strongly effervescent with HCl.
+
+Profile stratigraphy: Ah - ACk - Crk - Rk.
+
+Source: Czech Soil Classification</item>
+
+        <item>Pelosols are heavy clay soils formed from clay shales, Tertiary clays, and marls.
+
+Defined by a pelic clay Bp horizon containing over 45% clay fraction. They feature slow water infiltration, high plasticity when wet, and cracking upon drying.
+
+Profile stratigraphy: Ap - Bp - IIC.
+
+Source: Czech Soil Classification</item>
+
+        <item>Podzols are strongly acidic soils formed by podzolization in cool humid climates on sandy quartz deposits, sandstones, and granites under coniferous forests or heathlands.
+
+Acidic organic litter (mor) mobilizes Fe and Al, leaching them from the ash-grey eluviated Ep horizon into the underlying dark rusty-brown spodic Bhs/Bs horizon.
+
+Profile stratigraphy: O - Ep - Bhs - Bs - C.
+
+Source: Wikipedia / Podzol</item>
+
+        <item>Stagnosols (Pseudogleje) form by periodic stagnation of rainwater on impermeable subsurface clay layers.
+
+The profile displays a marbled mosaic: a pale stagnic En horizon with Fe-Mn nodules overlying a marbled impermeable Bzg horizon with alternating rusty oxidation and grey reduction mottles.
+
+Profile stratigraphy: Ap - En - Bzg - Cg.
+
+Source: Czech Soil Classification</item>
+
+        <item>Soil association of light sandy soils formed on eolian and alluvial sands.
+
+Includes weakly developed Regosols (Ap-C), Arenic Cambisols (Ap-Bv-C), and fully developed Arenic Podzols (O-Ep-Bs-C) under pine forests.
+
+Source: ČGS Soil Map 1:50,000</item>
+
+        <item>Rendzinas are shallow, dark calcareous soils developed on hard carbonate rocks (limestone and dolomite).
+
+They feature a dark humic Ah horizon rich in calcium directly overlying limestone bedrock R. Prone to rapid drainage and summer drought. In Czechia, found in Bohemian Karst, Moravian Karst, and Pálava hills.
+
+Profile stratigraphy: Ah - Ck - R.
+
+Source: Wikipedia / Rendzina</item>
+
+        <item>Smonice (Vertisols, relict tirs) are heavy swelling-shrinking black clay soils formed from Tertiary smectite clays in dry lowlands (NW Bohemia, South Moravia).
+
+During summer dry spells, deep vertical cracks form (up to 80 cm deep). Winter rain swells the clay, closing cracks and generating internal shear stresses that produce shiny oblique slickensides and a self-mulching surface.
+
+Profile stratigraphy: Ap - As - As/Ck - Ck.
+
+Source: Wikipedia / Vertisol</item>
+
+        <item>Greyic Phaeozems occur locally at Chernozem margins on loess plateaux under slightly cooler/wetter climates.
+
+Transitional between Chernozems and Luvisols: feature a deep greyish-brown melanic Ame horizon with tongue-like transitions into an illimerized luvic Bth horizon with clay coatings.
+
+Profile stratigraphy: Ap - Ame - Bth - Ck.
+
+Source: Wikipedia / Luvisol</item>
+
+        <item>Saline soils develop in arid and semi-arid climates or locally in lowland depressions (South Moravian salt marshes).
+
+Capillary rise and evaporation of mineralized groundwater deposit soluble salts (NaCl, Na2SO4). Solonchaks feature high salinity throughout with surface salt efflorescence; Solonetz feature a sodium-saturated columnar Natric horizon Bn.
+
+Profile stratigraphy: Az (Salic) - Bzn - Cg.
+
+Source: Wikipedia / Soil salinity</item>
+
+        <item>Terra Rossa (Rhodic Luvisol / Rhodic Cambisol) is the iconic deep red heavy clay soil developed on karst limestones and dolomites across the Levant and Mediterranean (Galilee, Judean Hills, Mount Carmel in Israel).
+
+Geology &amp; Tectonics: Formed by weathering of Upper Cretaceous and Eocene karst limestones combined with millennial wind-blown dust accumulation from the Sahara and Arabian deserts. Insoluble limestone clay residue mixes with eolian quartz dust.
+
+Pedology &amp; Minerals: Intense rubefication under Mediterranean climate (hot dry summer, mild wet winter) crystallizes iron oxides as hematite (Fe2O3), imparting the rich ruby-red hue. Clay content reaches 50–70% (kaolinite, illite, smectite).
+
+Profile stratigraphy: Ap (0–20 cm, reddish-brown topsoil) - Bt (20–75 cm, rubified luvic clay) - R (sharp boundary onto hard karst limestone bedrock).
+
+Land Use: Terraced hillsides, olive groves, vineyards, and fig orchards.</item>
+
+        <item>Hamra (Chromic Arenosol / Chromic Luvisol) is the red sandy loam soil characteristic of the Israeli coastal plain (Sharon and Philistia plains).
+
+Geology &amp; Tectonics: Developed on Pleistocene coastal dunes and consolidated eolianite sandstone ridges (Kurkar). Kurkar ridges form parallel coastal barriers along the Mediterranean shore resulting from sea transgressions and sand dune accumulation.
+
+Pedology &amp; Minerals: Weathering of quartz sands releases iron oxides that coat sand grains with a thin hematite/goethite film (chemical rubefication). Deep, highly permeable, slightly acidic to neutral, low nutrient storage.
+
+Profile stratigraphy: Ap (0–25 cm, reddish-brown sandy loam topsoil) - Bv/Bt (25–80 cm, deep red iron-enriched sandy clay loam) - C (kurkar sandstone or loose sand).
+
+Land Use: World-famous Israeli citrus orchards (Jaffa oranges) and irrigated intensive agriculture.</item>
+
+        <item>Grumusol (Pellic Vertisol) is an extremely heavy swelling-shrinking dark clay soil of internal valleys and alluvial plains of Israel (Jezreel Valley, Hula Basin, Jordan Valley).
+
+Geology &amp; Tectonics: Formed on thick Quaternary alluvial and lacustrine deposits in tectonic depressions of the Levantine Rift System (Dead Sea Transform fault). Substrate consists of fine clays washed down from surrounding limestone and basalt mountains.
+
+Pedology &amp; Minerals: Dominant clay mineral is smectite (montmorillonite &gt;50%), imparting high swell-shrink capacity. During dry summer, soil shrinks forming vertical cracks up to 10 cm wide and &gt;80 cm deep. Winter rain swells clay, closing cracks and creating internal shear stresses, shiny oblique slickensides, and gilgai microrelief.
+
+Profile stratigraphy: Ap (0–25 cm, dark greyish-black topsoil with self-mulch) - Bss (25–85 cm, vertic horizon with slickensides) - Ck (85–130 cm, calcareous clay alluvial substrate).
+
+Land Use: Most fertile agricultural soil of Israel for wheat, cotton, and corn.</item>
+
+        <item>Arid Calcisol / Reg (Aridic Calcisol / Gypsisol) is the desert soil of hyper-arid and arid regions of Southern Israel (Negev Desert, Arava Valley, Judean Desert).
+
+Geology &amp; Tectonics: Formed on desert plateaux, alluvial fans, and wadis. Eolian deposition of Saharan loess dust plays a major role.
+
+Pedology &amp; Minerals: Surface is armored by a stony desert pavement (Reg) — a mosaic of dark ventifact gravel produced by wind deflation. Beneath the pavement lies a vesicular porous Av crust, underlain by a white petrocalcic Bk horizon (caliche / kunkur) and deeper gypsic By horizon with gypsum crystals.
+
+Profile stratigraphy: Av (Reg, 0–5 cm, vesicular desert crust) - Bk (5–50 cm, white calcic horizon) - By/Cy (50–110 cm, gypsic horizon).
+
+Land Use: Extensive desert grazing, solar installations, date palm oasis agriculture.</item>
+
+        <item>Desert Rendzina (Leptic Calcisol / Rendzic Leptosol) is a pale, highly calcareous soil developed on soft chalk and marl in semi-arid to arid regions of Israel (Judean Foothills — Shefela, Northern Negev).
+
+Geology &amp; Tectonics: Formed on Cretaceous and Paleogene chalky sediments (Menuha and Mishash formations). Soft chalk parent rock undergoes rapid physical and chemical weathering under eolian dust fallout and seasonal rain.
+
+Pedology &amp; Minerals: Characterized by pale creamy-grey to white color throughout and extremely high calcium carbonate content (30–60% CaCO3). Alkaline reaction (pH &gt;8.0) and modest organic matter content.
+
+Profile stratigraphy: Ahk (0–20 cm, pale humic calcareous topsoil) - ACk (20–55 cm, creamy transition layer with chalk fragments) - Ck (55–100 cm, soft chalk bedrock).
+
+Land Use: Olive groves, almond orchards, and winter rainfed field crops in Shefela.</item>
     </string-array>
-
 </resources>

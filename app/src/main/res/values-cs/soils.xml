@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="soil_names">
-
         <item>Alpinské půdní formy</item>
         <item>Antropogenní půdy</item>
+        <item>Arenosoly</item>
         <item>Černice</item>
         <item>Černozemě</item>
         <item>Černozemě s černicemi</item>
@@ -23,263 +23,269 @@
         <item>Pelozemě</item>
         <item>Podzoly</item>
         <item>Pseudogleje s kambizeměmi oglejenými</item>
-        <item>Regozemě, kambizemě  a podzoly arenické</item>
+        <item>Regozemě, kambizemě a podzoly arenické</item>
         <item>Rendziny</item>
         <item>Smonice</item>
         <item>Šedozemě</item>
         <item>Zasolené půdy</item>
-
-
+        <item>Terra Rossa (Středomořská červenozem)</item>
+        <item>Hamra (Pobřežní červený písčitý jílovec)</item>
+        <item>Grumusol (Izraelský Vertisol)</item>
+        <item>Aridní Calcisol / Reg (Negevská pouštní půda)</item>
+        <item>Pouštní Rendzina (Izraelská Rendzina na křídě)</item>
     </string-array>
 
     <string-array name="soil_texts">
+        <item>Alpinské půdní formy se na území České republiky nacházejí nad horní hranicí lesa v nejvyšších pohořích (Krkonoše, Hrubý Jeseník, Šumava, Český les).
 
-        <item>Alpinské půdní formy se na území České republiky nacházejí nad horní hranicí lesa v pohořích (např. Krkonoše, Český les).</item>
+Pedogeneze probíhá v chladném a trvale vlhkém alpínském klimatu na mrazem rozpadlých horninách (žuly, ruly, svory). Charakteristický je vzik surového organického horizontu (mor) a kryoturbační jevy (mrazové třídění kamenů, soliflukce).
 
-        <item>Antropogenní půdy jsou druhem půd, které byly vytvářeny nebo silně upravovány v důsledku dlouhodobé lidské činnosti, například zavlažováním či přidáváním organického odpadu. Mohou být vytvořeny z jakéhokoliv půdního typu a běžně se vyskytují v oblastech, kde se zemědělství praktikuje po staletí. Protože lze antropogenní půdy nalézt na celém světě, je mocnost a složení jejich půdních horizontů velmi variabilní</item>
+Stratigrafie profilu: O - Ah - C - R (Cryosoly a horské Leptosoly).
 
-        <item>Černice se vytvářejí se z nezpevněných karbonátových či sorpčně nasycených substrátů v depresních polohách černozemních oblastí a na těžších substrátech. Černice jsou semihydromorfní, hlubokohumózní půdy (více než 30 cm); v podstatě se jedná o hydromorfní černozemě. Vyznačují se černickým horizontem Acn s vyšším obsahem humusu než u černozemí a redoximorfními znaky, jako např. bročky či skvrnitostí substrátu.
-            \n\n
-Původní vegetací jsou olšiny či vlhké louky. Hlavními půdotvornými procesy jsou intenzivní humifikace a glejový proces.</item>
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/%C4%8Cernice_(pedologie)
+Zdroj: ČGS / Taxonomický klasifikační systém půd ČR</item>
 
-        <item>
-            Černozemě vznikly na kyprých karbonátových sedimentech: spraších, hlínách, vápnitých terciérních jílech a vápnitých píscích, v rovinatém terénu (do 300 m n. m.). Vyznačují se nedostatkem skeletu. Černozemě jsou půdy semiaridního až semihumidního kontinentálního klimatu s horkým létem a drsnou zimou. Hlavním pedogenetickým znakem je hromadění kvalitního humusu pod stepní až lesostepní vegetací v podmínkách nepromyvného až periodicky promyvného vodního režimu. Současně dochází ke slabému vyluhování, takže karbonáty se posunují směrem dolů a hromadí se na bázi horizontu A, díky čemuž vzniká kalcický horizont.
-    \n\n
-V typickém profilu černozemě je nejnápadnější mocný hnědavě tmavošedý až šedočerný humusový horizont (tzv. černozemní) sahající do hloubky 60 centimetrů, spolu s přechodným horizontem až do hloubky 100 cm. Struktura humusového horizontu je drobtovitá. Hluboký humusový horizont vzniká díky působení edafonu, přičemž díky působení makroedafonu dochází ke vzniku krotoviny – pronikání humusu do spodních horizontů. Půda obsahuje vysoký podíl volných prostorů. Mnohé černozemě mohou postrádat uhličitan vápenatý, ale mají dostatek dvojmocných bází, jejich reakce zůstává mírně alkalická nebo maximálně neutrální. Černozemě se vyznačují nízkým poměrem uhlíku ku dusíku.
-    \n\n
-Původní vegetací jsou habrové a subxerofilní teplomilné doubravy. Hlavním půdotvorným procesem je intenzivní humifikace probíhající pod stepní vegetací.
-    \n\n
-Stratigrafie půdního profilu: Ac – A/Ck – K – Ck nebo Ap – A – Ac – Ck
-    \n\n
-Subtypy: modální, vyluhovaná, karbonátová
-    \n\n
-V ČR se černozemě nacházejí v moravských úvalech, středním Polabí, dolním Povltaví a dolním Poohří. U nás, stejně jako v celé střední Evropě, jsou reliktní, vznikly v sušších, kontinentálnějších podnebných podmínkách než jsou dnešní.
-               \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/%C4%8Cernosol
-        </item>
+        <item>Antropogenní půdy (Technosoly a Anthrosoly) vznikly nebo byly zásadním způsobem přetvořeny lidskou činností — navážkami, těžbou, rekultivacemi nebo staletým přidáváním organických a minerálních látek.
 
-        <item>
-        Černice se vytvářejí se z nezpevněných karbonátových či sorpčně nasycených substrátů v depresních polohách černozemních oblastí a na těžších substrátech. Černice jsou semihydromorfní, hlubokohumózní půdy (více než 30 cm); v podstatě se jedná o hydromorfní černozemě. Vyznačují se černickým horizontem Acn s vyšším obsahem humusu než u černozemí a redoximorfními znaky, jako např. bročky či skvrnitostí substrátu.
-        \n\n
-        Původní vegetací jsou olšiny či vlhké louky. Hlavními půdotvornými procesy jsou intenzivní humifikace a glejový proces.
-        \n\n
-        Stratigrafie půdního profilu: Acn – ACg – Cg nebo Ap (g) – AG – CG
-        \n\n
-        Subtypy: modální, fluvická, glejová, arenická, pelická.
-                    \n\n
-        Zdroj: https://cs.wikipedia.org/
-        </item>
+Složení profilu je velmi variabilní. Často obsahují technogenní příměsi (cihly, popel, sklo, škváru, průmyslové odpady). Nacházejí se v městských a průmyslových aglomeracích, na výsypkách a haldách.
 
-        <item>
-Název fluvizem je odvozen od latinského fluvius - řeka. Dříve zvány nivní půdy. Fluvizemě se nachází v nivách vodních toků a vznikají z povodňových sedimentů. Jsou charakteristické fluvickými znaky: vrstevnatostí a nepravidelností rozložení organických látek. Zrnitost fluvizemě závisí na rychlosti vodního toku a vzdálenosti od řečiště. Fluvizemě se vyznačují příznivými fyzikálními vlastnostmi, nacházejí se ve větších plochách, zejména nížinách, a půdotvorný proces je periodicky přerušován akumulační činností vodního toku; braunifikace je jen obtížně prokazatelná. Mimo období občasných záplav nejsou fluvizemě ovlivňovány nadbytečnou vlhkostí. Projevy glejového procesu jsou v půdním profilu patrné až hluboko. Obsah humusu je střední, avšak prohumóznění je značně hluboké.
-\n\n
-Původní vegetací jsou lužní lesy a jiné lužní porosty.
-\n\n
-Stratigrafie půdního profilu: O - Ah - M - C
-\n\n
-Subtypy: modální a glejová.
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Fluvisol
-        </item>
+Stratigrafie profilu: Ap - M - C (pohřbený původní profil).
 
-        <item>
-Název glej pochází z lidové ukrajinštiny a značí maz, klih.
-  \n\n
-Ze všech půdotvorných činitelů převládá u glejů nejvíce působení mělce pod povrchem ležící podzemní vody. Vzlínající podzemní voda podmiňuje v glejích nedostatek vzdušného kyslíku, a proto dochází v půdním profilu k redukčním pochodům,
-            při nichž se sloučeniny trojmocného železa redukují na sloučeniny železa dvojmocného. V důsledku těchto procesů se glejový horizont Gr vyznačuje zelenomodrými nebo okrově šedými barvami a nápadným skvrněním. V části půdního profilu nad horizontem Gr pak probíhají střídavě redukční a oxidační pochody podle toho, jak během roku kolísá hladina podzemní vody. Za vlhka je horizont Gr plastický, za sucha naopak velmi pevný.
-  \n\n
-Vedle horizontu Gr mohou mít gleje zrašelinělý humusový horizont akumulace organických látek. Gleje mají různá stádia vývoje podle mocnosti a hloubky výskytu horizontu Gr, existence oxidovaných partií a hydrogenních organických horizontů. Směrem do hloubky dochází k růstu hydromorfismu.
-  \n\n
-Gleje mají různou zrnitost a chemické vlastnosti, většinou jsou však kyselé až mírně kyselé s nenasyceným až mírně nasyceným sorpčním komplexem. Humusový horizont bývá tmavě šedohnedý prostoupený rezivě hnědými skvrnami a pruhy uspořádanými podle kořenů a bývá většinou horší kvality.
-  \n\n
-Glejové půdy jsou azonální, nacházejí se zejména na dně terénních depresí, v nejnižších částech širších niv nebo na úzkých nivách malých toků, a to zejména na nevápnitých vodních sedimentech. Často můžeme glej nalézt na rozhraní rašelinných půd.
-  \n\n
-Původní vegetací jsou lužní lesy a později kyselé louky. Hlavním půdotvorným procesem je glejový proces.
-  \n\n
-Stratigrafie půdního profilu: At (– T) – Gro – Gr
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Glejosol
-        </item>
+Zdroj: Pedologická encyklopedie / WRB 2022</item>
 
-        <item>
-Hnědozem je půdní typ typický svou hnědou barvou, od níž je odvozen jeho název. Vzniká půdotvorným procesem zvaným ilimerizace. Je méně kvalitní než černozemě (vyjma extrémně suchých období). Hnědozemě mají jen málo diferenciované vzájemné půdní horizonty.
-    \n\n
-Hnědozemě jsou typické pro rovinaté či jen mírně zvlněné oblasti, kde se dříve vyskytovaly spraše či sprašové hlíny vznikající převážně v dobách ledových v předpolí ledovců. Původní vegetační pokrytí bylo tvořeno listnatým lesem, který později ustoupil zemědělskému využití. V současnosti se jedná o široce využívanou zemědělskou půdu.
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Hn%C4%9Bdozem
-        </item>
+        <item>Arenosoly jsou hluboké písčité půdy vyvinuté z eolických (vátých) nebo fluviálních písků. Vyznačují se lehkou zrnitostí (&gt; 85 % písku) a velmi nízkým obsahem jílu a humusu.
 
-        <item>
-Kambizem je typ půdy, patřící mezi kambisol. Jedná se o nejrozšířenější půdní typ na území České republiky. Dříve byl nazýván hnědou (lesní) půdou. Název je odvozen z latinského slova cambiare, změnit.
-      \n\n
-Je vázána na silně členité reliéfy. Nachází se ve svažitých podmínkách v hlavních souvrstvích svahovin magmatitů a metamorfitů a zpevněných sedimentárních hornin. Mateční horniny jsou většinou nekarbonátové, skeletnaté, a proto je v půdní hmotě dostatek materiálu, který poměrně lehko podléhá zvětrávání, čímž se neustále uvolňují živiny, železo a jiné látky.
-      \n\n
-Kambizemě se vyskytují v mírném humidním klimatickém pásmu, a to především pod listnatými lesy. Vyznačují se kambickým hnědým metamorfovaným horizontem bez jílových povlaků. Co se týče zrnitosti jsou kambizemě nejčastěji hlinité. Karbonáty, pokud vůbec byly v půdní hmotě, jsou úplně vyluhované. Kambizemě jsou velice rozmanité z hlediska trofismu (minerálního bohatství půdy, jež podmiňuje nasycenost či nenasycenost půd a tím i jejich odolnost vůči okyselení a podzolizaci), zrnitosti, chemických i fyzikálních vlastností a forem nadložního humusu (mul s příměsí moderu). Kambizemě jsou převážně hluboké až velmi hluboké půdy a v jejich vlastnostech se odráží vliv půdotvorného substrátu a nadmořské výšky (tzv. bioklimatický činitel). S nadmořskou výškou stoupá hloubka půdy, zvyšuje se její kyprost, roste obsah humusu a hloubka prohumóznění, zároveň však větší množství srážek způsobuje větší vymývání. Kambizemě se vyznačují bohatým podílem volných prostorů mezi agregáty i uvnitř agregátů a vysokou biotickou aktivitou. Kambizemě jsou vývojově mladé půdy a vyvinuly se nejčastěji z rankerů a pararendzin.
-      \n\n
-Původní vegetací jsou listnaté lesy (dubohabrové až horské bučiny). Hlavními půdotvornými procesy jsou humifikace a sialitizace, tj. sialitické zvětrávání s tvorbou druhotného jílu bohatého na křemík, spojená s hnědnutím.
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Kambizem
-        </item>
+Mají extrémně vysokou propustnost pro vodu a nízkou retenční schopnost pro živiny, což vede k náchylnosti k větrné erozi a přísuškům. V ČR se vyskytují na pískách v Polabí, Jihočeských pánvích a na Jižní Moravě (Hodonínská Dúbrava).
 
-        <item>
-            Kambizem dystrická je značně nasycená hliníkem (více než 30 %), zemědělské půdy mají nasycenost horizontu Bv do 30 %, lesní půdy do 20% u lesních půd.
+Stratigrafie profilu: Ah - C1 - C2 (Arenosoly / Arenické Regozemě).
 
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Kambizem
-        </item>
+Zdroj: WRB 2022 / ČGS</item>
 
-        <item>Kambizemě eutrofní vznikají z ultrabazických substrátů
+        <item>Černice (Gleyic Chernozems / Phaeozems) se vytvářejí z nezpevněných karbonátových substrátů v depresních polohách černozemních oblastí a na těžších nivních sedimentech.
 
-        </item>
+Jsou to semihydromorfní, hlubokohumózní půdy (humusový horizont Acn &gt; 30-60 cm) s periodickým vlivem podzemní vody. V podloží se objevují redoximorfní znaky (rezavé skvrny, Fe-Mn bročky) a gleyové redukční zbarvení.
 
-        <item>Kambizemě kyselé
+Stratigrafie profilu: Acn - ACg - Cg nebo Ap - Acn - Gro - Gr.
 
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Kambizem
-        </item>
+Zdroj: https://cs.wikipedia.org/wiki/%C4%8Cernice_(pedologie)</item>
 
-        <item>
-Terasa je v geologii a v geomorfologii podlouhlá a více méně vodorovná plošina pokrytá klastickými uloženinami říčního, jezerního, mořského, ledovcového aj. původu. Vzniká jednak erozí (vymíláním) koryta řeky, abrazí na březích jezer a moří, anebo akumulační činností vody.
-\n\n
-Nejčastější jsou říční terasy podél vodních toků, vzniklé tím, jak se vodní tok zařezával do říční nivy. Terasy jsou pak nad hladinou toku a obsahují starší, často křemičité sedimenty – štěrky, písky, jíly atd. Pokud se v údolí řeky vyskytuje několik úrovní říčních teras čili terasových stupňů, budou vrchní terasy starší než dolní. Jejich vznik odpovídá střídání akumulační (usazovací) a erozní (vymílací) činnosti řeky. Vysvětluje se kolísáním klimatu (teplých a chladných období, např. ledových dob), proměnami vodnatosti toku, kolísáním mořské hladiny, případně tektonickou činností (stoupáním či klesáním určité oblasti).
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Terasa_(geologie)
-        </item>
+        <item>Černozemě (Chernozems) jsou nejúrodnější půdy vzniklé na kyprých karbonátových sedimentech (spraších, sprašových hlínách a vápnitých píscích) v teplých a sušších nížinách do 300 m n. m.
 
-        <item>
-Leptosol je referenční třída půd v Taxonomickém klasifikačním systému půd České republiky. Název leptosol je odvozen od řeckého slova leptos, jež znamená primitivní, iniciální. Dříve byly nazývány jako nevyvinuté půdy. Jedná se o nevyvinutost z hlediska hloubky půdního profilu, obsahu skeletu a neexistence horizontu B.
-        \n\n
-Leptosoly vznikají z rozpadů pevných hornin; vyznačují se výraznou skeletovitostí až mělkostí půdního profilu. K litickému kontaktu dochází maximálně v hloubce 30 cm. Leptosoly vznikají na nových nebo vysoce odolných substrátech nebo retrográdním vývojem, kdy dochází ke vzniku nové půdy po erozním smytí půdy staré. Leptosoly jsou azonální půdy.
-        \n\n
-Do referenční třídy leptosoly náleží půdní typy: litozem, ranker, rendzina a pararendzina.
-            \n\n
-            \n\n
-            Litozem
-              \n\n
-Jedná se o slabě vyvinuté, surové a mělké půdy (do 10 cm) nacházející se na kompaktních horninách. Původním rostlinným krytem jsou většinou skalní stepi, zakrslé dřeviny a reliktní bory.
-       \n\n
-Litozemě se vyskytují na suchých půdách pahorkatin a hornatin. Jde o extrémně nepříznivé skeletovité půdy. Mohou však mít kvalitní humusový horizont, pak jsou ale nepříznivé díky vysychání či nedostatku vody (jsou vodopropustné).
-       \n\n
-Hlavním půdotvorným procesem je nevýrazná humifikace spojená buďto se slabým vnitropůdním zvětráváním nebo slabou podzolizací.
-       \n\n
-Stratigrafie půdního profilu: O – Ah – (Cr –) R
-       \n\n
-Subtypy: modální
-           \n\n
-            \n\n
-            Ranker
-             \n\n
-Název odvozen od rakouského lidového označení značícího „na příkrém svahu sídlící“. Vznikají ze skeletovitých zvětralých rozpadů silikátových hornin, které jinak mají pevnou, skalní povahu (žuly, ruly). Obsah skeletu je tím větší, čím je matečná hornina odolnější proti zvětrávání, např. na méně odolném pískovci má ranker méně skeletu, než na velmi odolném křemenci.
- \n\n
-Rankery jsou výrazněji humifikované, je možná tvorba umbrických a melanických horizontů; jsou přechodem k vyvinutějším půdám. Chemické složení hornin má podstatný vliv na reakci, formu humusu a množství živin. Např. rankery na křemičitých horninách (křemencích, buližnících) jsou extrémně kyselé, naopak na bazických vyvřelinách jsou rankery poměrně bohaté vápníkem.
- \n\n
-Původní vegetací jsou suťové lesy (lípa, javor, jasan, jilm). Rankery se nacházejí po celém území pahorkatin a hornatin, a to hlavně na strmých svazích, horských hřbetech či hřebenech a na vrcholech vyvýšenin.
- \n\n
-Hlavním půdotvorným procesem je výrazná humifikace.
- \n\n
-Stratigrafie půdního profilu: Ah – Cr – R
- \n\n
-Subtypy: modální, umbrický, melanický, kambický, dystrický, podzolový, litický, suťový.
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Leptosol
-        </item>
+Hlavním půdotvorným procesem je intenzivní humifikace pod stepní a lesostepní vegetací. Charakteristický je mocný, tmavě šedočerný černický horizont Ac (až 60 cm) s drobtovitou strukturou a bohatou biotickou aktivitou (krotoviny). Karbonáty vyplavené z povrchu se srážejí v hloubce jako kalcický horizont Ck.
 
-        <item>Kryptopodzoly mají stratigrafii O–Ah nebo Ap–Bsv–C, se seskvioxidickým spodickým horizontem, který má
-rezivou–žlutorezivou barvu. Vyznačuje se nízkou objemovou hmotností (níže 1,0 g.cm –3 ) a vysokou
-kyprostí v důsledku tvorby zaoblených mikroagregátů, vzniklých stmelením částic jílu a prachu
-uvolněným amorfním Feo. Má veškeré znaky spodického horizontu bez iluviální akumulace Fe.
-           \n\n
-Humusovou formou je nejčastěji mor a přechody k moderu. Jsou to půdy silně kyselé s velmi výrazným uvolněním volných oxidů Fe a Al a s
-vysokou nasyceností Al (> 30 %). Vytvářejí se v horských podmínkách v krycím a v hlavním souvrství
-přemístěných zvětralin lehčího zrnitostního složení (žul, pískovců apod.), (zčásti na píscích nižších
-poloh).
-                \n\n
-            Jejich areál rozšíření v horských podmínkách spadá do chladných a vlhkých oblastí
-klimatických regionů B9–10, Ko 8–9, Ku 7–8, v 6–7 lesním vegetačním stupni. Vznikly pod smíšenými
-porosty s převahou buku, smrku a jedle.
-        \n\n
-        Zdroj: http://www.uhul.cz/images/typologie/taxonomicky_klasifikacni_system_pud_v_cr.pdf
-        </item>
+Stratigrafie profilu: Ap - Ac - A/Ck - Ck.
 
-        <item>Luvizemě s luvizeměmi oglejenými
+V ČR se nacházejí v Jihomoravských úvalech, Středním Polabí, Dolním Povltaví a Poohří.
 
-        \n\n
-        Zdroj:
-        </item>
+Zdroj: https://cs.wikipedia.org/wiki/%C4%8Cernosol</item>
 
-        <item>Organozemě
+        <item>Půdní asociace černozemí na plošinách a mírných svazích přecházejících do depresí s černicemi.
 
-        \n\n
-        Zdroj:
-        </item>
+Na vyšších pozicích převládá typická podzemní vodou neovlivněná černozem na spraši, zatímco v terénních sníženinách s mělčí hladinou podzemní vody se vyvinula hydromorfní černice s mocným hlubokým humusovým horizontem a skvrnitým oglejeným podložím.
 
-        <item>Pararendziny
+Zdroj: ČGS Půdní mapa 1:50 000</item>
 
-        \n\n
-        Zdroj:
-        </item>
+        <item>Fluvizemě (Fluvisols, dříve nivní půdy) vznikají z recentních povodňových sedimentů v nivách vodních toků.
 
-        <item>Pelozemě
+Jsou charakteristické fluvickými znaky — vrstevnatostí sedimentů a nepravidelným rozložením organické hmoty podle jednotlivých povodňových vln. Zrnitost kolísá od písků a štěrků v blízkosti koryta po těžké povodňové hlíny na okrajích nivy. Jsou úrodné a podléhají občasným záplavám.
 
-        \n\n
-        Zdroj:
-        </item>
+Stratigrafie profilu: O - Ah - M1 - M2 - C.
 
-        <item>Podzoly
+Zdroj: https://cs.wikipedia.org/wiki/Fluvisol</item>
 
-        \n\n
-        Zdroj:
-        </item>
+        <item>Gleje (Gleysols) jsou hydromorfní půdy pod trvalým nebo převládajícím vlivem mělce ležící podzemní vody.
 
-        <item>Pseudogleje s kambizeměmi oglejenými
+Trvalé nasycení vodou podmiňuje nedostatek kyslíku a anaerobní redukční procesy. Trojmocné železo se redukuje na dvojmocné, což dává spodnímu redukčnímu horizontu Gr charakteristickou modrošedou, zelenavou až ocelovou barvu. V zóně kolísání hladiny vody (Gro) vznikají rezavé a okrové skvrny.
 
-        \n\n
-        Zdroj:
-        </item>
+Stratigrafie profilu: At/O - Gro - Gr.
 
-        <item>Regozemě, kambizemě  a podzoly arenické
+Zdroj: https://cs.wikipedia.org/wiki/Glejosol</item>
 
-        \n\n
-        Zdroj:
-        </item>
+        <item>Hnědozemě (Luvisols) jsou úrodné zemědělské půdy rovin a mírných svahů na spraších a sprašových hlínách v nížinách a pahorkatinách.
 
-        <item>Rendziny
-Rendzina je jedna z melanických půd. Vzniká na vápenatých a dolomitových substrátech. Je charakteristická velmi malým množstvím humusu. Příklady rendzinovitých půd jsou rendzina typická, rendzina litická, rendzina kambizemní, rendzina tanglová, rendzina sutinová a rendzina rubefikovaná.
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Rendzina
-        </item>
+Vznikají procesem ilimerizace (tektonického posunu jílovitých částic průsakem vody z povrchového eluviovaného horizontu Ev do spodního luvického horizontu Bt). Horizont Bt se vyznačuje sytě hnědou barvou a lesklými jílovými povlaky (argilany) na agregátech.
 
-        <item>
-            Smonice je půda z třetihorních smektitických jílů (montmorillonitů) v mírně zvlněném reliéfu se suchým podnebím. Nadmořská výška jejich výskytu obvykle nepřesahuje 300 m n. m. Protože je smonice extrémně těžká, vyznačuje se výraznými objemovými změnami. Smonice mají vertické znaky (trhliny, klinovité pedy a šikém skluzné plochy); vyznačují se značně mocným (50 až i více jak 80 cm) tirsovým humusovým horizontem, který je černý až šedočerný a jedná se výborný mull podobný černozemnímu. Na přechodu do substrátu dochází k pozvolnému výskytu karbonátů. Smonice jsou chemicky příznivé, fyzikálně naopak silně nepříznivé.
-   \n\n
-Původní vegetací jsou teplomilné doubravy. Hlavním půdotvorným procesem je výrazná humifikace a vertisol-efekt, který spočívá v samomulčovací schopnosti půdního povrchu (rozpad zeminy na výrazné drobné strukturní elementy).
-   \n\n
-Stratigrafie půdního profilu: Ap – As – As/Ck
-   \n\n
-V České republice nalezneme smonice pouze v severozápadních Čechách a na jižní Moravě.</item>
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Vertisol
+Stratigrafie profilu: Ap - Ev - Bt - C/Ck.
 
-        <item>
-            Šedozemě se vyskytují lokálně na periferii rozšíření černozemí, kde je již vlhčí podnebí a výrazně se vážou na spraše. Šedozemě se vyznačují hlubokým šedým melanickým horizontem, jenž může být omezen pouze na současnou ornici, a luvickým horizontem s argilany. Možný je též výraznější eluviální horizont u půdy neovlivněné orbou. Původní vegetací je lesostep. Hlavním půdotvorným procesem je intenzivní humifikace a illimerizace.
-  \n\n
-Stratigrafie půdního profilu: Ap – Ame – Bth – Ck
-  \n\n
-Subtypy: modální, rubická, oglejená.</item>
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Luvisol
+Zdroj: https://cs.wikipedia.org/wiki/Hn%C4%9Bdozem</item>
 
-        <item>
-            Zasolování půd je jedním z půdotvorných procesů. Z pohledu zemědělství a environmentalistiky se může jednat i o negativní proces zhoršování půdních vlastností. V podstatě se jedná o akumulaci rozpustných solí. S tímto jevem se setkáváme v aridním prostředí. Je spojen s vyšším obsahem solí v půdním roztoku, či podzemních vodách. Při zdvihu podzemních vod a následném vypařování dojde ke krystalizaci solí v půdě a nebo na povrchu v podobě tak zvaného výkvětu. V suchém období se často tato půda rozpadá.
- \n\n
-Problém zasolování půd, resp. podzemních vod je často spojován s nadměrným užíváním minerálních hnojiv a agrotechnikou. Při vyváženém poměru minerálních a statkových hnojiv a použití správné agrotechniky s ohledem na půdní typ tento problém nenastává.
-        \n\n
-        Zdroj: https://cs.wikipedia.org/wiki/Zasolov%C3%A1n%C3%AD_p%C5%AFd
-        </item>
+        <item>Kambizemě (Cambisols, dříve hnědé lesní půdy) jsou nejrozšířenějším půdním typem v České republice (pokrývají přes 45 % území).
 
+Vyvíjejí se v pahorkatinách, vrchovinách a horách na zvětralinách silikátových i zpevněných sedimentárních hornin. Diagnostickým znakem je hnědý kambický horizont Bv vyvinutý sialitickým zvětráváním in situ s uvolňováním železa bez iluviální akumulace jílu. Bývají hlinité až skeletovité.
 
+Stratigrafie profilu: O/Ah - Bv - BC - C.
+
+Zdroj: https://cs.wikipedia.org/wiki/Kambizem</item>
+
+        <item>Kambizemě dystrické (Dystric Cambisols) jsou silně okyselené a minerálně chudé kambizemě se sorpčním komplexem nasyceným hliníkem a vodíkem (&gt; 30 % Al v Bv horizontu).
+
+Vznikají v vyšších pahorkatinách a vrchovinách na kyselých silikátových horninách (žuly, ruly, pískovce). Nadložním humusem bývá moder až mor. Jsou využívány jako lesní půdy nebo extenzivní trvalé travní porosty.
+
+Zdroj: Taxonomický klasifikační systém půd ČR</item>
+
+        <item>Kambizemě eutrofní (Eutric Cambisols) jsou minerálně bohaté, sorpčně nasycené kambizemě vyvinuté na bazických a ultrabazických horninách (čediče, znělce, hádce, amfibolity).
+
+Mají příznivou mírně kyselou až neutrální reakci, vysokou zásobu živin (Ca, Mg) a kvalitní humusovou formu mul. Patří mezi produkčně nejúrodnější lesní a zemědělské půdy vrchovin.
+
+Zdroj: Pedologická encyklopedie</item>
+
+        <item>Kambizemě kyselé (Acidic Cambisols) tvoří přechod mezi kambizemí modální a dystrickou.
+
+Vyznačují se nízkým pH (4.0-5.5) a nenasyceným sorpčním komplexem způsobeným vyplavováním bází na chudých krystalinických horninách pod jehličnatými a smíšenými lesy.
+
+Zdroj: https://cs.wikipedia.org/wiki/Kambizem</item>
+
+        <item>Půdní mozaika kambizemí a podzolů vyvinutá na starých říčních terasách velkých vodních toků (Vltava, Labe, Morava).
+
+Terasové uloženiny jsou tvořeny křemičitými štěrky a písky. Na hlubších hlinitějších partiích teras se vyvíjejí kambizemě, zatímco na vysychavých kyselých štěrkopískách probíhá intenzivní podzolizace se vznikem podzolů.
+
+Zdroj: https://cs.wikipedia.org/wiki/Terasa_(geologie)</item>
+
+        <item>Půdní komplex členitého horského a svahového terénu na silikátových horninách.
+
+Na mírnějších svazích s hlubší zvětralinou dominují kambizemě. Na strmých skalnatých hřbetech a sutích přecházejí do mělkých rankerů (Ah-Cr-R) a na holých skalních výchozech do litozemí (Ah-R &lt; 10 cm).
+
+Zdroj: https://cs.wikipedia.org/wiki/Leptosol</item>
+
+        <item>Kryptopodzoly (Cryptopodzols) a podzoly jsou silně kyselé půdy horských poloh a kyselých pískovcových skalních měst.
+
+Kryptopodzoly mají rezavý seskvioxidický spodický horizont Bsv s vysokým obsahem amorfního Fe a Al, avšak chybí jim zřetelný vybělený eluviální horizont Ep, který je naopak typický pro plně vyvinuté podzoly (O-Ep-Bhs-C).
+
+Vznikají pod horskými smrčinami a vřesovišti na žulách, rulách a pískovcích v chladném vlhkém klimatu.
+
+Zdroj: UHÚL / Taxonomický klasifikační systém půd ČR</item>
+
+        <item>Luvizemě (Retisols / Luvisols) vykazují silnou ilimerizaci s tvorbou světle šedého eluviálního horizontu El a výrazného luvického Btd horizontu s jazykovitými průniky a jílovitými povlaky.
+
+Pokud je podložní luvický horizont těžko propustný, dochází k hromadění srážkové vody a vzniku oglejených podtypů s rezavou skvrnitostí. Vyskytují se na sprašových hlínách rovin a pahorkatin.
+
+Zdroj: Taxonomický klasifikační systém půd ČR</item>
+
+        <item>Organozemě (Histosols, rašeliníkové a slatinné půdy) jsou tvořeny organickým materiálem o mocnosti přesahující 40 cm v horních 80 cm profilu.
+
+Vznikají v trvale nasyceném vodním prostředí rašelinišť, vrchovišť a slatinišť, kde hromadění odumřelých rostlinných těl (rašeliníku, rákosu, olší) převažuje nad jejich rozkladem. Mají obrovskou retenční schopnost pro vodu a ukládají velké množství uhlíku.
+
+Stratigrafie profilu: Of (vláknitá) - Om (středně rozložená) - Oh (silně rozložená rašelina).
+
+Zdroj: https://en.wikipedia.org/wiki/Histosol</item>
+
+        <item>Pararendziny (Calcaric Leptosols) jsou mělká až středně hluboká půdy na karbonátosilikátových horninách (nečistých vápencích, slínovcích, vápnitých pískovcích, flyši a kalkarenitech).
+
+Na rozdíl od rendzin na čistých vápencích obsahují vyšší podíl silikátového jílu a prachu. Mají mocnější humózní horizont Ah a postupný přechod do zvětralé horniny Crk. Šumí s kyselinou chlorovodíkovou.
+
+Stratigrafie profilu: Ah - ACk - Crk - Rk.
+
+Zdroj: Taxonomický klasifikační systém půd ČR</item>
+
+        <item>Pelozemě (Pelosols / Clayey Cambisols) jsou těžké jílovité půdy vyvinuté ze zpevněných i nezpevněných jílovitých sedimentů (jílovitých břidlic, třetihorních jílů a slínů).
+
+Charakteristickým znakem je pelický jílovitý horizont Bp s vysokým obsahem jílovité frakce (&gt; 45 %). Vyznačují se pomalým vsakováním vody, plastičností za vlhka a tvorbou trhlin při vyschnutí.
+
+Stratigrafie profilu: Ap - Bp - IIC.
+
+Zdroj: Taxonomický klasifikační systém půd ČR</item>
+
+        <item>Podzoly (Podzols) jsou silně kyselé půdy vzniklé procesem podzolizace v chladném humidním klimatu na křemičitých pískách, pískovcích a žulách pod jehličnatými lesy nebo vřesovišti.
+
+Podzolizace spočívá v kyselém luhování: organické kyseliny z kyselého opadu (mor) rozpouštějí sloučeniny Fe a Al a vyplavují je z povrchového vyběleného eluviálního horizontu Ep (popelavě šedého). Ty se srážejí níže ve spodickém horizontu Bhs/Bs (sytě rezavohnědém až černohnědém).
+
+Stratigrafie profilu: O - Ep - Bhs - Bs - C.
+
+Zdroj: https://cs.wikipedia.org/wiki/Podzol</item>
+
+        <item>Pseudogleje (Stagnosols) vznikají periodickým městnáním (stagnací) srážkové vody na nepropustném podloží (těžké jílovité svahoviny, terciérní jíly).
+
+Profil má charakteristický mramorovaný mramorový vzhled: eluviovaný zesvětlený horizont En s Fe-Mn konkreciemi (bročky) nad nepropustným mramorovaným horizontem Bzg se střídáním rezavých oxidačních a šedých redukčních skvrn. Mimo deprese přecházejí do oglejených kambizemí.
+
+Stratigrafie profilu: Ap - En - Bzg - Cg.
+
+Zdroj: Taxonomický klasifikační systém půd ČR</item>
+
+        <item>Půdní asociace lehkých písčitých půd na eolických a fluviálních pískách.
+
+Zahrnuje nevyvinuté regozemě (Ap-C), hnědnoucí kambizemě arenické (Ap-Bv-C) a na chudých křemenných pískách pod borovými lesy plně vyvinuté arenické podzoly (O-Ep-Bs-C).
+
+Zdroj: ČGS Půdní mapa 1:50 000</item>
+
+        <item>Rendziny (Rendzic Leptosols) jsou mělké až středně hluboké tmavé půdy vyvinuté na tvrdých čistých karbonátových horninách (vápencích a dolomitech).
+
+Vyznačují se tmavým humózním horizontem Ah bohatým na vápník s drobtovitou strukturou přímo nad pevnou vápencovou skálou R. Podléhají rychlému prosakování vody a letnímu přísušku. V ČR se nacházejí v Českém krasu, Moravském krasu a na Pálavě.
+
+Stratigrafie profilu: Ah - Ck - R.
+
+Zdroj: https://cs.wikipedia.org/wiki/Rendzina</item>
+
+        <item>Smonice (Vertisols, relict tirs) jsou extrémně těžké smršťující se černé půdy vyvinuté z třetihorních smektitických jílů (montmorillonitů) v sušších teplých oblastech (Žatecko, Lounsko, Jižní Morava).
+
+Během letního dryádu vytvářejí hluboké vertikální trhliny (až 80 cm). Při dešti jíl bobtná, trhliny se uzavírají a dochází k vnitřnímu posunu půdní hmoty vznikem lesklých šikmých smykových ploch (slickensides). Mají mocný černý tirsový horizont As se samomulčovacím povrchem.
+
+Stratigrafie profilu: Ap - As - As/Ck - Ck.
+
+Zdroj: https://cs.wikipedia.org/wiki/Vertisol</item>
+
+        <item>Šedozemě (Greyic Phaeozems / Luvisols) se vyskytují lokálně na periferii rozšíření černozemí v sušších pahorkatinách na spraších.
+
+Představují přechod mezi černozemí a luvizemí: mají hluboký šedohnědý melanický horizont Ame s jazykovitým přechodem do ilimerizovaného luvického horizontu Bth s výraznými argilany.
+
+Stratigrafie profilu: Ap - Ame - Bth - Ck.
+
+Zdroj: https://cs.wikipedia.org/wiki/Luvisol</item>
+
+        <item>Zasolené půdy (Solončaky a Solonce) vznikají v aridním a semiaridním klimatu nebo lokálně v depresích sušších nížin (slaniště na Jižní Moravě — Nesyt, Čejče).
+
+Vznikají kapilárním vzlínáním mineralizované podzemní vody a jejím odpařováním na povrchu, čímž dochází k akumulaci rozpustných solí (NaCl, Na2SO4, MgSO4). Solončaky mají salinitu po celém profilu s bílými výkvěty na povrchu, Solonce mají sodíkem nasycený sloupcovitý natrický horizont Bn.
+
+Stratigrafie profilu: Az (Salic) - Bzn - Cg.
+
+Zdroj: https://cs.wikipedia.org/wiki/Zasolov%C3%A1n%C3%AD_p%C3%AFd</item>
+
+        <item>Terra Rossa (Středomořská červenozem / Rhodic Luvisol) je ikonická sytě červená až hnědočervená těžká půda vyvinutá na krasových vápencích a dolomitech v levantské a středomořské oblasti (Galilea, Judské hory, Mount Carmel v Izraeli).
+
+Geologie a tektonika: Vzniká zvětráváním svrchnokřídových a eocenních krasových vápenců spojeným s dlouhodobou eolickou akumulací jemného prachu ze Sahary a Arábie. Nerozpustný zbytek vápence bohatý na jíl se mísí s eolickým křemenným prachem.
+
+Pedologie a minerály: Intenzivní rubefikace v mediteránním klimatu s horkým suchým létem a vlhkou zimou vede ke krystalizaci oxidů železa ve formě hematitu (Fe2O3), který dává půdě charakteristický rubínově červený odstín. Obsah jílu dosahuje 50–70 % (kaolinit, ilit, smektit).
+
+Stratigrafie profilu: Ap (0–20 cm, červenohnědá ornice) - Bt (20–75 cm, rubefikovaný luvický jíl) - R (ostrá hranice na pevný krasový vápenec).
+
+Využití: Terasovitá políčka, pěstování olivovníků, vinné révy a fíků.</item>
+
+        <item>Hamra (Pobřežní červený písčitý jílovec / Chromic Arenosol / Luvisol) je červená písčitohlinitá půda izraelské pobřežní nížiny (Šaronská a Filistínská rovina).
+
+Geologie a tektonika: Vyvinula se na pleistocenních pobřežních dunách a zpevněném eolickém pískovci (kurkaru). Kurkarové hřbety tvoří paralelní pobřežní valy podél Středozemního moře vzniklé střídáním mořských transgresí a eolické sedimentace písků.
+
+Pedologie a minerály: Zvětráváním křemenných písků a uvolňováním stopových železitých minerálů dochází k povlékání písčitých zrn tenkým filmem hematitu a goethitu (chemická rubefikace). Půda je hluboká, výborně propustná, s mírně kyselou až neutrální reakcí a nízkou zásobou živin.
+
+Stratigrafie profilu: Ap (0–25 cm, červenohnědý písčitý hlinitý povrch) - Bv/Bt (25–80 cm, sytě červený jílopísčitý horizont) - C (kurkarový pískovec nebo eolický písek).
+
+Využití: Světoznámé izraelské citrusové sady (Jaffa) a intenzivní závlahové zelinářství.</item>
+
+        <item>Grumusol (Izraelský Vertisol / Pellic Vertisol) je extrémně těžká smršťující se tmavá jílovitá půda vnitrozemských údolí a aluviálních plání Izraele (Jizreelské údolí, Údolí Hula, Jordánské údolí).
+
+Geologie a tektonika: Vzniká na mocných kvartérních aluviálních a lakustrinních sedimentech v tektonických sníženinách Levantinského riftu (Mrtvomořský transformní zlom). Substrátem jsou jemnozrnné jíly splavené z okolních vápencových a čedičových pohoří.
+
+Pedologie a minerály: Dominantním jílovým minerálem je smektit (montmorillonit &gt; 50 %), který propůjčuje půdě obrovskou bobtnavost. V suchém letním období půda vysychá a smršťuje se, čímž vznikají vertikální trhliny široké až 10 cm a hluboké přes 80 cm. Při zimních deštích jíl bobtná, uzavírá trhliny a vnitřním tlakem vytváří lesklé šikmé smykové plochy (slickensides) a gilgai mikroreliéf.
+
+Stratigrafie profilu: Ap (0–25 cm, tmavě šedočerná ornice se samomulčem) - Bss (25–85 cm, vertický horizont se slickensides) - Ck (85–130 cm, vápnitý jílovitý aluvium).
+
+Využití: Nejschopnější úrodná půda Izraele pro pěstování pšenice, bavlny a kukuřice.</item>
+
+        <item>Aridní Calcisol / Reg (Negevská pouštní půda / Aridic Calcisol) je Pouštní půda extrémně aridních a hyper-aridních oblastí Jižního Izraele (Negevská poušť, Údolí Arava, Judská poušť).
+
+Geologie a tektonika: Utváří se na pouštních náhorních plošinách, křemenných a vápencových detritických výplavových kuželích a wádí. Důležitým faktorem je eolický spad jemného pouštního sprašového prachu transportovaného větry ze Sahary.
+
+Pedologie a minerály: Povrch tvoří kamenitá pouštní dlažba (Reg) — mozaika tmavých větrných hlaholů a štěrku vzniklá větrnou deflací jemných částic. Pod dlažbou leží tenký vesikulární porézní horizont Av. V podloží dochází k vysrážení sekundárního uhličitanu vápenatého ve formě bělostného kalcického horizontu Bk (caliche / kunkur) a v nejnižších partiích ke krystalizaci jehliček sádrovce (By).
+
+Stratigrafie profilu: Av (Reg, 0–5 cm, vesikulární pouštní krusta) - Bk (5–50 cm, bílý kalcický horizont) - By/Cy (50–110 cm, sádrovcový horizont).
+
+Využití: Extenzivní pouštní pastva, solární farmy, oásové zemědělství (datlové palmy).</item>
+
+        <item>Pouštní Rendzina (Izraelská Rendzina na křídě / Leptic Calcisol) je světlá, vysoce vápnitá půda vyvinutá na soft křídách a slínech v semiaridních až aridních oblastech Izraele (Judská pahorkatina — Shefela, Severní Negev).
+
+Geologie a tektonika: Vzniká na křídových a paleogenních usazeninách (senonská křída formace Menuha a Mishash). Měkké křídové podloží podléhá rychlému mechanickému a chemickému zvětrávání pod vlivem eolického spadu a sezónních srážek.
+
+Pedologie a minerály: Vyznačuje se velmi světlou krémově šedou až bílou barvou v celém profilu a extremně vysokým obsahem uhličitanu vápenatého (30–60 % CaCO3). Má alkalickou reakci (pH &gt; 8.0) a mírný obsah organické hmoty.
+
+Stratigrafie profilu: Ahk (0–20 cm, světlá humózní vápnitá ornice) - ACk (20–55 cm, krémová přechodná vrstva s úlomky křídy) - Ck (55–100 cm, měkká rypatelná křída).
+
+Využití: Pěstování olivovníků, mandloní a zimních obilovin v oblasti Shefela.</item>
     </string-array>
-
 </resources>

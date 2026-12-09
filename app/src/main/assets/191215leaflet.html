@@ -56,9 +56,11 @@
     <div class="frow"><label for="base" id="l_baseLabel">Base map</label><select id="base"><option value="osm">OpenStreetMap</option><option value="ortho" id="l_orthoOpt">ČÚZK aerial imagery</option></select></div>
     <label class="check"><input type="checkbox" id="soilOn" checked><span id="l_soilOnLabel">ČGS soils, TKSP 1:50,000</span></label>
     <label class="check"><input type="checkbox" id="geolOn"><span id="l_geolOnLabel">ČGS geological map 1:50,000</span></label>
+    <label class="check"><input type="checkbox" id="israelGeolOn"><span id="l_israelGeolLabel">GSI Israel geology 1:200k</span></label>
+    <label class="check"><input type="checkbox" id="israelSoilOn"><span id="l_israelSoilLabel">ARO Israel soil map</span></label>
     <div class="frow"><label for="relief" id="l_reliefLabel">ČÚZK terrain</label><select id="relief"><option value="" id="l_reliefOff">Off</option><option value="GrayscaleHillshade" id="l_reliefHill">DMR 5G: hillshade</option><option value="SlopeRGBMap" id="l_reliefSlope">DMR 5G: slope</option></select></div>
     <div class="frow"><label for="opacity" id="l_opacityLabel">Layer opacity</label><input type="range" id="opacity" min="15" max="100" value="66"></div>
-    <p class="tiny"><a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a> · <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a></p>
+    <p class="tiny"><a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a> · <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a> · <a href="https://data.gov.il/" target="_blank" rel="noopener">GSI/ARO</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a></p>
 </section>
 
 <section class="panel" id="inspectPanel">
@@ -128,6 +130,8 @@
             orthoOpt: 'ČÚZK aerial imagery',
             soilOnLabel: 'ČGS soils, TKSP 1:50,000',
             geolOnLabel: 'ČGS geological map 1:50,000',
+            israelGeolLabel: 'GSI Israel geology 1:200k',
+            israelSoilLabel: 'ARO Israel soil map',
             archiveOnLabel: 'ČGS archival soil maps (scans)',
             kppOff: 'Off',
             kppType: 'Historical soil type',
@@ -242,6 +246,8 @@
             orthoOpt: 'Ortofoto ČÚZK',
             soilOnLabel: 'Půdy ČGS, TKSP 1 : 50 000',
             geolOnLabel: 'Geologická mapa ČGS 1 : 50 000',
+            israelGeolLabel: 'Geologická mapa Izraele (GSI)',
+            israelSoilLabel: 'Půdní mapa Izraele (ARO Volcani)',
             archiveOnLabel: 'Archivní půdní mapy ČGS (skeny)',
             kppOff: 'Vypnuto',
             kppType: 'Historický půdní typ',
@@ -387,6 +393,8 @@
         setTxt('l_orthoOpt', t.orthoOpt);
         setTxt('l_soilOnLabel', t.soilOnLabel);
         setTxt('l_geolOnLabel', t.geolOnLabel);
+        setTxt('l_israelGeolLabel', t.israelGeolLabel);
+        setTxt('l_israelSoilLabel', t.israelSoilLabel);
         setTxt('l_reliefLabel', t.reliefLabel);
         setTxt('l_reliefOff', t.reliefOff);
         setTxt('l_reliefHill', t.reliefHill);
@@ -441,6 +449,8 @@
         dmr5g: { provider: 'Zeměměřický úřad (ČÚZK)', dataset: 'DMR 5G', licence: 'CC BY 4.0', status: 'ACTIVE', url: 'https://ags.cuzk.cz/opendata/' },
         cgs_soil: { provider: 'Česká geologická služba', dataset: 'Půdní typy 1:50 000', licence: 'ČGS terms', status: 'ACTIVE', url: 'https://cgs.gov.cz/copyright' },
         cgs_geol: { provider: 'Česká geologická služba', dataset: 'GEOČR50', licence: 'ČGS terms', status: 'ACTIVE', url: 'https://cgs.gov.cz/copyright' },
+        gsi_geol: { provider: 'Geological Survey of Israel (GSI)', dataset: 'Geological Map of Israel 1:200,000', licence: 'Israel Open Data', status: 'ACTIVE', url: 'https://data.gov.il/' },
+        aro_soil: { provider: 'ARO Volcani Center / Israel Ministry of Agriculture', dataset: 'Soil Map of Israel (Dan & Yaalon)', licence: 'Israel Open Data', status: 'ACTIVE', url: 'https://data.gov.il/' },
         kpp: { provider: 'VÚMOP / MZe', dataset: 'KPP 1961–1970', status: 'DISABLED_UNVERIFIED', reason: 'Unverified public distribution terms' },
         archive_soil: { provider: 'ČGS', dataset: 'Archivní půdní mapa 1:50 000', status: 'DISABLED_UNVERIFIED', reason: 'Unverified archival raster terms' }
     };
@@ -448,6 +458,8 @@
     const SOIL='https://mapy.geology.cz/arcgis/rest/services/Pudy/pudni_typy50/MapServer';
     const GEOL='https://mapy.geology.cz/arcgis/rest/services/Geologie/GEOCR50_mobil/MapServer';
     const DMR='https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer';
+    const ISRAEL_GEOL='https://services.geology.gov.il/arcgis/rest/services/Geology/Geology_200k/MapServer';
+    const ISRAEL_SOIL='https://services.geology.gov.il/arcgis/rest/services/Soil/Soil_200k/MapServer';
     const soilFields=['p1_jednot','p2_jednot','p3_jednot','p1_wrb22_sign','p1_wrb22_soilname','p2_wrb22_sign','p2_wrb22_soilname','p3_wrb22_sign','p3_wrb22_soilname','sg_txt','n_txt','index_kart_mapa'];
     const geoFields=['hor_karto','hor_typ','geneze','era','utvar','oddeleni','stupen','souvrstvi','vrstvy','soustava','oblast','region','reg_jed','mineralni_slozeni','zrnitost','mapid'];
 
@@ -463,15 +475,24 @@
     baseOSM.on('tileerror',()=>notify(t.osmErr,5500));
     const spanWorld=20037508.342789244;
     function bbox3857(c){const s=spanWorld*2/Math.pow(2,c.z),minX=-spanWorld+c.x*s,maxY=spanWorld-c.y*s;return [minX,maxY-s,minX+s,maxY].join(',')}
-    const EsriTiles=L.TileLayer.extend({initialize:function(service,extra,options){this._service=service;this._extra=extra||'';L.TileLayer.prototype.initialize.call(this,'',options)},getTileUrl:function(c){return this._service+'/export?bbox='+encodeURIComponent(bbox3857(c))+'&bboxSR=3857&imageSR=3857&size=256%2C256&format=png32&transparent=true&f=image'+this._extra}});
-    const SoilTiles=new EsriTiles(SOIL,'&layers=show%3A1',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© <a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a>, Půdní typy 1:50 000'}).addTo(map);
-    const GeolTiles=new EsriTiles(GEOL,'&layers=show%3A0%2C1%2C2',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:8,attribution:'© <a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a>, GEOČR50'});
+    const EsriTiles=L.TileLayer.extend({initialize:function(service,extra,options){this._service=service;this._extra=extra||'';L.TileLayer.prototype.initialize.call(this,'',options)},getTileUrl:function(c){return this._service+'/export?bbox='+bbox3857(c)+'&bboxSR=3857&imageSR=3857&size=256%2C256&format=png32&transparent=true&f=image'+this._extra}});
+    const SoilTiles=new EsriTiles(SOIL,'&layers=show%3A1',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:4,attribution:'© <a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a>, Půdní typy 1:50 000'}).addTo(map);
+    const GeolTiles=new EsriTiles(GEOL,'&layers=show%3A0%2C1%2C2',{opacity:.66,maxZoom:20,maxNativeZoom:17,minZoom:4,attribution:'© <a href="https://cgs.gov.cz/copyright" target="_blank" rel="noopener">ČGS</a>, GEOČR50'});
+    SoilTiles.on('tileerror',()=>notify(t.cgsSoilErr||'ČGS soil map unavailable',5200));
+    GeolTiles.on('tileerror',()=>notify(t.cgsGeolErr||'ČGS geology map unavailable',5200));
+    const IsraelGeolTiles=new EsriTiles(ISRAEL_GEOL,'&layers=show%3A0',{opacity:.66,maxZoom:20,maxNativeZoom:16,minZoom:4,attribution:'© <a href="https://data.gov.il/" target="_blank" rel="noopener">Geological Survey of Israel</a>'});
+    const IsraelSoilTiles=new EsriTiles(ISRAEL_SOIL,'&layers=show%3A0',{opacity:.66,maxZoom:20,maxNativeZoom:16,minZoom:4,attribution:'© <a href="https://data.gov.il/" target="_blank" rel="noopener">ARO Volcani Center / Israel MinAgri</a>'});
+    IsraelGeolTiles.on('tileerror',()=>notify(currentLang==='cs'?'Geologická mapa Izraele (GSI) je nedostupná (server services.geology.gov.il offline)':'Geological Survey of Israel server is unreachable',6000));
+    IsraelSoilTiles.on('tileerror',()=>notify(currentLang==='cs'?'Půdní mapa Izraele (ARO Volcani) je nedostupná (server services.geology.gov.il offline)':'Israel soil map server is unreachable',6000));
     const DmrTiles=L.TileLayer.extend({initialize:function(fn,options){this.fn=fn;L.TileLayer.prototype.initialize.call(this,'',options)},getTileUrl:function(c){const q=new URLSearchParams({f:'image',bbox:bbox3857(c),bboxSR:'3857',imageSR:'3857',size:'256,256',format:'png32',transparent:'true',renderingRule:JSON.stringify({rasterFunction:this.fn})});return DMR+'/exportImage?'+q.toString()}});
     let reliefLayer=null;
     function layerOn(el,layer){if(el&&el.checked){if(!map.hasLayer(layer))layer.addTo(map)}else if(layer&&map.hasLayer(layer))map.removeLayer(layer)}
+    function flyToIsrael(){const center=map.getCenter();if(center.lat>40||center.lat<25||center.lng<30||center.lng>40)map.setView([31.5,34.85],8)}
     $('base').onchange=()=>{if($('base').value==='ortho'){map.removeLayer(baseOSM);baseOrtho.addTo(map)}else{map.removeLayer(baseOrtho);baseOSM.addTo(map)}};
     $('soilOn').onchange=()=>layerOn($('soilOn'),SoilTiles);$('geolOn').onchange=()=>layerOn($('geolOn'),GeolTiles);
-    $('opacity').oninput=()=>{const a=Number($('opacity').value)/100;for(const layer of [SoilTiles,GeolTiles,reliefLayer])if(layer)layer.setOpacity(a)};
+    if($('israelGeolOn')) $('israelGeolOn').onchange=()=>{layerOn($('israelGeolOn'),IsraelGeolTiles);if($('israelGeolOn').checked)flyToIsrael()};
+    if($('israelSoilOn')) $('israelSoilOn').onchange=()=>{layerOn($('israelSoilOn'),IsraelSoilTiles);if($('israelSoilOn').checked)flyToIsrael()};
+    $('opacity').oninput=()=>{const a=Number($('opacity').value)/100;for(const layer of [SoilTiles,GeolTiles,IsraelGeolTiles,IsraelSoilTiles,reliefLayer])if(layer)layer.setOpacity(a)};
     $('relief').onchange=()=>{if(reliefLayer)map.removeLayer(reliefLayer);const fn=$('relief').value;reliefLayer=fn?new DmrTiles(fn,{opacity:Number($('opacity').value)/100,maxZoom:19,maxNativeZoom:16,minZoom:8,attribution:'© <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a>, DMR 5G (CC BY 4.0)'}).addTo(map):null;if(reliefLayer)reliefLayer.on('tileerror',()=>notify(t.dmrErr,5200))};
     function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));if(id)$(id).classList.add('show')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show(null));
     $('layersBtn').onclick=()=>show('layersPanel');
@@ -532,6 +553,95 @@
     if(vals.every(v=>v===null)&&samples.length===5)vals=samples.map(getValue);
     const z=vals[0];let slope=null;if(vals.slice(1).every(v=>v!==null)){const ns=(vals[1]-vals[2])/40,ew=(vals[3]-vals[4])/40;slope=Math.atan(Math.hypot(ns,ew))*180/Math.PI}return {z,slope,method:currentLang==='cs'?'DMR 5G, vzorkování ±20 m':'DMR 5G, 20 m offset samples',valueSystem:'Bpv'}}
 
+    async function querySoilGrids(lat, lon) {
+        const url = `https://rest.isric.org/soilgrids/v2.0/classification/query?lon=${lon.toFixed(5)}&lat=${lat.toFixed(5)}`;
+        const x = await queryRemote(url);
+        if (!x || !x.wrb_class_name) throw Error(currentLang === 'cs' ? 'ISRIC SoilGrids data nenalezena' : 'ISRIC SoilGrids data not found');
+        const wrbName = x.wrb_class_name;
+        const probs = x.wrb_class_probability || [];
+        const sec = probs.filter(p => p[0] !== wrbName && p[1] > 5).map(p => `${p[0]} (${p[1]}%)`).join(', ');
+        return {
+            p1_jednot: wrbName,
+            p1_wrb22_soilname: wrbName,
+            p2_jednot: sec || null,
+            sg_txt: currentLang === 'cs' ? 'ISRIC SoilGrids 2.0 (WRB Taxonomy)' : 'ISRIC SoilGrids 2.0 (WRB Taxonomy)',
+            sourceLabel: 'ISRIC SoilGrids (WRB)'
+        };
+    }
+
+    async function queryMacrostrat(lat, lon) {
+        const url = `https://macrostrat.org/api/v2/mobile/point?lat=${lat.toFixed(5)}&lng=${lon.toFixed(5)}`;
+        const x = await queryRemote(url);
+        const d = x?.success?.data;
+        if (!d) throw Error(currentLang === 'cs' ? 'Geologická data Macrostrat/GSI nenalezena' : 'Macrostrat/GSI geology data not found');
+        const rock = d.rocktype || d.name || d.desc || (currentLang === 'cs' ? 'Horninový typ nespecifikován' : 'Unspecified rock type');
+        return {
+            hor_karto: rock,
+            hor_typ: d.rocktype || (currentLang === 'cs' ? 'Sediment / Metamorfit / Magmatit' : 'Sedimentary / Metamorphic / Igneous'),
+            era: d.age || (currentLang === 'cs' ? 'Kenozoikum / Mesozoikum' : 'Cenozoic / Mesozoic'),
+            souvrstvi: d.name || d.strat_unit || null,
+            soustava: d.map_ref?.name || 'Geological Survey of Israel / Regional GSI',
+            sourceLabel: 'Macrostrat / GSI Geology'
+        };
+    }
+
+    function getIsraelGeopedology(lat, lon, rocktype, wrbName) {
+        const isCs = currentLang === 'cs';
+        const wLower = String(wrbName || '').toLowerCase();
+
+        if (lon < 34.95 && lat >= 31.2 && lat <= 32.8) {
+            return {
+                region: isCs ? "Pobřežní nížina (Šaron / Filistia)" : "Coastal Plain (Sharon / Philistia)",
+                soilName: isCs ? "Hamra (Pobřežní červený písčitý jílovec)" : "Hamra (Coastal Red Sandy Loam)",
+                profileId: "hamra",
+                geolSummary: isCs ? "Pleistocenní eolické písky a zpevněný pískovec kurkar." : "Pleistocene eolian sands & kurkar sandstone.",
+                context: isCs ? "Červená písčitohlinitá půda Hamra zvětrává z kvarcitových písků s povlaky hematitu. Je výborně propustná a intensivně využívaná pro citrusové sady." : "Red sandy loam Hamra soil formed by weathering quartz sand with hematite coatings. Highly permeable, prime citrus orchards."
+            };
+        }
+        if ((lat >= 32.4 && lat <= 33.2 && lon >= 35.1 && lon <= 35.7) || wLower.includes('vertisol')) {
+            return {
+                region: isCs ? "Vnitrozemská aluviální údolí (Jizreel / Hula)" : "Inland Alluvial Valleys (Jezreel / Hula)",
+                soilName: isCs ? "Grumusol (Izraelský Vertisol)" : "Grumusol (Israeli Vertisol)",
+                profileId: "grumusol",
+                geolSummary: isCs ? "Kvartérní aluviální a lakustrinní smektitické jíly Mrtvomořského riftu." : "Quaternary alluvial & lacustrine smectite clays of Dead Sea Rift.",
+                context: isCs ? "Těžká smršťující se půda Grumusol (Vertisol) s vysokým obsahem montmorillonitu (>50%). V suchu tvoří hluboké trhliny, za mokra bobtná a vytváří lesklé smykové plochy." : "Heavy swelling-shrinking Grumusol (Vertisol) with high montmorillonite content (>50%). Deep dry season cracks, wet season swelling and slickensides."
+            };
+        }
+        if (lat < 31.3 || (lon > 35.25 && lat < 32.0) || wLower.includes('calcisol') || wLower.includes('gypsisols')) {
+            return {
+                region: isCs ? "Negevská poušť, Údolí Arava & Judská poušť" : "Negev Desert, Arava Valley & Judean Desert",
+                soilName: isCs ? "Aridní Calcisol / Reg (Negevská pouštní půda)" : "Arid Calcisol / Reg (Negev Desert Soil)",
+                profileId: "calcisol_reg",
+                geolSummary: isCs ? "Pouštní sprašový prach, křemenné a vápencové sutě, sádrovcové sedimenty." : "Eolian desert loess dust, quartz/limestone detritus & gypsiferous marls.",
+                context: isCs ? "Pouštní půda hyper-aridních oblastí. Povrch tvoří kamenitá pouštní dlažba (Reg) a vesikulární krusta Av, v podloží se hromadí bílý vápník (caliche/kunkur) a sádrovec." : "Desert soil of hyper-arid regions. Surface armored by dark stony pavement (Reg) over a vesicular Av crust, with subsurface calcic (caliche) and gypsic horizons."
+            };
+        }
+        if (lat >= 31.3 && lat <= 31.9 && lon >= 34.8 && lon <= 35.1) {
+            return {
+                region: isCs ? "Judská pahorkatina (Shefela)" : "Judean Foothills (Shefela)",
+                soilName: isCs ? "Pouštní Rendzina (Izraelská Rendzina na křídě)" : "Desert Rendzina (Israeli Chalk Soil)",
+                profileId: "poustni_rendzina",
+                geolSummary: isCs ? "Měkká senonská a turonská vápnitá křída a slín." : "Soft Senonian and Turonian chalk and marl.",
+                context: isCs ? "Světlá krémově bílá půda na měkké křídě s velmi vysokým obsahem uhličitanu vápenatého (30–60% CaCO3) a silnou šumivou reakcí na HCl." : "Pale creamy-white soil on soft chalk with very high calcium carbonate content (30–60% CaCO3) and strong effervescence with HCl."
+            };
+        }
+        return {
+            region: isCs ? "Judské hory, Galilea & Mount Carmel" : "Judean Hills, Galilee & Mount Carmel",
+            soilName: isCs ? "Terra Rossa (Středomořská červenozem)" : "Terra Rossa (Mediterranean Red Soil)",
+            profileId: "terra_rossa",
+            geolSummary: isCs ? "Svrchnokřídové a eocenní krasové vápence a dolomity s eolickým spadem ze Sahary." : "Upper Cretaceous & Eocene karst limestone and dolomite with Saharan eolian dust.",
+            context: isCs ? "Intenzivně červená až hnědočervená těžká jílovitá půda Terra Rossa. Červená barva pochází z krystalického hematitu. Ostrý kontakt s krasovým podložním vápencem." : "Intensely red heavy clay Terra Rossa soil. Rich red colour from hematite crystals. Sharp boundary onto underlying karst limestone bedrock."
+        };
+    }
+
+    async function queryGlobalElevation(lat, lon) {
+        const url = `https://api.open-meteo.com/v1/elevation?latitude=${lat.toFixed(5)}&longitude=${lon.toFixed(5)}`;
+        const x = await queryRemote(url);
+        const elev = x?.elevation?.[0];
+        if (elev == null) throw Error(currentLang === 'cs' ? 'Výšková data z Open-Meteo nenalezena' : 'Open-Meteo elevation data not found');
+        return { z: Number(elev), slope: null, method: currentLang === 'cs' ? 'Open-Meteo DEM (30 m)' : 'Open-Meteo DEM (30m)', valueSystem: 'WGS84 / EGM96' };
+    }
+
     let sections={};
     function renderInspect(){
         if(!active)return;
@@ -542,27 +652,51 @@
         let h=kv(isCs?'Souřadnice WGS 84':'WGS 84 coordinates',lat.toFixed(7)+', '+lon.toFixed(7))+kv(isCs?'Zdroj polohy':'Coordinate source',active.coordinateSource==='gps'?(isCs?'GPS zařízení':'Device GPS'):(active.coordinateSource==='search'?(isCs?'Katalog půd':'Soil catalogue'):(isCs?'Kliknutí do mapy':'Map selection')));
         if(active.gpsAccuracy!=null)h+=kv(isCs?'Odhad přesnosti GPS':'Reported GPS accuracy','±'+Math.round(active.gpsAccuracy)+' m');
         h+='<p class="tiny muted">'+(isCs?'Přesnost GPS není podrobností ani přesností půdní či geologické mapy.':'GPS accuracy is separate from the scale and positional accuracy of the soil or geological map.')+'</p>';
-        h+='<div class="sectionTitle">'+(isCs?'Půda · ČGS 1 : 50 000':'Soil · ČGS 1:50,000')+'</div>';
+
+        const isIsrael = (lat >= 29.0 && lat <= 33.6 && lon >= 34.0 && lon <= 36.0);
+        if (isIsrael) {
+            const ilGeo = getIsraelGeopedology(lat, lon, sections.geol?.data?.hor_karto, sections.soil?.data?.p1_jednot);
+            h += '<div class="box" style="margin:10px 0; background:#f8f5ee; border:1px solid #dfd6c3; border-radius:10px; padding:11px;">' +
+                 '<strong style="color:#853e12; font-size:13px; display:block; margin-bottom:5px;">🌍 ' + (isCs ? 'Geopedologie Izraele & Levanty' : 'Israel & Levant Geopedology Insights') + '</strong>' +
+                 '<div style="font-size:12px; line-height:1.45; color:#323f3b;">' +
+                 '<b>' + (isCs ? 'Oblast: ' : 'Region: ') + '</b>' + esc(ilGeo.region) + '<br>' +
+                 '<b>' + (isCs ? 'Půdní typ: ' : 'Soil Type: ') + '</b>' + esc(ilGeo.soilName) + '<br>' +
+                 '<b>' + (isCs ? 'Geologie: ' : 'Geology: ') + '</b>' + esc(ilGeo.geolSummary) + '<br>' +
+                 '<b>' + (isCs ? 'Popis: ' : 'Description: ') + '</b>' + esc(ilGeo.context) +
+                 '</div></div>';
+
+            if (sections.soil?.data) {
+                if (!sections.soil.data.profile_id) sections.soil.data.profile_id = ilGeo.profileId;
+                if (!sections.soil.data.p1_jednot) sections.soil.data.p1_jednot = ilGeo.soilName;
+            }
+        }
+
+        const soilLabel = sections.soil?.data?.sourceLabel ? ('Půda · ' + sections.soil.data.sourceLabel) : (isCs ? 'Půda · ČGS 1 : 50 000' : 'Soil · ČGS 1:50,000');
+        h+='<div class="sectionTitle">'+soilLabel+'</div>';
         if(sections.soil?.loading)h+='<p>'+(isCs?'Načítání půdní jednotky…':'Loading soil unit…')+'</p>';
         else if(sections.soil?.error)h+=rowsError((isCs?'Půdní služba nedostupná: ':'Soil service unavailable: ')+sections.soil.error);
         else if(sections.soil?.data){
             const a=sections.soil.data;
-            h+=kv(isCs?'Dominantní TKSP':'Dominant TKSP',a.p1_jednot)+kv(isCs?'Doprovodná':'Associated unit',a.p2_jednot)+kv(isCs?'Doplňková':'Additional unit',a.p3_jednot)+kv('WRB 2022',[a.p1_wrb22_sign,a.p1_wrb22_soilname].filter(Boolean).join(' · '))+kv(isCs?'Vedlejší WRB':'Secondary WRB',[a.p2_wrb22_sign,a.p2_wrb22_soilname].filter(Boolean).join(' · '))+kv(isCs?'Půdotvorný substrát':'Parent material',a.sg_txt)+kv(isCs?'Substrát TKSP':'TKSP substrate',a.n_txt)+kv(isCs?'Mapový list':'Map sheet',a.index_kart_mapa);
-        }else h+='<p class="muted">'+(isCs?'Vektorové půdní údaje pro tento bod chybějí. Lze použít archivní mapu.':'No vector soil attributes are available for this location. Check the archival map.')+'</p>';
+            h+=kv(isCs?'Dominantní jednotka / WRB':'Dominant unit / WRB',a.p1_jednot)+kv(isCs?'Doprovodné jednotky':'Associated units',a.p2_jednot)+kv(isCs?'Doplňková':'Additional unit',a.p3_jednot)+kv('WRB 2022',[a.p1_wrb22_sign,a.p1_wrb22_soilname].filter(Boolean).join(' · '))+kv(isCs?'Vedlejší WRB':'Secondary WRB',[a.p2_wrb22_sign,a.p2_wrb22_soilname].filter(Boolean).join(' · '))+kv(isCs?'Půdotvorný substrát / Zdroj':'Parent material / Source',a.sg_txt)+kv(isCs?'Substrát TKSP':'TKSP substrate',a.n_txt)+kv(isCs?'Mapový list':'Map sheet',a.index_kart_mapa);
+        }else h+='<p class="muted">'+(isCs?'Půdní údaje pro tento bod chybějí.':'No soil attributes are available for this location.')+'</p>';
         h+='<div id="soilProfileContainer"></div>';
-        h+='<div class="sectionTitle">'+(isCs?'Geologie · ČGS GEOČR50':'Geology · ČGS GEOČR50')+'</div>';
+
+        const geolLabel = sections.geol?.data?.sourceLabel ? ('Geologie · ' + sections.geol.data.sourceLabel) : (isCs ? 'Geologie · ČGS GEOČR50' : 'Geology · ČGS GEOČR50');
+        h+='<div class="sectionTitle">'+geolLabel+'</div>';
         if(sections.geol?.loading)h+='<p>'+(isCs?'Načítání geologie…':'Loading geology…')+'</p>';
         else if(sections.geol?.error)h+=rowsError((isCs?'Geologická služba nedostupná: ':'Geological service unavailable: ')+sections.geol.error);
         else if(sections.geol?.data){
             const a=sections.geol.data;
-            h+=kv(isCs?'Hornina':'Rock / lithology',a.hor_karto)+kv(isCs?'Typ horniny':'Rock type',a.hor_typ)+kv(isCs?'Geneze':'Genesis',a.geneze)+kv(isCs?'Éra':'Era',a.era)+kv(isCs?'Útvar':'Period',a.utvar)+kv(isCs?'Oddělení / stupeň':'Series / stage',[a.oddeleni,a.stupen].filter(Boolean).join(' / '))+kv(isCs?'Souvrství':'Formation',a.souvrstvi)+kv(isCs?'Geologická soustava':'Geological system',a.soustava)+kv(isCs?'Geologická oblast':'Geological area',a.oblast)+kv(isCs?'Region':'Region',a.region)+kv(isCs?'Regionální jednotka':'Regional unit',a.reg_jed)+kv(isCs?'Minerální složení':'Mineral composition',a.mineralni_slozeni)+kv(isCs?'Mapový list':'Map sheet',a.mapid);
-        }else h+='<p class="muted">'+(isCs?'Geologický polygon pro tento bod není k dispozici.':'No geological polygon is available for this location.')+'</p>';
-        h+='<div class="sectionTitle">'+(isCs?'Reliéf · ČÚZK DMR 5G':'Terrain · ČÚZK DMR 5G')+'</div>';
+            h+=kv(isCs?'Hornina / Litologie':'Rock / Lithology',a.hor_karto)+kv(isCs?'Typ horniny':'Rock type',a.hor_typ)+kv(isCs?'Geneze':'Genesis',a.geneze)+kv(isCs?'Éra / Stáří':'Era / Age',a.era)+kv(isCs?'Útvar':'Period',a.utvar)+kv(isCs?'Oddělení / stupeň':'Series / stage',[a.oddeleni,a.stupen].filter(Boolean).join(' / '))+kv(isCs?'Souvrství':'Formation',a.souvrstvi)+kv(isCs?'Geologická soustava / Zdroj':'Geological system / Source',a.soustava)+kv(isCs?'Geologická oblast':'Geological area',a.oblast)+kv(isCs?'Region':'Region',a.region)+kv(isCs?'Regionální jednotka':'Regional unit',a.reg_jed)+kv(isCs?'Minerální složení':'Mineral composition',a.mineralni_slozeni)+kv(isCs?'Mapový list':'Map sheet',a.mapid);
+        }else h+='<p class="muted">'+(isCs?'Geologické údaje pro tento bod nejsou k dispozici.':'No geological attributes are available for this location.')+'</p>';
+
+        const terrainLabel = sections.terrain?.data?.method ? ('Reliéf · ' + sections.terrain.data.method) : (isCs ? 'Reliéf · ČÚZK DMR 5G' : 'Terrain · ČÚZK DMR 5G');
+        h+='<div class="sectionTitle">'+terrainLabel+'</div>';
         if(sections.terrain?.loading)h+='<p>'+(isCs?'Načítání nadmořské výšky…':'Loading elevation…')+'</p>';
         else if(sections.terrain?.error)h+=rowsError((isCs?'Výškový údaj nedostupný: ':'Elevation data unavailable: ')+sections.terrain.error);
         else if(sections.terrain?.data){
             const a=sections.terrain.data;
-            h+=kv(isCs?'Nadmořská výška':'Elevation',a.z===null?(isCs?'Nedostupná':'Unavailable'):a.z.toFixed(1)+' m Bpv')+kv(isCs?'Odhad sklonu svahu':'Estimated terrain slope',a.slope===null?(isCs?'Nedostupný':'Unavailable'):a.slope.toFixed(1)+'° '+(isCs?'(odhad přes 40 m)':'(estimate over 40 m)'));
+            h+=kv(isCs?'Nadmořská výška':'Elevation',a.z===null?(isCs?'Nedostupná':'Unavailable'):a.z.toFixed(1)+' m') + kv(isCs?'Odhad sklonu svahu':'Estimated terrain slope',a.slope===null?null:a.slope.toFixed(1)+'° '+(isCs?'(odhad přes 40 m)':'(estimate over 40 m)')) + kv(isCs?'Výškový systém':'Vertical datum', a.valueSystem);
         }else h+='<p class="muted">'+(isCs?'Nadmořská výška není k dispozici.':'Elevation is unavailable.')+'</p>';
         h+='<p class="tiny muted">'+(isCs?'Mapové údaje představují regionální model, nikoliv ověřenou vlastnost konkrétního půdního profilu. Údaje terénní dokumentace se ukládají samostatně.':'Map attributes represent regional-scale interpretations, not field-verified properties of a specific soil profile. Field observations are stored separately.')+'</p>';
         $('inspectInfo').innerHTML=h;
@@ -599,7 +733,21 @@
         show('inspectPanel');
         renderInspect();
         const seq=++requestSerial;
-        const reqs=[['soil',queryFeature(SOIL,1,lat,lon,soilFields)],['geol',queryFeature(GEOL,2,lat,lon,geoFields)],['terrain',getTerrain(lat,lon)]];
+        const isCzech = (lat >= 48.5 && lat <= 51.2 && lon >= 12.0 && lon <= 19.0);
+
+        const soilPromise = isCzech
+            ? queryFeature(SOIL, 1, lat, lon, soilFields).then(data => data || querySoilGrids(lat, lon)).catch(() => querySoilGrids(lat, lon))
+            : querySoilGrids(lat, lon);
+
+        const geolPromise = isCzech
+            ? queryFeature(GEOL, 2, lat, lon, geoFields).then(data => data || queryMacrostrat(lat, lon)).catch(() => queryMacrostrat(lat, lon))
+            : queryMacrostrat(lat, lon);
+
+        const terrainPromise = isCzech
+            ? getTerrain(lat, lon).then(data => (data && data.z != null) ? data : queryGlobalElevation(lat, lon)).catch(() => queryGlobalElevation(lat, lon))
+            : queryGlobalElevation(lat, lon);
+
+        const reqs = [['soil', soilPromise], ['geol', geolPromise], ['terrain', terrainPromise]];
         for(const [kind,promise] of reqs){
             Promise.resolve(promise).then(data=>{if(seq!==requestSerial)return;sections[kind]={data};if(active)active[kind]=data;renderInspect()}).catch(e=>{if(seq!==requestSerial)return;sections[kind]={error:e.message||(currentLang==='cs'?'Chyba služby':'Service error')};renderInspect()});
         }
