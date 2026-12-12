@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software in research or field survey, please cite it as below."
+title: "Czech Soil Map: Open Android Field Application for Soil and Geological Data"
+version: "0.5.0"
+date-released: "2026-11-28"
+authors:
+  - family-names: "Janovský"
+    given-names: "Martin"
+  - family-names: "Janovský"
+    given-names: "Roman"
+repository-code: "https://github.com/Barilac/CSM"
+url: "https://humanearthlab.eu/"
+license: "MIT"
+keywords:
+  - soil science
+  - pedology
+  - geology
+  - GIS
+  - Android
+  - Czech Republic

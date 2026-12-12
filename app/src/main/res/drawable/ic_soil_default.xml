@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <clip-path
+        android:pathData="M 24,0 C 37.25,0 48,10.75 48,24 C 48,37.25 37.25,48 24,48 C 10.75,48 0,37.25 0,24 C 0,10.75 10.75,0 24,0 Z" />
+    <!-- Topsoil Horizon A -->
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M 0,0 H 48 V 16 C 32,17 16,15 0,16 Z" />
+    <!-- Subsoil Horizon B -->
+    <path
+        android:fillColor="#795548"
+        android:pathData="M 0,16 C 16,15 32,17 48,16 V 32 C 30,31 14,33 0,32 Z" />
+    <!-- Substratum Horizon C -->
+    <path
+        android:fillColor="#D7CCC8"
+        android:pathData="M 0,32 C 14,33 30,31 48,32 V 48 H 0 Z" />
+    <!-- Outer Ring -->
+    <path
+        android:pathData="M 24,1 C 36.7,1 47,11.3 47,24 C 47,36.7 36.7,47 24,47 C 11.3,47 1,36.7 1,24 C 1,11.3 11.3,1 24,1 Z"
+        android:strokeColor="#30000000"
+        android:strokeWidth="1.5" />
+</vector>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Czech Soil Map – Human Earth Lab</title>
+    <style>
+        :root { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #20302f; background: #f7f9f8; line-height: 1.5; }
+        body { max-width: 860px; margin: 0 auto; padding: 24px; }
+        header { border-bottom: 2px solid #126b59; padding-bottom: 16px; margin-bottom: 24px; }
+        h1 { color: #126b59; margin: 0 0 8px 0; font-size: 28px; }
+        .subtitle { color: #53645f; font-size: 16px; margin: 0; }
+        .card { background: #ffffff; border: 1px solid #dbe3e1; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .badge { display: inline-block; background: #d4e9e2; color: #126b59; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 13px; }
+        .btn { display: inline-block; background: #126b59; color: #ffffff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; margin-top: 10px; }
+        .btn:hover { background: #0e5244; }
+        code { background: #eff3f1; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-family: monospace; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { border: 1px solid #dbe3e1; padding: 8px 12px; text-align: left; font-size: 14px; }
+        th { background: #f1f5f3; }
+        footer { font-size: 13px; color: #53645f; text-align: center; margin-top: 32px; border-top: 1px solid #dbe3e1; padding-top: 16px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Czech Soil Map</h1>
+    <p class="subtitle">Bezplatná terénní Android aplikace pro prohlížení a dokumentaci půdních, geologických a výškových dat v ČR</p>
+</header>
+
+<section class="card">
+    <span class="badge">Verze 0.5.0</span>
+    <h2>Ke stažení / Download</h2>
+    <p>Stáhněte si podepsaný balíček APK pro systém Android (Android 9.0+ / API level 28+):</p>
+    <p><a href="app-release.apk" class="btn">Stáhnout APK (Czech Soil Map v0.5.0)</a></p>
+    <p><strong>SHA-256 Checksum:</strong> <code>VERIFY_RELEASE_BUILD_SHA256_HASH_PLACEHOLDER</code></p>
+</section>
+
+<section class="card">
+    <h2>O aplikaci / About Software</h2>
+    <p><strong>Czech Soil Map</strong> je otevřený terénní nástroj určený pro pedology, geology, studenty a zájemce o přírodu. Umožňuje přímo v terénu prohlížet půdní typy (TKSP a WRB 2022), geologickou mapu 1:50 000, letecké snímky a výškový model DMR 5G, pořizovat terénní popisy půdních profilů, zakládat horizonty, fotografovat a exportovat data do CSV, GeoJSON a GPX.</p>
+    <p><strong>Autoři softwaru:</strong> Martin a Roman Janovský</p>
+    <p><strong>Zdrojový kód:</strong> <a href="https://github.com/Barilac/CSM" target="_blank" rel="noopener">GitHub Barilac/CSM</a> (Licence MIT)</p>
+    <p><strong>Plán a projekt:</strong> <a href="https://humanearthlab.eu/" target="_blank" rel="noopener">Human Earth Lab</a></p>
+</section>
+
+<section class="card">
+    <h2>Mapové a datové zdroje / Data Sources</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Datová sada / Vrstva</th>
+                <th>Poskytovatel</th>
+                <th>Licence / Podmínky</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>OpenStreetMap (Základní mapa)</td>
+                <td>OpenStreetMap contributors</td>
+                <td>ODbL 1.0</td>
+            </tr>
+            <tr>
+                <td>Ortofoto ČR (Letecká mapa)</td>
+                <td>Zeměměřický úřad (ČÚZK)</td>
+                <td>CC BY 4.0</td>
+            </tr>
+            <tr>
+                <td>DMR 5G (Stínovaný reliéf & výšky)</td>
+                <td>Zeměměřický úřad (ČÚZK)</td>
+                <td>CC BY 4.0</td>
+            </tr>
+            <tr>
+                <td>Půdní typy 1:50 000 (TKSP & WRB)</td>
+                <td>Česká geologická služba (ČGS)</td>
+                <td>Podmínky ČGS</td>
+            </tr>
+            <tr>
+                <td>Geologická mapa GEOČR50</td>
+                <td>Česká geologická služba (ČGS)</td>
+                <td>Podmínky ČGS</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="card">
+    <h2>Ochrana soukromí / Privacy</h2>
+    <p>Aplikace neobsahuje žádné reklamy, sledovací kód ani analytické SDK. Všechny vaše terénní zápisy, fotografie a souřadnice se ukládají 100% lokálně ve vašem telefonu a nikam se neodesílají.</p>
+</section>
+
+<footer>
+    <p>© 2020–2026 Martin a Roman Janovský · Human Earth Lab (<a href="https://humanearthlab.eu/">humanearthlab.eu</a>)</p>
+</footer>
+
+</body>
+</html>

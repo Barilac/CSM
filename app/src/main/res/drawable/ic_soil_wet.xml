@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <clip-path
+        android:pathData="M 24,0 C 37.25,0 48,10.75 48,24 C 48,37.25 37.25,48 24,48 C 10.75,48 0,37.25 0,24 C 0,10.75 10.75,0 24,0 Z" />
+    <!-- Horizon A - Wet organic topsoil -->
+    <path
+        android:fillColor="#1C2833"
+        android:pathData="M 0,0 H 48 V 14 C 32,15 16,13 0,14 Z" />
+    <!-- Horizon G - Gley Horizon (Slate bluish-gray) -->
+    <path
+        android:fillColor="#4A6572"
+        android:pathData="M 0,14 C 16,13 32,15 48,14 V 31 C 30,30 14,32 0,31 Z" />
+    <!-- Groundwater horizon (Deep saturated cyan/blue) -->
+    <path
+        android:fillColor="#1F618D"
+        android:pathData="M 0,31 C 14,32 30,30 48,31 V 48 H 0 Z" />
+    <!-- Water ripple line -->
+    <path
+        android:pathData="M 4,31 C 16,29 32,33 44,31"
+        android:strokeColor="#5DADE2"
+        android:strokeWidth="1.5" />
+    <!-- Outer Ring -->
+    <path
+        android:pathData="M 24,1 C 36.7,1 47,11.3 47,24 C 47,36.7 36.7,47 24,47 C 11.3,47 1,36.7 1,24 C 1,11.3 11.3,1 24,1 Z"
+        android:strokeColor="#30000000"
+        android:strokeWidth="1.5" />
+</vector>

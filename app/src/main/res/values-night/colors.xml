@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Soil themed dark palette -->
+    <color name="colorPrimary">#6FDBBF</color>
+    <color name="colorPrimaryDark">#00382E</color>
+    <color name="colorAccent">#E5C185</color>
+    <color name="colorSecondary">#B9CCB7</color>
+    <color name="colorTertiary">#EABF6A</color>
+    <color name="gray">#FFAAAAAA</color>
+
+    <!-- Surface and background colors -->
+    <color name="surface_light">#101413</color>
+    <color name="surface_container_light">#1C2120</color>
+    <color name="surface_container_high_light">#262C2B</color>
+    <color name="on_surface_light">#E0E3E1</color>
+    <color name="outline_light">#3F4947</color>
+    <color name="badge_text_light">#6FDBBF</color>
+</resources>

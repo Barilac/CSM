@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <clip-path
+        android:pathData="M 24,0 C 37.25,0 48,10.75 48,24 C 48,37.25 37.25,48 24,48 C 10.75,48 0,37.25 0,24 C 0,10.75 10.75,0 24,0 Z" />
+    <!-- Horizon A - Shallow Rendzina Humus -->
+    <path
+        android:fillColor="#332D29"
+        android:pathData="M 0,0 H 48 V 14 C 32,16 16,12 0,14 Z" />
+    <!-- Horizon C - Calcareous / Limestone Rock fragments -->
+    <path
+        android:fillColor="#D7CCC8"
+        android:pathData="M 0,14 C 16,12 32,16 48,14 V 48 H 0 Z" />
+    <!-- Limestone fragment shapes -->
+    <path
+        android:fillColor="#B0BEC5"
+        android:pathData="M 8,20 L 16,18 L 22,24 L 12,28 Z M 28,26 L 38,22 L 42,30 L 32,32 Z M 16,34 L 26,36 L 22,44 L 10,42 Z" />
+    <!-- Outer Ring -->
+    <path
+        android:pathData="M 24,1 C 36.7,1 47,11.3 47,24 C 47,36.7 36.7,47 24,47 C 11.3,47 1,36.7 1,24 C 1,11.3 11.3,1 24,1 Z"
+        android:strokeColor="#30000000"
+        android:strokeWidth="1.5" />
+</vector>

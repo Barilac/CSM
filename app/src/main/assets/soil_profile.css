@@ -1,0 +1,24 @@
+.csm-pf{--ink:#24342b;--muted:#647267;--line:#d9e0d8;--green:#315b43;color:var(--ink);font:15px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #1c38200c}
+.csm-pf *{box-sizing:border-box}.csm-pf-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.csm-pf-label{display:grid;gap:5px;font-size:.84rem;font-weight:700}.csm-pf input,.csm-pf select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #b9c8ba;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.csm-pf input:focus,.csm-pf select:focus,.csm-pf button:focus-visible,.csm-pf summary:focus-visible{outline:3px solid #8dbb91;outline-offset:2px}.csm-pf-status{min-height:1.25em;margin:8px 0;color:var(--muted);font-size:.9rem}.csm-pf-map-heading{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;background:#f2f6f1;border-radius:10px}.csm-pf-kicker{display:block;color:var(--muted);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.csm-pf-map-name{font-size:1.08rem}.csm-pf-wrb-value{font-weight:650}.csm-pf-overview{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.csm-pf-info{display:grid;gap:3px;padding:10px 11px;background:#fafbf9;border:1px solid #edf0eb;border-radius:9px}.csm-pf-info b{font-size:.8rem;color:var(--green)}.csm-pf-title{font-size:1rem;margin:16px 0 8px}.csm-pf-diagram{display:grid;grid-template-columns:65px minmax(130px,260px);gap:10px;align-items:stretch;padding:12px;background:#f8f7f2;border-radius:10px}.csm-pf-ruler{position:relative;min-height:270px;color:#5f665d;font-size:.75rem}.csm-pf-ruler span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}.csm-pf-layers{display:flex;flex-direction:column;border:2px solid #594b3d;border-radius:5px;overflow:hidden}.csm-pf-layer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;border:0;border-bottom:1px solid #ffffff85;padding:7px 10px;color:#1f251f;text-align:left;text-shadow:0 1px 1px #fff9;cursor:pointer;font:inherit}.csm-pf-layer strong{font-size:.95rem}.csm-pf-layer span{font-size:.78rem}.csm-pf-layer:hover,.csm-pf-layer.is-active{box-shadow:inset 0 0 0 3px #315b43}.csm-pf-detail{display:grid;gap:3px;margin:9px 0;padding:10px 12px;border-left:4px solid var(--green);background:#f3f6f2;border-radius:5px}.csm-pf-cues ul,.csm-pf-checklist ul{margin:7px 0;padding-left:22px}.csm-pf-cues li,.csm-pf-checklist li{margin:4px 0}.csm-pf-add{min-height:42px;margin-top:5px;padding:8px 13px;border:0;border-radius:8px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}.csm-pf-add:hover{background:#244832}.csm-pf-checklist{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}.csm-pf-checklist summary{font-weight:700;cursor:pointer}.csm-pf-disclaimer,.csm-pf-empty{margin:12px 0 0;padding:9px 11px;background:#fff8e8;border-left:4px solid #c69a42;color:#53482f;border-radius:4px;font-size:.84rem}.csm-pf-empty{background:#f4f6f3;border-color:#9ca99b;color:var(--muted)}
+@media(max-width:640px){.csm-pf{padding:12px}.csm-pf-controls,.csm-pf-map-heading,.csm-pf-overview{grid-template-columns:1fr}.csm-pf-diagram{grid-template-columns:58px minmax(0,1fr)}.csm-pf-ruler{min-height:240px}}
+.csm-pf-count{margin:0 0 7px;color:var(--muted);font-size:.8rem}.csm-pf-map-gloss{grid-column:1/-1;color:#506254;font-size:.92rem}.csm-pf-wrb-note{display:block;margin-top:3px;color:var(--muted)}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #1c2623;
+        --line: #2e3d37;
+        --sand: #23302b;
+        --mute: #a3b8b1;
+        --ink: #e3ebe7;
+    }
+    body, #map { background: #18221f; color: #e3ebe7; }
+    button, select, input, textarea { background: #23302b; color: #e3ebe7; border-color: #384d45; }
+    .box { background: #23302b; }
+    .horizon { background: #1f2b27; border-color: #2e3d37; }
+    .csm-pf { background: #1c2623; color: #e3ebe7; border-color: #2e3d37; }
+    .csm-pf input, .csm-pf select { background: #23302b; color: #e3ebe7; border-color: #384d45; }
+    .csm-pf-map-heading { background: #23302b; }
+    .csm-pf-info { background: #1f2b27; border-color: #2e3d37; }
+    .csm-pf-diagram { background: #1f2b27; }
+    .csm-pf-detail { background: #23302b; }
+}

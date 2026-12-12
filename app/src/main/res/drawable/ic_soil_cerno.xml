@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <clip-path
+        android:pathData="M 24,0 C 37.25,0 48,10.75 48,24 C 48,37.25 37.25,48 24,48 C 10.75,48 0,37.25 0,24 C 0,10.75 10.75,0 24,0 Z" />
+    <!-- Horizon A - Deep Chernozem Humus (Very dark charcoal/brown) -->
+    <path
+        android:fillColor="#231A15"
+        android:pathData="M 0,0 H 48 V 25 C 32,27 16,23 0,25 Z" />
+    <!-- Horizon B - Transitional Humic Horizon -->
+    <path
+        android:fillColor="#5A4738"
+        android:pathData="M 0,25 C 16,23 32,27 48,25 V 36 C 30,34 14,38 0,35 Z" />
+    <!-- Horizon C - Calcareous Loess (Golden yellow tan) -->
+    <path
+        android:fillColor="#D8B878"
+        android:pathData="M 0,35 C 14,38 30,34 48,36 V 48 H 0 Z" />
+    <!-- Outer Ring -->
+    <path
+        android:pathData="M 24,1 C 36.7,1 47,11.3 47,24 C 47,36.7 36.7,47 24,47 C 11.3,47 1,36.7 1,24 C 1,11.3 11.3,1 24,1 Z"
+        android:strokeColor="#30000000"
+        android:strokeWidth="1.5" />
+</vector>

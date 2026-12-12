@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <clip-path
+        android:pathData="M 24,0 C 37.25,0 48,10.75 48,24 C 48,37.25 37.25,48 24,48 C 10.75,48 0,37.25 0,24 C 0,10.75 10.75,0 24,0 Z" />
+    <!-- Horizon O - Organic litter (Dark pineneedle brown) -->
+    <path
+        android:fillColor="#1F140E"
+        android:pathData="M 0,0 H 48 V 9 C 32,10 16,8 0,9 Z" />
+    <!-- Horizon E - Bleached Albic Horizon (Ash gray/white) -->
+    <path
+        android:fillColor="#E2E2E2"
+        android:pathData="M 0,9 C 16,8 32,10 48,9 V 18 C 30,19 14,17 0,18 Z" />
+    <!-- Horizon B - Spodic Horizon (Rust red/iron-illuvial brown) -->
+    <path
+        android:fillColor="#922B21"
+        android:pathData="M 0,18 C 14,17 30,19 48,18 V 32 C 32,34 16,30 0,32 Z" />
+    <!-- Horizon C - Parent Sand (Beige sand) -->
+    <path
+        android:fillColor="#D5C4A1"
+        android:pathData="M 0,32 C 16,30 32,34 48,32 V 48 H 0 Z" />
+    <!-- Outer Ring -->
+    <path
+        android:pathData="M 24,1 C 36.7,1 47,11.3 47,24 C 47,36.7 36.7,47 24,47 C 11.3,47 1,36.7 1,24 C 1,11.3 11.3,1 24,1 Z"
+        android:strokeColor="#30000000"
+        android:strokeWidth="1.5" />
+</vector>

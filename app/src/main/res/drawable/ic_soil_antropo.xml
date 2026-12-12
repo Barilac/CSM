@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <clip-path
+        android:pathData="M 24,0 C 37.25,0 48,10.75 48,24 C 48,37.25 37.25,48 24,48 C 10.75,48 0,37.25 0,24 C 0,10.75 10.75,0 24,0 Z" />
+    <!-- Top disturbed urban layer -->
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M 0,0 H 48 V 16 C 32,17 16,15 0,16 Z" />
+    <!-- Artifact/brick layer (Terracotta brown with brick shapes) -->
+    <path
+        android:fillColor="#8D6E63"
+        android:pathData="M 0,16 C 16,15 32,17 48,16 V 34 C 30,33 14,35 0,34 Z" />
+    <path
+        android:fillColor="#A04000"
+        android:pathData="M 6,20 H 18 V 26 H 6 Z M 22,20 H 34 V 26 H 22 Z M 14,28 H 26 V 32 H 14 Z" />
+    <!-- Substratum -->
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M 0,34 C 14,35 30,33 48,34 V 48 H 0 Z" />
+    <!-- Outer Ring -->
+    <path
+        android:pathData="M 24,1 C 36.7,1 47,11.3 47,24 C 47,36.7 36.7,47 24,47 C 11.3,47 1,36.7 1,24 C 1,11.3 11.3,1 24,1 Z"
+        android:strokeColor="#30000000"
+        android:strokeWidth="1.5" />
+</vector>
