@@ -45,7 +45,7 @@ To build the APK locally using Gradle:
 
 ## 📄 License & Attribution Compliance
 
-* **Software License**: [MIT License](LICENSE) (`Copyright (c) 2020-2026 Roman and Martin Janovský`). Applies strictly to application source code.
+* **Software License**: [MIT License](LICENSE) (`Copyright (c) 2020-2026 Martin and Roman Janovský`). Applies strictly to application source code.
 * **Map Data Licenses**:
   - **OpenStreetMap**: ODbL 1.0 (`© OpenStreetMap contributors`)
   - **ČÚZK (Ortofoto ČR & DMR 5G)**: CC BY 4.0 (`Zeměměřický úřad, CC BY 4.0`)
@@ -60,7 +60,7 @@ If you use this software in research, educational, or professional fieldwork, pl
 
 ```bibtex
 @software{janovsky2026czechsoilmap,
-  author = {Janovský, Roman and Janovský, Martin},
+  author = {Janovský, Martin and Janovský, Roman},
   title = {Czech Soil Map: Open Android Field Application for Soil and Geological Data},
   version = {0.5.0},
   year = {2026},

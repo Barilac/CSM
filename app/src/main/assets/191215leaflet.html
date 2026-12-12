@@ -45,6 +45,7 @@
     <button id="myPosBtn" title="Location">Location</button>
     <button id="trackBtn">Transect</button>
     <button id="recordsBtn">Records</button>
+    <button id="legendBtn">Legend</button>
     <button id="langBtn" title="Switch language">CS 🇨🇿</button>
 </div>
 <div id="status" role="status"></div>
@@ -125,6 +126,7 @@
             myPosTitle: 'Show current location',
             trackBtn: 'Transect',
             recordsBtn: 'Records',
+            legendBtn: 'Legend',
             layersTitle: 'Map layers',
             baseLabel: 'Base map',
             orthoOpt: 'ČÚZK aerial imagery',
@@ -241,6 +243,7 @@
             myPosTitle: 'Otevřít zjištěnou polohu',
             trackBtn: 'Transekt',
             recordsBtn: 'Záznamy',
+            legendBtn: 'Legenda',
             layersTitle: 'Mapové podklady',
             baseLabel: 'Základní mapa',
             orthoOpt: 'Ortofoto ČÚZK',
@@ -383,6 +386,7 @@
         setAttr('myPosBtn', 'title', t.myPosTitle);
         setTxt('trackBtn', t.trackBtn);
         setTxt('recordsBtn', t.recordsBtn);
+        setTxt('legendBtn', t.legendBtn);
         setTxt('langBtn', t.langBtnText);
         setAttr('langBtn', 'title', t.langBtnTitle);
         setTxt('hintText', t.hintText);
@@ -471,7 +475,13 @@
     const map=L.map('map',{zoomControl:false,preferCanvas:true}).setView([50.073658,14.418540],12);L.control.scale({imperial:false,metric:true,position:'bottomleft'}).addTo(map);L.control.zoom({position:'bottomright'}).addTo(map);
     const baseOSM=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
     const baseOrtho=L.tileLayer('https://ags.cuzk.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,maxNativeZoom:19,attribution:'© <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a>, Ortofoto ČR (CC BY 4.0)'});
-    let statusTimer=0;function notify(s,ms=3400){$('status').innerHTML='<span>'+esc(s)+'</span>';$('status').className='show';clearTimeout(statusTimer);statusTimer=setTimeout(()=>{$('status').className=''},ms)}
+    let statusTimer=0, lastNotifyMsg='', lastNotifyTime=0;
+    function notify(s,ms=3400){
+        const now=Date.now();
+        if(s===lastNotifyMsg && (now-lastNotifyTime)<8000) return;
+        lastNotifyMsg=s; lastNotifyTime=now;
+        $('status').innerHTML='<span>'+esc(s)+'</span>';$('status').className='show';clearTimeout(statusTimer);statusTimer=setTimeout(()=>{$('status').className=''},ms);
+    }
     baseOSM.on('tileerror',()=>notify(t.osmErr,5500));
     const spanWorld=20037508.342789244;
     function bbox3857(c){const s=spanWorld*2/Math.pow(2,c.z),minX=-spanWorld+c.x*s,maxY=spanWorld-c.y*s;return [minX,maxY-s,minX+s,maxY].join(',')}
@@ -496,6 +506,13 @@
     $('relief').onchange=()=>{if(reliefLayer)map.removeLayer(reliefLayer);const fn=$('relief').value;reliefLayer=fn?new DmrTiles(fn,{opacity:Number($('opacity').value)/100,maxZoom:19,maxNativeZoom:16,minZoom:8,attribution:'© <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a>, DMR 5G (CC BY 4.0)'}).addTo(map):null;if(reliefLayer)reliefLayer.on('tileerror',()=>notify(t.dmrErr,5200))};
     function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));if(id)$(id).classList.add('show')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show(null));
     $('layersBtn').onclick=()=>show('layersPanel');
+    if($('legendBtn')) {
+        $('legendBtn').onclick=()=>{
+            if(window.AndroidBridge && typeof window.AndroidBridge.toggleLegend === 'function') {
+                window.AndroidBridge.toggleLegend();
+            }
+        };
+    }
 
     if($('langBtn')) {
         $('langBtn').onclick=()=>{
@@ -589,24 +606,117 @@
         const isCs = currentLang === 'cs';
         const wLower = String(wrbName || '').toLowerCase();
 
-        if (lon < 34.95 && lat >= 31.2 && lat <= 32.8) {
+        // 1. Mount Hermon High Karst Massif
+        if (lat >= 33.25 && lon >= 35.7) {
+            return {
+                region: isCs ? "Masiv Hory Hermon (Vysokohorský kras)" : "Mount Hermon Massif (Alpine Karst)",
+                soilName: isCs ? "Horská Rendzina & Skeletní Lithosol" : "Alpine Rendzina & Skeletal Lithosol",
+                profileId: "terra_rossa",
+                geolSummary: isCs ? "Jurské masivní krasové vápence (souvrství Hermon) a silicity." : "Jurassic massive karst limestones (Hermon Fm) & chert.",
+                context: isCs ? "Plytká kamenitá horská půda s vysokým podílem skeletu nad 1200 m n.m. Silné mrazové zvětrávání, vápencové škrapy a výhonky podložní horniny." : "Shallow stony mountain soil above 1200m ASL. Intense frost weathering, limestone karren and bedrock outcrops."
+            };
+        }
+
+        // 2. Golan Heights & Korazim Volcanic Basalt Plateau
+        if (lat >= 32.7 && lat <= 33.35 && lon >= 35.6) {
+            return {
+                region: isCs ? "Golanské výšiny & Bazaltové plato Korazim" : "Golan Heights & Korazim Basalt Plateau",
+                soilName: isCs ? "Tmavá bazaltová půda / Bazaltový Vertisol" : "Dark Basaltic Soil / Basaltic Vertisol",
+                profileId: "grumusol",
+                geolSummary: isCs ? "Neogenní a kvartérní bazaltové lávové proudy (Cover Basalt), tufy a popel." : "Neogene-Quaternary Cover Basalt lava flows, tuffs & volcanic ash.",
+                context: isCs ? "Úrodná tmavohnědá až černá těžká půda bohatá na smektit, olivín a pyroxen. Na povrchu se často vyskytují čedičové balvany a bloky." : "Fertile dark brown to black heavy clay rich in smectite, olivine & pyroxene. Basalt boulders and scree frequent on surface."
+            };
+        }
+
+        // 3. Eilat Igneous & Metamorphic Crystalline Complex
+        if (lat < 29.85 && lon <= 35.15) {
+            return {
+                region: isCs ? "Ejlatské hory (Arabsko-nábíjský štít)" : "Eilat Mountains (Arabian-Nubian Shield)",
+                soilName: isCs ? "Aridní Reg & Krystalický Lithosol" : "Arid Reg & Crystalline Lithosol",
+                profileId: "calcisol_reg",
+                geolSummary: isCs ? "Prekambrické granity, ruly, břidlice a žilné porfyry." : "Precambrian granites, gneisses, schists & porphyry dikes.",
+                context: isCs ? "Staré krystalické podloží Arabsko-nubijského štítu. Tmavé suťové pláště (Reg) bez vývoje organického horizontu v extremně aridním klimatu." : "Ancient crystalline basement of Arabian-Nubian Shield. Dark stony scree pavements (Reg) with virtually no organic horizon development in hyper-arid climate."
+            };
+        }
+
+        // 4. Dead Sea Basin, Jordan Rift Valley & Lisan Marl
+        if (lat >= 31.0 && lat <= 32.7 && lon >= 35.35 && lon <= 35.6) {
+            return {
+                region: isCs ? "Příkopová propadlina Mrtvého moře & Údolí Jordánu" : "Dead Sea Rift Valley & Jordan Basin",
+                soilName: isCs ? "Solončak & Lisan Slínová půda" : "Gleyic Solonchak & Lisan Marl Soil",
+                profileId: "calcisol_reg",
+                geolSummary: isCs ? "Pleistocenní jezeritní laminované slíny a evapority formace Lisan (halit, sádrovec)." : "Pleistocene lacustrine laminated Lisan marls & evaporites (halite, gypsum).",
+                context: isCs ? "Slaná a sádrovcovitá půda dna riftové propadliny (až -430 m n.m.). Bílý vrstevnatý slín Lisan, vysoký obsah rozpustných solí a výskyt karstopadů (sinkholes)." : "Saline & gypsiferous soil of the Dead Sea rift floor (-430m ASL). White laminated Lisan marl, high soluble salt content, sinkhole hazards."
+            };
+        }
+
+        // 5. Central Negev Makhtesh Erosion Craters (Ramon, HaKatan, HaGadol)
+        if (lat >= 30.3 && lat <= 30.9 && lon >= 34.6 && lon <= 35.1) {
+            return {
+                region: isCs ? "Erozní kráter Makhtesh Ramon & Centrální Negev" : "Makhtesh Ramon Erosion Crater & Central Negev",
+                soilName: isCs ? "Aridní Lithosol & Gypsisols erozního kráteru" : "Aridic Gypsisol & Crater Lithosol",
+                profileId: "calcisol_reg",
+                geolSummary: isCs ? "Triasové a jurské pestré pískovce, bazalty, kvarcity a sádrovce." : "Triassic & Jurassic variegated sandstones, basalts, quartzites & gypsum.",
+                context: isCs ? "Mesozoické geologické okno odkryté erozí antiklinály. Kamenité aridní půdy s bílými sádrovcovými žilami a rudými ferruginickými pískovci." : "Mesozoic geological window breached by anticlinal erosion. Stony desert soils with white gypsum veins and red ferruginous sandstones."
+            };
+        }
+
+        // 6. Beer Sheva Loess Basin & Northern Negev
+        if (lat >= 31.0 && lat <= 31.45 && lon >= 34.45 && lon <= 35.0) {
+            return {
+                region: isCs ? "Beershebská pánev & Severní Negevská sprašová plošina" : "Beer Sheva Basin & Northern Negev Loess Plateau",
+                soilName: isCs ? "Pouštní Sprašový Calcisol / Silt Loam" : "Desert Loessial Calcisol / Silt Loam",
+                profileId: "calcisol_reg",
+                geolSummary: isCs ? "Pleistocenní eolické sprašové hlíny a aluvium Wádí Beer Ševa." : "Pleistocene eolian loess silts & Wadi Beer Sheva alluvium.",
+                context: isCs ? "Světle hnědá sprašová prachovitá hlína přinesená větry ze Sahary. Náchylná k tvorbě nepropustné povrchové krusty a erozních strží (badlands)." : "Pale brown loessial silt loam deposited by Saharan dust storms. Prone to surface crusting and gullying (badlands)."
+            };
+        }
+
+        // 7. Coastal Sand Dunes & Arenosol Belt
+        if (lon < 34.82 && lat >= 31.3 && lat <= 32.7) {
+            return {
+                region: isCs ? "Pobřežní eolické duny & Písčiny" : "Coastal Sand Dunes & Arenosol Belt",
+                soilName: isCs ? "Písčitý Arenosol & Duna Kurkar" : "Sandy Arenosol & Dune Sand",
+                profileId: "hamra",
+                geolSummary: isCs ? "Kvartérní eolické křemenné dunové písky přinešené z delty Nilu." : "Quaternary eolian quartz dune sands transported from Nile delta.",
+                context: isCs ? "Světle žlutý křemenný písek s velmi nízkou vodní kapacitou. V podloží přechází do zpevněného pleistocenního pískovce Kurkar." : "Pale yellow quartz sand with very low moisture retention. Underlain by cemented Pleistocene Kurkar sandstone."
+            };
+        }
+
+        // 8. Coastal Red Sandy Loam (Hamra Belt)
+        if (lon >= 34.82 && lon < 34.98 && lat >= 31.2 && lat <= 32.8) {
             return {
                 region: isCs ? "Pobřežní nížina (Šaron / Filistia)" : "Coastal Plain (Sharon / Philistia)",
                 soilName: isCs ? "Hamra (Pobřežní červený písčitý jílovec)" : "Hamra (Coastal Red Sandy Loam)",
                 profileId: "hamra",
-                geolSummary: isCs ? "Pleistocenní eolické písky a zpevněný pískovec kurkar." : "Pleistocene eolian sands & kurkar sandstone.",
-                context: isCs ? "Červená písčitohlinitá půda Hamra zvětrává z kvarcitových písků s povlaky hematitu. Je výborně propustná a intensivně využívaná pro citrusové sady." : "Red sandy loam Hamra soil formed by weathering quartz sand with hematite coatings. Highly permeable, prime citrus orchards."
+                geolSummary: isCs ? "Pleistocenní eolické písky a zpevněný pískovec Kurkar s povlaky hematitu." : "Pleistocene eolian sands & Kurkar sandstone with hematite coatings.",
+                context: isCs ? "Červená písčitohlinitá půda Hamra zvětrává z kvarcitových písků. Je výborně propustná a intensivně využívaná pro citrusové sady." : "Red sandy loam Hamra soil formed by quartz sand weathering with hematite coatings. Highly permeable, prime citrus orchards."
             };
         }
-        if ((lat >= 32.4 && lat <= 33.2 && lon >= 35.1 && lon <= 35.7) || wLower.includes('vertisol')) {
+
+        // 9. Inland Alluvial Valleys (Jezreel, Hula, Zvulun)
+        if ((lat >= 32.4 && lat <= 33.25 && lon >= 35.05 && lon <= 35.65) || wLower.includes('vertisol')) {
             return {
-                region: isCs ? "Vnitrozemská aluviální údolí (Jizreel / Hula)" : "Inland Alluvial Valleys (Jezreel / Hula)",
+                region: isCs ? "Vnitrozemská aluviální údolí (Jizreel / Hula / Zvulun)" : "Inland Alluvial Valleys (Jezreel / Hula / Zvulun)",
                 soilName: isCs ? "Grumusol (Izraelský Vertisol)" : "Grumusol (Israeli Vertisol)",
                 profileId: "grumusol",
                 geolSummary: isCs ? "Kvartérní aluviální a lakustrinní smektitické jíly Mrtvomořského riftu." : "Quaternary alluvial & lacustrine smectite clays of Dead Sea Rift.",
                 context: isCs ? "Těžká smršťující se půda Grumusol (Vertisol) s vysokým obsahem montmorillonitu (>50%). V suchu tvoří hluboké trhliny, za mokra bobtná a vytváří lesklé smykové plochy." : "Heavy swelling-shrinking Grumusol (Vertisol) with high montmorillonite content (>50%). Deep dry season cracks, wet season swelling and slickensides."
             };
         }
+
+        // 10. Judean Foothills (Shefela)
+        if (lat >= 31.3 && lat <= 31.95 && lon >= 34.75 && lon <= 35.08) {
+            return {
+                region: isCs ? "Judská pahorkatina (Shefela)" : "Judean Foothills (Shefela)",
+                soilName: isCs ? "Pouštní Rendzina & Nari vápencová krusta" : "Desert Rendzina & Nari Calcrete Soil",
+                profileId: "poustni_rendzina",
+                geolSummary: isCs ? "Eocenní a senonská vápnitá křída se sekundární vápencovou krustou Nari." : "Eocene & Senonian chalk covered by secondary Nari calcrete crust.",
+                context: isCs ? "Světlá krémově bílá půda na měkké křídě s velmi vysokým obsahem uhličitanu vápenatého (30–60% CaCO3) a silnou šumivou reakcí na HCl." : "Pale creamy-white soil on soft chalk with very high calcium carbonate content (30–60% CaCO3) and strong effervescence with HCl."
+            };
+        }
+
+        // 11. Negev Desert & Arava Valley (General Arid Zone)
         if (lat < 31.3 || (lon > 35.25 && lat < 32.0) || wLower.includes('calcisol') || wLower.includes('gypsisols')) {
             return {
                 region: isCs ? "Negevská poušť, Údolí Arava & Judská poušť" : "Negev Desert, Arava Valley & Judean Desert",
@@ -616,17 +726,10 @@
                 context: isCs ? "Pouštní půda hyper-aridních oblastí. Povrch tvoří kamenitá pouštní dlažba (Reg) a vesikulární krusta Av, v podloží se hromadí bílý vápník (caliche/kunkur) a sádrovec." : "Desert soil of hyper-arid regions. Surface armored by dark stony pavement (Reg) over a vesicular Av crust, with subsurface calcic (caliche) and gypsic horizons."
             };
         }
-        if (lat >= 31.3 && lat <= 31.9 && lon >= 34.8 && lon <= 35.1) {
-            return {
-                region: isCs ? "Judská pahorkatina (Shefela)" : "Judean Foothills (Shefela)",
-                soilName: isCs ? "Pouštní Rendzina (Izraelská Rendzina na křídě)" : "Desert Rendzina (Israeli Chalk Soil)",
-                profileId: "poustni_rendzina",
-                geolSummary: isCs ? "Měkká senonská a turonská vápnitá křída a slín." : "Soft Senonian and Turonian chalk and marl.",
-                context: isCs ? "Světlá krémově bílá půda na měkké křídě s velmi vysokým obsahem uhličitanu vápenatého (30–60% CaCO3) a silnou šumivou reakcí na HCl." : "Pale creamy-white soil on soft chalk with very high calcium carbonate content (30–60% CaCO3) and strong effervescence with HCl."
-            };
-        }
+
+        // 12. Mediterranean Central Mountain Ridge (Judean Hills, Samaria, Mount Carmel, Central Galilee)
         return {
-            region: isCs ? "Judské hory, Galilea & Mount Carmel" : "Judean Hills, Galilee & Mount Carmel",
+            region: isCs ? "Judské hory, Samarsko, Mount Carmel & Galilea" : "Judean Hills, Samaria, Mount Carmel & Galilee",
             soilName: isCs ? "Terra Rossa (Středomořská červenozem)" : "Terra Rossa (Mediterranean Red Soil)",
             profileId: "terra_rossa",
             geolSummary: isCs ? "Svrchnokřídové a eocenní krasové vápence a dolomity s eolickým spadem ze Sahary." : "Upper Cretaceous & Eocene karst limestone and dolomite with Saharan eolian dust.",
@@ -656,6 +759,35 @@
         const isIsrael = (lat >= 29.0 && lat <= 33.6 && lon >= 34.0 && lon <= 36.0);
         if (isIsrael) {
             const ilGeo = getIsraelGeopedology(lat, lon, sections.geol?.data?.hor_karto, sections.soil?.data?.p1_jednot);
+
+            if (!sections.soil || sections.soil.error || !sections.soil.data) {
+                sections.soil = {
+                    data: {
+                        p1_jednot: ilGeo.soilName,
+                        p1_wrb22_soilname: ilGeo.soilName,
+                        p2_jednot: isCs ? 'Regionální půdní typ' : 'Regional soil type',
+                        sg_txt: ilGeo.geolSummary,
+                        profile_id: ilGeo.profileId,
+                        sourceLabel: isCs ? 'Izraelská geopedologická databáze (Offline)' : 'Israel Geopedology DB (Offline)'
+                    }
+                };
+            } else {
+                if (!sections.soil.data.profile_id) sections.soil.data.profile_id = ilGeo.profileId;
+                if (!sections.soil.data.p1_jednot) sections.soil.data.p1_jednot = ilGeo.soilName;
+            }
+
+            if (!sections.geol || sections.geol.error || !sections.geol.data) {
+                sections.geol = {
+                    data: {
+                        hor_karto: ilGeo.geolSummary,
+                        hor_typ: isCs ? 'Sedimentární / Eolická' : 'Sedimentary / Eolian',
+                        era: isCs ? 'Kenozoikum / Mesozoikum' : 'Cenozoic / Mesozoic',
+                        soustava: ilGeo.region,
+                        sourceLabel: isCs ? 'Izraelská geologická databáze (Offline)' : 'Israel Geology DB (Offline)'
+                    }
+                };
+            }
+
             h += '<div class="box" style="margin:10px 0; background:#f8f5ee; border:1px solid #dfd6c3; border-radius:10px; padding:11px;">' +
                  '<strong style="color:#853e12; font-size:13px; display:block; margin-bottom:5px;">🌍 ' + (isCs ? 'Geopedologie Izraele & Levanty' : 'Israel & Levant Geopedology Insights') + '</strong>' +
                  '<div style="font-size:12px; line-height:1.45; color:#323f3b;">' +
@@ -664,11 +796,6 @@
                  '<b>' + (isCs ? 'Geologie: ' : 'Geology: ') + '</b>' + esc(ilGeo.geolSummary) + '<br>' +
                  '<b>' + (isCs ? 'Popis: ' : 'Description: ') + '</b>' + esc(ilGeo.context) +
                  '</div></div>';
-
-            if (sections.soil?.data) {
-                if (!sections.soil.data.profile_id) sections.soil.data.profile_id = ilGeo.profileId;
-                if (!sections.soil.data.p1_jednot) sections.soil.data.p1_jednot = ilGeo.soilName;
-            }
         }
 
         const soilLabel = sections.soil?.data?.sourceLabel ? ('Půda · ' + sections.soil.data.sourceLabel) : (isCs ? 'Půda · ČGS 1 : 50 000' : 'Soil · ČGS 1:50,000');

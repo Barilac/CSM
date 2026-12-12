@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Czech Soil Map</string>
+    <string name="search_soils_hint">Search soils by name or WRB...</string>
+    <string name="offline_warning_text">Offline mode: Live map tiles may be unavailable.</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="nav_header_title">Czech Soil Map</string>
@@ -16,7 +18,7 @@
 
     <string name="license_text">SOFTWARE LICENSE (MIT)
 
-Copyright (c) 2020-2026 Roman and Martin Janovský
+Copyright (c) 2020-2026 Martin and Roman Janovský
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -35,7 +37,7 @@ Copyright (C) The Android Open Source Project.
     </string>
 
     <string name="menu_acknowledgment">About &amp; Credits</string>
-    <string name="acknowledgment_text">Czech Soil Map is an open field application for inspecting soil, geological, and terrain data in the Czech Republic.\n\nDeveloped and maintained by Roman and Martin Janovský.\n\nPublic distribution prepared for Human Earth Lab (https://humanearthlab.eu/).\n\nSoftware Source Code: https://github.com/Barilac/CSM</string>
+    <string name="acknowledgment_text">Czech Soil Map is an open field application for inspecting soil, geological, and terrain data in the Czech Republic.\n\nDeveloped and maintained by Martin and Roman Janovský.\n\nPublic distribution prepared for Human Earth Lab (https://humanearthlab.eu/).\n\nSoftware Source Code: https://github.com/Barilac/CSM</string>
 
     <string name="datasources_text">REGISTERED MAP DATA SOURCES
 
@@ -67,7 +69,7 @@ Copyright (C) The Android Open Source Project.
 
 1. Controller &amp; Contact
    • Application: Czech Soil Map (csm.czechsoilmap)
-   • Maintainer: Roman and Martin Janovský (janovskym@email.cz)
+   • Maintainer: Martin and Roman Janovský (janovskym@email.cz)
    • Distribution: Human Earth Lab (https://humanearthlab.eu/)
 
 2. Local Data Storage
@@ -113,4 +115,24 @@ Copyright (C) The Android Open Source Project.
     <string name="horizon_a">A - Topsoil humus horizon (5–25 cm)</string>
     <string name="horizon_b">B - Cambic / Diagnostic horizon (25–65 cm)</string>
     <string name="horizon_c">C - Parent material / Substrate (&gt;65 cm)</string>
+
+    <!-- About & Authors UI -->
+    <string name="about_section_authors">Software Authors</string>
+    <string name="author_martin_name">Martin Janovský</string>
+    <string name="author_martin_role">Lead Developer &amp; Author</string>
+    <string name="author_roman_name">Roman Janovský</string>
+    <string name="author_roman_role">Co-Author &amp; Specialist</string>
+    <string name="about_app_description">Open Android field application for pedological survey, soil profile recording, geological browsing, and terrain analysis in the Czech Republic.</string>
+    <string name="about_section_project">Project &amp; Distribution</string>
+    <string name="about_project_desc">Public distribution prepared for Human Earth Lab.</string>
+    <string name="btn_github">GitHub Repository</string>
+    <string name="btn_hel">Human Earth Lab</string>
+    <string name="btn_contact_authors">Contact Authors</string>
+
+    <!-- License UI -->
+    <string name="license_section_mit">Software License (MIT)</string>
+    <string name="license_badge_mit">MIT Open Source</string>
+    <string name="license_badge_free">Free Use &amp; Modification</string>
+    <string name="license_copyright_line">Copyright (c) 2020–2026 Martin and Roman Janovský</string>
+    <string name="license_section_thirdparty">Third-Party Open Source Libraries</string>
 </resources>

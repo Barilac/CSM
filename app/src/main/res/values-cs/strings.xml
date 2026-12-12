@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Czech Soil Map</string>
+    <string name="search_soils_hint">Hledat půdní typ nebo WRB...</string>
+    <string name="offline_warning_text">Offline režim: Živé mapové podklady mohou být nedostupné.</string>
     <string name="navigation_drawer_open">Otevři navigaci</string>
     <string name="navigation_drawer_close">Zavři navigaci</string>
     <string name="nav_header_title">Půdní mapa České republiky</string>
@@ -16,11 +18,11 @@
 
     <string name="license_text">LICENCE SOFTWARU (MIT)
 
-Copyright (c) 2020-2026 Roman a Martin Janovský
+Copyright (c) 2020-2026 Martin a Roman Janovský
 
-Tímto se bezplatně udeluje povolení každé osobe, která získá kopii tohoto softwaru a souvisejících souboru dokumentace ("Software"), používat Software bez omezení, vcetne práv na užívání, kopírování, úpravy, slucování, publikování, distribuci, poskytování podlicencí a/nebo prodej kopií Softwaru.
+Tímto se bezplatně uděluje povolení každé osobě, která získá kopii tohoto softwaru a souvisejících souborů dokumentace ("Software"), používat Software bez omezení, včetně práv na užívání, kopírování, úpravy, slučování, publikování, distribuci, poskytování podlicencí a/nebo prodej kopií Softwaru.
 
-Výše uvedené oznámení o autorských právech a toto svolení musí být zahrnuty ve všech kopiích nebo podstatných cástech Softwaru.
+Výše uvedené oznámení o autorských právech a toto svolení musí být zahrnuty ve všech kopiích nebo podstatných částech Softwaru.
 
 SOFTWARE JE POSKYTOVÁN "TAK JAK JE", BEZ ZÁRUKY JAKÉHOKOLI DRUHU. AUTOŘI ANI DRŽITELÉ AUTORSKÝCH PRÁV NENESOU ODPOVĚDNOST ZA ŽÁDNÉ NÁROKY, ŠKODY ANI JINÉ ZÁVAZKY.
 
@@ -35,7 +37,7 @@ Copyright (C) The Android Open Source Project.
     </string>
 
     <string name="menu_acknowledgment">O aplikaci a autorech</string>
-    <string name="acknowledgment_text">Půdní mapa ČR je otevřená terénní aplikace pro prohlížení a terénní dokumentaci půdních, geologických a výškových dat v ČR.\n\nAplikaci vyvíjejí Roman a Martin Janovský.\n\nVeřejné vydání připraveno pro Human Earth Lab (https://humanearthlab.eu/).\n\nZdrojový kód softwaru: https://github.com/Barilac/CSM</string>
+    <string name="acknowledgment_text">Půdní mapa ČR je otevřená terénní aplikace pro prohlížení a terénní dokumentaci půdních, geologických a výškových dat v ČR.\n\nAplikaci vyvíjejí Martin a Roman Janovský.\n\nVeřejné vydání připraveno pro Human Earth Lab (https://humanearthlab.eu/).\n\nZdrojový kód softwaru: https://github.com/Barilac/CSM</string>
 
     <string name="datasources_text">REGISTROVANÉ MAPOVÉ ZDROJE DATA
 
@@ -67,7 +69,7 @@ Copyright (C) The Android Open Source Project.
 
 1. Správce a kontakt
    • Aplikace: Czech Soil Map (csm.czechsoilmap)
-   • Autoři: Roman a Martin Janovský (janovskym@email.cz)
+   • Autoři: Martin a Roman Janovský (janovskym@email.cz)
    • Distribuce: Human Earth Lab (https://humanearthlab.eu/)
 
 2. Lokální ukládání dat
@@ -112,4 +114,24 @@ Copyright (C) The Android Open Source Project.
     <string name="horizon_a">A – Humusový horizont (5–25 cm)</string>
     <string name="horizon_b">B – Kambrický / Diagnostický horizont (25–65 cm)</string>
     <string name="horizon_c">C – Mateční hornina / Substrát (&gt;65 cm)</string>
+
+    <!-- About & Authors UI -->
+    <string name="about_section_authors">Autoři softwaru</string>
+    <string name="author_martin_name">Martin Janovský</string>
+    <string name="author_martin_role">Hlavní vývojář a autor</string>
+    <string name="author_roman_name">Roman Janovský</string>
+    <string name="author_roman_role">Spoluautor a odborný garant</string>
+    <string name="about_app_description">Otevřená terénní aplikace pro pedologický průzkum, dokumentaci půdních profilů, prohlížení geologických dat a analýzu terénu v ČR.</string>
+    <string name="about_section_project">Projekt a distribuce</string>
+    <string name="about_project_desc">Veřejné vydání připraveno pro Human Earth Lab.</string>
+    <string name="btn_github">GitHub repozitář</string>
+    <string name="btn_hel">Human Earth Lab</string>
+    <string name="btn_contact_authors">Napsat autorům</string>
+
+    <!-- License UI -->
+    <string name="license_section_mit">Licence softwaru (MIT)</string>
+    <string name="license_badge_mit">MIT Open Source</string>
+    <string name="license_badge_free">Volné použití a úpravy</string>
+    <string name="license_copyright_line">Copyright (c) 2020–2026 Martin a Roman Janovský</string>
+    <string name="license_section_thirdparty">Knihovny třetích stran</string>
 </resources>
