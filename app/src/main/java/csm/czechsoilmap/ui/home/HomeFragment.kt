@@ -32,6 +32,7 @@ import csm.czechsoilmap.MainActivity
 import csm.czechsoilmap.R
 import csm.czechsoilmap.databinding.FragmentHomeBinding
 import csm.czechsoilmap.data.repository.SoilRepository
+import csm.czechsoilmap.data.cache.TileCacheManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -45,6 +46,9 @@ class HomeFragment : Fragment() {
 
     @Inject
     lateinit var soilRepository: SoilRepository
+
+    @Inject
+    lateinit var tileCacheManager: TileCacheManager
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
@@ -245,14 +249,22 @@ class HomeFragment : Fragment() {
         checkPendingSearch()
     }
 
+    fun triggerPendingSearch() {
+        checkPendingSearch()
+    }
+
     private fun checkPendingSearch() {
         val mainAct = activity as? MainActivity ?: return
         val soil = mainAct.pendingSoilSearch ?: return
-        mainAct.pendingSoilSearch = null
-        _binding?.activityMainWebview?.evaluateJavascript(
-            "if (window.searchSoilOnMap) { window.searchSoilOnMap('$soil'); }",
-            null
-        )
+        val webView = _binding?.activityMainWebview ?: return
+        val escapedSoil = soil.replace("\\", "\\\\").replace("'", "\\'").replace("\n", " ").replace("\r", " ")
+        webView.evaluateJavascript(
+            "(function() { if (window.searchSoilOnMap) { window.searchSoilOnMap('$escapedSoil'); return true; } return false; })()"
+        ) { result ->
+            if (result == "true" || result == "\"true\"") {
+                mainAct.pendingSoilSearch = null
+            }
+        }
     }
 
     private fun getAppLanguage(): String {
@@ -276,77 +288,17 @@ class HomeFragment : Fragment() {
             return WebResourceResponse("text/plain", "UTF-8", 200, "OK", corsHeaders, java.io.ByteArrayInputStream(ByteArray(0)))
         }
 
-        return try {
-            val url = java.net.URL(urlStr)
-            val connection = (url.openConnection() as java.net.HttpURLConnection).apply {
-                requestMethod = method
-                connectTimeout = 10000
-                readTimeout = 15000
-                instanceFollowRedirects = true
-                var hasUserAgent = false
-                request.requestHeaders?.forEach { (headerName, headerValue) ->
-                    if (!headerName.equals("Host", ignoreCase = true) &&
-                        !headerName.equals("Origin", ignoreCase = true) &&
-                        !headerName.equals("Accept-Encoding", ignoreCase = true)
-                    ) {
-                        if (headerName.equals("User-Agent", ignoreCase = true)) {
-                            hasUserAgent = true
-                        }
-                        setRequestProperty(headerName, headerValue)
-                    }
-                }
-                setRequestProperty("Accept-Encoding", "identity")
-                if (!hasUserAgent) {
-                    setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 CzechSoilMap/0.5")
-                }
-            }
-
-            val statusCode = connection.responseCode
-            val reasonPhrase = connection.responseMessage ?: "OK"
-            var mimeType = connection.contentType ?: "text/plain"
-            var encoding = "UTF-8"
-            if (mimeType.contains(";")) {
-                val parts = mimeType.split(";")
-                mimeType = parts[0].trim()
-                for (i in 1 until parts.size) {
-                    val p = parts[i].trim()
-                    if (p.lowercase().startsWith("charset=")) {
-                        encoding = p.substring(8).trim()
-                    }
-                }
-            }
-
-            var stream: java.io.InputStream = if (statusCode >= 400) {
-                connection.errorStream ?: connection.inputStream
-            } else {
-                connection.inputStream
-            }
-
-            val contentEncoding = connection.contentEncoding
-            if (contentEncoding != null && contentEncoding.equals("gzip", ignoreCase = true)) {
-                stream = java.util.zip.GZIPInputStream(stream)
-            }
-
-            val responseHeaders = mutableMapOf<String, String>()
-            connection.headerFields?.forEach { (headerName, headerValues) ->
-                if (headerName != null && headerValues.isNotEmpty()) {
-                    if (!headerName.equals("Content-Encoding", ignoreCase = true) &&
-                        !headerName.equals("Content-Length", ignoreCase = true)
-                    ) {
-                        responseHeaders[headerName] = headerValues[0]
-                    }
-                }
-            }
-            responseHeaders["Access-Control-Allow-Origin"] = "*"
-            responseHeaders["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-            responseHeaders["Access-Control-Allow-Headers"] = "*"
-            WebResourceResponse(mimeType, encoding, statusCode, if (reasonPhrase.isBlank()) "OK" else reasonPhrase, responseHeaders, stream)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            null
-        }
+        val isOffline = isNetworkUnavailable()
+        return tileCacheManager.fetchTile(urlStr, request.requestHeaders, isOffline)
     }
 
+    private fun isNetworkUnavailable(): Boolean {
+        val cm = context?.getSystemService(Context.CONNECTIVITY_SERVICE) as? android.net.ConnectivityManager ?: return false
+        val activeNet = cm.activeNetwork ?: return true
+        val caps = cm.getNetworkCapabilities(activeNet) ?: return true
+        return !caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET) ||
+               !caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
     inner class AndroidBridge {
         @JavascriptInterface
         fun getLanguage(): String = getAppLanguage()
@@ -374,34 +326,11 @@ class HomeFragment : Fragment() {
                     val appContext = context?.applicationContext ?: return@launch
                     val backupFile = File(appContext.getExternalFilesDir(null), "csm_field_backup.json")
                     backupFile.writeText(jsonString)
-
-                    // Also save JSON records to Room DB
-                    val jsonObj = org.json.JSONObject(jsonString)
-                    if (jsonObj.has("records")) {
-                        val recordsArray = jsonObj.getJSONArray("records")
-                        for (i in 0 until recordsArray.length()) {
-                            val item = recordsArray.getJSONObject(i)
-                            val lat = item.optDouble("lat", item.optDouble("latitude", 0.0))
-                            val lng = item.optDouble("lng", item.optDouble("longitude", 0.0))
-                            val title = item.optString("title", item.optString("name", "Terénní bod"))
-                            val notes = item.optString("notes", "")
-                            val soilType = item.optString("soilType", "")
-
-                            soilRepository.insertRecord(
-                                csm.czechsoilmap.data.local.entity.FieldRecordEntity(
-                                    title = title,
-                                    latitude = lat,
-                                    longitude = lng,
-                                    soilType = soilType,
-                                    notes = notes
-                                )
-                            )
-                        }
-                    }
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
             }
+            homeViewModel.backupRecordsFromJson(jsonString)
         }
 
         @JavascriptInterface

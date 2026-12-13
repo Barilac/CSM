@@ -884,21 +884,54 @@
         if (!soilName) return;
         currentLang = detectLang();
         t = I18N[currentLang] || I18N.cs;
-        active = { lat: 49.8175, lon: 15.4730, coordinateSource: 'search' };
-        show('inspectPanel');
-        renderInspect();
-        const c = $('soilProfileContainer');
-        if (c && window.CSMSoilProfile && typeof window.CSMSoilProfile.mount === 'function') {
-            window.CSMSoilProfile.mount(c, { p1_jednot: soilName }, {
-                lang: currentLang,
-                onCuesSelected: function(txt) {
-                    const el = $('fieldNote');
-                    if (el) { el.value = el.value ? el.value + '\n\n' + txt : txt; }
-                }
-            });
+
+        if ($('soilOn')) {
+            $('soilOn').checked = true;
+            layerOn($('soilOn'), SoilTiles);
         }
+
+        const cleanName = soilName.trim();
+        const lower = cleanName.toLowerCase();
+
+        const soilLocations = {
+            'černo': [50.12, 15.10],      // Polabí (Černozem / Černice)
+            'černi': [50.12, 15.10],
+            'kambi': [49.40, 15.60],      // Vysočina (Kambizem)
+            'podzol': [50.73, 15.74],     // Krkonoše (Podzol)
+            'rendzin': [49.95, 14.15],    // Český kras (Rendzina / Pararendzina)
+            'pararendzin': [49.95, 14.15],
+            'fluvi': [50.04, 15.22],      // Niva Labe (Fluvizem)
+            'niva': [50.04, 15.22],
+            'glej': [49.00, 14.77],       // Třeboňsko (Glej)
+            'hnědo': [49.98, 14.70],      // Střední Čechy (Hnědozem)
+            'hnedo': [49.98, 14.70],
+            'luvi': [49.75, 13.40],       // Plzeňsko (Luvizem)
+            'organo': [50.60, 13.50],     // Krušné hory (Organozem)
+            'rašelin': [50.60, 13.50],
+            'antropo': [50.52, 13.63],    // Mostecko (Antropozem)
+            'peloz': [49.90, 14.30],      // Pelozem
+            'regoz': [50.45, 14.58],      // Kokořínsko / Arenosol
+            'pseudoglej': [49.20, 15.00], // Vysočina (Pseudoglej)
+            'solončak': [31.20, 35.40],   // Israel Solonchak
+            'hamra': [32.10, 34.85],      // Israel Hamra
+            'grumusol': [32.60, 35.30],   // Israel Grumusol
+            'calcisol': [30.80, 34.80]    // Israel Calcisol
+        };
+
+        let targetLat = 49.7437, targetLon = 15.3386;
+        for (const [k, loc] of Object.entries(soilLocations)) {
+            if (lower.includes(k)) {
+                targetLat = loc[0];
+                targetLon = loc[1];
+                break;
+            }
+        }
+
+        map.setView([targetLat, targetLon], 13);
+        inspect(targetLat, targetLon, 'search');
+
         if (typeof notify === 'function') {
-            notify((currentLang === 'cs' ? 'Zobrazen profil z katalogu: ' : 'Catalog soil profile: ') + soilName);
+            notify((currentLang === 'cs' ? 'Zobrazen půdní typ v mapě: ' : 'Soil type displayed on map: ') + cleanName);
         }
     };
 

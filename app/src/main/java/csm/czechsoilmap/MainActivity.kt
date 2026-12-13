@@ -23,11 +23,22 @@ import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.navigation.NavigationView
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.ComposeView
+import csm.czechsoilmap.ui.components.OfflineStatusBar
+import csm.czechsoilmap.ui.theme.CSMTheme
+import csm.czechsoilmap.util.NetworkObserver
+import csm.czechsoilmap.util.NetworkStatus
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Locale
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var networkObserver: NetworkObserver
 
     private lateinit var appBarConfiguration: AppBarConfiguration
 
@@ -71,6 +82,11 @@ class MainActivity : AppCompatActivity() {
         navigationView.setupWithNavController(navController)
         bottomNav.setupWithNavController(navController)
 
+        val offlineStatusBar = findViewById<ComposeView>(R.id.offline_status_bar)
+        offlineStatusBar?.setContent {
+            OfflineStatusBanner(networkObserver)
+        }
+
         initializeDrawerLangButtons(navigationView)
         handleSearchIntent(intent)
     }
@@ -92,6 +108,12 @@ class MainActivity : AppCompatActivity() {
                 e.printStackTrace()
             }
             intent.removeExtra("SEARCH_SOIL_ON_MAP")
+
+            val navHostFragment = supportFragmentManager.findFragmentById(R.id.nav_host_fragment)
+            val currentFragment = navHostFragment?.childFragmentManager?.fragments?.firstOrNull()
+            if (currentFragment is csm.czechsoilmap.ui.home.HomeFragment) {
+                currentFragment.triggerPendingSearch()
+            }
         }
     }
 
@@ -210,5 +232,13 @@ class MainActivity : AppCompatActivity() {
             startActivity(refresh)
             finish()
         }
+    }
+}
+
+@androidx.compose.runtime.Composable
+private fun OfflineStatusBanner(networkObserver: NetworkObserver) {
+    CSMTheme {
+        val status by networkObserver.networkStatus.collectAsState(initial = NetworkStatus.Available)
+        OfflineStatusBar(isOffline = status == NetworkStatus.Unavailable)
     }
 }
