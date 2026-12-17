@@ -10,7 +10,9 @@
         *{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}#map{background:#e3e8e5;z-index:0}.leaflet-control-attribution{font-size:9px!important}
         .toolbar{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}.toolbar>*{pointer-events:auto}
         button,select,input,textarea{font:inherit}button,select{background:#fff;color:#20302f;border:1px solid #b9c8c2;border-radius:9px;min-height:39px;padding:7px 11px;box-shadow:0 2px 7px #0001;font-size:13px}button{cursor:pointer}button:disabled{opacity:.5}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button.active{background:#d4e9e2;border-color:#126b59}button.danger{color:#a22f2a}
-        .panel{position:fixed;z-index:1150;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-height:min(74vh,700px);overflow-y:auto;display:none;padding:15px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 33px #0003}.panel.show{display:block}
+        .panel{position:fixed;z-index:1150;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-height:min(75vh,650px);overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;display:none;padding:15px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 32px #0004}
+        .panel.show{display:block}
+        .panel *{touch-action:pan-y}
         .panel h2{font-size:18px;margin:0 30px 9px 0}.panel h3{font-size:15px;margin:15px 0 7px}.panel h4{font-size:13px;margin:12px 0 4px}.panel p{line-height:1.42;font-size:13px;margin:7px 0}.panel .close{position:absolute;top:7px;right:7px;font-size:20px;border:0;box-shadow:none;background:transparent}.panel label{font-size:13px}
         .bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}.bar>*{flex:none}label.check{display:flex;gap:7px;align-items:center;margin:8px 0}label.check input{width:17px;height:17px}
         .frow{display:grid;grid-template-columns: minmax(95px,36%) 1fr;gap:8px;align-items:center;margin:6px 0}.frow input,.frow select,.frow textarea{width:100%;min-width:0;border:1px solid #bac9c4;background:#fff;border-radius:7px;padding:8px;font-size:14px}.frow textarea{min-height:64px}
@@ -46,7 +48,6 @@
     <button id="trackBtn">Transect</button>
     <button id="recordsBtn">Records</button>
     <button id="legendBtn">Legend</button>
-    <button id="langBtn" title="Switch language">CS 🇨🇿</button>
 </div>
 <div id="status" role="status"></div>
 <div id="hint"><span id="hintText">Tap the map to inspect soil, geology and terrain.</span></div>
@@ -504,7 +505,25 @@
     if($('israelSoilOn')) $('israelSoilOn').onchange=()=>{layerOn($('israelSoilOn'),IsraelSoilTiles);if($('israelSoilOn').checked)flyToIsrael()};
     $('opacity').oninput=()=>{const a=Number($('opacity').value)/100;for(const layer of [SoilTiles,GeolTiles,IsraelGeolTiles,IsraelSoilTiles,reliefLayer])if(layer)layer.setOpacity(a)};
     $('relief').onchange=()=>{if(reliefLayer)map.removeLayer(reliefLayer);const fn=$('relief').value;reliefLayer=fn?new DmrTiles(fn,{opacity:Number($('opacity').value)/100,maxZoom:19,maxNativeZoom:16,minZoom:8,attribution:'© <a href="https://ags.cuzk.cz/opendata/" target="_blank" rel="noopener">ČÚZK</a>, DMR 5G (CC BY 4.0)'}).addTo(map):null;if(reliefLayer)reliefLayer.on('tileerror',()=>notify(t.dmrErr,5200))};
-    function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));if(id)$(id).classList.add('show')}document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show(null));
+    function setupPanels(){
+        document.querySelectorAll('.panel').forEach(p=>{
+            L.DomEvent.disableScrollPropagation(p);
+            L.DomEvent.disableClickPropagation(p);
+        });
+    }
+    setupPanels();
+
+    function show(id){
+        document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+        if(id){
+            const el=$(id);
+            if(el){
+                el.classList.add('show');
+                setupPanels();
+            }
+        }
+    }
+    document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>show(null));
     $('layersBtn').onclick=()=>show('layersPanel');
     if($('legendBtn')) {
         $('legendBtn').onclick=()=>{
@@ -559,8 +578,8 @@
     function rowsError(txt){return '<p class="error">'+esc(txt)+'</p>'}
     let requestSerial=0,active=null,lastGPS=null,gpsWatcher=null,gpsMarker=null,gpsAccuracyCircle=null,trackMode=null,liveCoords=[],liveLine=null,pendingPhotos=[];
 
-    async function queryRemote(url){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(url,{signal:ctrl.signal,mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);const x=await r.json();if(x.error)throw Error(x.error.message||'ArcGIS');return x}catch(e){return await jsonp(url)}finally{clearTimeout(timer)}}
-    let cbIndex=0;function jsonp(url){return new Promise((resolve,reject)=>{const cb='SoilFieldJSONP_'+(++cbIndex),script=document.createElement('script');let done=false;const finish=(ok,v)=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();ok?resolve(v):reject(v)};const timer=setTimeout(()=>finish(false,Error('timeout')),10000);window[cb]=v=>finish(true,v);script.onerror=()=>finish(false,Error('script blocked'));script.src=url+'&callback='+cb;document.head.appendChild(script)})}
+    async function queryRemote(url){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),3500);try{const r=await fetch(url,{signal:ctrl.signal,mode:'cors'});if(!r.ok)throw Error('HTTP '+r.status);const x=await r.json();if(x.error)throw Error(x.error.message||'ArcGIS');return x}catch(e){return await jsonp(url)}finally{clearTimeout(timer)}}
+    let cbIndex=0;function jsonp(url){return new Promise((resolve,reject)=>{const cb='SoilFieldJSONP_'+(++cbIndex),script=document.createElement('script');let done=false;const finish=(ok,v)=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();ok?resolve(v):reject(v)};const timer=setTimeout(()=>finish(false,Error('timeout')),3500);window[cb]=v=>finish(true,v);script.onerror=()=>finish(false,Error('script blocked'));script.src=url+'&callback='+cb;document.head.appendChild(script)})}
     function makeQuery(service,id,lat,lon,fields){const q=new URLSearchParams({f:'json',geometry:lon.toFixed(8)+','+lat.toFixed(8),geometryType:'esriGeometryPoint',inSR:'4326',spatialRel:'esriSpatialRelIntersects',outFields:fields.join(','),returnGeometry:'false'});return service+'/'+id+'/query?'+q.toString()}
     async function queryFeature(service,id,lat,lon,fields){const x=await queryRemote(makeQuery(service,id,lat,lon,fields));if(x.error)throw Error(x.error.message);return x.features?.[0]?.attributes||null}
     function getValue(sample){const raw=String(sample?.value??'').trim();if(!raw||raw.toLowerCase()==='nodata'||raw.toLowerCase()==='null')return null;const n=Number(raw.split(',')[0]);return Number.isFinite(n)&&n>-500&&n<4000?n:null}
@@ -826,11 +845,21 @@
             h+=kv(isCs?'Nadmořská výška':'Elevation',a.z===null?(isCs?'Nedostupná':'Unavailable'):a.z.toFixed(1)+' m') + kv(isCs?'Odhad sklonu svahu':'Estimated terrain slope',a.slope===null?null:a.slope.toFixed(1)+'° '+(isCs?'(odhad přes 40 m)':'(estimate over 40 m)')) + kv(isCs?'Výškový systém':'Vertical datum', a.valueSystem);
         }else h+='<p class="muted">'+(isCs?'Nadmořská výška není k dispozici.':'Elevation is unavailable.')+'</p>';
         h+='<p class="tiny muted">'+(isCs?'Mapové údaje představují regionální model, nikoliv ověřenou vlastnost konkrétního půdního profilu. Údaje terénní dokumentace se ukládají samostatně.':'Map attributes represent regional-scale interpretations, not field-verified properties of a specific soil profile. Field observations are stored separately.')+'</p>';
+
+        const panel = $('inspectPanel');
+        const savedScroll = panel ? panel.scrollTop : 0;
+
         $('inspectInfo').innerHTML=h;
 
-        if(window.CSMSoilProfile&&typeof window.CSMSoilProfile.mount==='function'){
+        if (panel) {
+            if (savedScroll > 0) panel.scrollTop = savedScroll;
+            L.DomEvent.disableScrollPropagation(panel);
+            L.DomEvent.disableClickPropagation(panel);
+        }
+
+        if(sections.soil?.data && window.CSMSoilProfile && typeof window.CSMSoilProfile.mount==='function'){
             const c=$('soilProfileContainer');
-            if(c)window.CSMSoilProfile.mount(c,sections.soil?.data||null,{lang:currentLang,onCuesSelected:function(txt){const el=$('fieldNote');if(el){const curr=el.value;el.value=curr?curr+'\n\n'+txt:txt}}});
+            if(c)window.CSMSoilProfile.mount(c,sections.soil.data,{lang:currentLang,onCuesSelected:function(txt){const el=$('fieldNote');if(el){const curr=el.value;el.value=curr?curr+'\n\n'+txt:txt}}});
         }
     }
 
@@ -850,6 +879,16 @@
     function setMarker(lat,lon){if(currentMarker)map.removeLayer(currentMarker);currentMarker=L.circleMarker([lat,lon],{radius:7,color:'#20302f',fillColor:'#f55a32',weight:2,fillOpacity:1}).addTo(map)}
     function resetField(){for(const id of ['sampleId','fieldSoil','fieldNote'])$(id).value='';$('fieldMoisture').value='';$('horizons').innerHTML='';pendingPhotos=[];$('photoInput').value='';$('pendingPhotoInfo').textContent='';addHorizon()}
 
+    let inspectRenderPending=false;
+    function scheduleRenderInspect(){
+        if(inspectRenderPending)return;
+        inspectRenderPending=true;
+        requestAnimationFrame(()=>{
+            inspectRenderPending=false;
+            renderInspect();
+        });
+    }
+
     async function inspect(lat,lon,source='map'){
         currentLang = detectLang();
         t = I18N[currentLang] || I18N.cs;
@@ -858,7 +897,7 @@
         sections={soil:{loading:true},geol:{loading:true},terrain:{loading:true}};
         setMarker(lat,lon);
         show('inspectPanel');
-        renderInspect();
+        scheduleRenderInspect();
         const seq=++requestSerial;
         const isCzech = (lat >= 48.5 && lat <= 51.2 && lon >= 12.0 && lon <= 19.0);
 
@@ -876,7 +915,7 @@
 
         const reqs = [['soil', soilPromise], ['geol', geolPromise], ['terrain', terrainPromise]];
         for(const [kind,promise] of reqs){
-            Promise.resolve(promise).then(data=>{if(seq!==requestSerial)return;sections[kind]={data};if(active)active[kind]=data;renderInspect()}).catch(e=>{if(seq!==requestSerial)return;sections[kind]={error:e.message||(currentLang==='cs'?'Chyba služby':'Service error')};renderInspect()});
+            Promise.resolve(promise).then(data=>{if(seq!==requestSerial)return;sections[kind]={data};if(active)active[kind]=data;scheduleRenderInspect();}).catch(e=>{if(seq!==requestSerial)return;sections[kind]={error:e.message||(currentLang==='cs'?'Chyba služby':'Service error')};scheduleRenderInspect();});
         }
     }
 
@@ -1052,6 +1091,13 @@
         $('hintText').textContent=trackMode==='manual'?(currentLang==='cs'?'Klepnutím do mapy přidáváte vrcholy.':'Tap the map to add transect vertices.'):t.hintText;
     }
 
+    window.updateNativeTrackPoints = function(coordsArray) {
+        if (trackMode === 'gps' && Array.isArray(coordsArray) && coordsArray.length > 0) {
+            liveCoords = coordsArray;
+            renderLiveTrack();
+        }
+    };
+
     function beginTrack(mode){
         trackMode=mode;
         liveCoords=[];
@@ -1060,8 +1106,12 @@
         renderLiveTrack();
         show('trackPanel');
         if(mode==='gps'){
-            startGPS();
-            notify(currentLang==='cs'?'GPS transekt: zaznamenává se pohyb ≥5 m při přesnosti ≤30 m.':'GPS transect: record movement of ≥5 m when reported accuracy is ≤30 m.');
+            if(window.AndroidBridge && typeof window.AndroidBridge.startBackgroundTracking === 'function'){
+                window.AndroidBridge.startBackgroundTracking($('trackName').value || 'Transekt');
+            } else {
+                startGPS();
+            }
+            notify(currentLang==='cs'?'GPS transekt: na pozadí probíhá záznam pohybu.':'GPS transect: background location recording active.');
         }
     }
 
@@ -1069,7 +1119,12 @@
     $('manualTrack').onclick=()=>beginTrack('manual');
     $('gpsTrack').onclick=()=>beginTrack('gps');
     $('undoVertex').onclick=()=>{if(liveCoords.length){liveCoords.pop();renderLiveTrack()}};
-    $('cancelTrack').onclick=()=>{trackMode=null;liveCoords=[];if(liveLine){map.removeLayer(liveLine);liveLine=null}renderLiveTrack();show(null)};
+    $('cancelTrack').onclick=()=>{
+        if(trackMode==='gps' && window.AndroidBridge && typeof window.AndroidBridge.stopBackgroundTracking === 'function'){
+            window.AndroidBridge.stopBackgroundTracking();
+        }
+        trackMode=null;liveCoords=[];if(liveLine){map.removeLayer(liveLine);liveLine=null}renderLiveTrack();show(null);
+    };
 
     function sampleProfile(coords){
         const q=new URLSearchParams({f:'json',geometryType:'esriGeometryPolyline',geometry:JSON.stringify({paths:[coords],spatialReference:{wkid:4326}}),sampleCount:String(Math.min(80,Math.max(12,Math.ceil(trackLength(coords)/30)))),returnFirstValueOnly:'true'});
@@ -1098,6 +1153,15 @@
     }
 
     $('stopTrack').onclick=async()=>{
+        if(trackMode==='gps' && window.AndroidBridge && typeof window.AndroidBridge.stopBackgroundTracking === 'function'){
+            try {
+                const nativeJson = window.AndroidBridge.stopBackgroundTracking();
+                const pts = JSON.parse(nativeJson);
+                if(Array.isArray(pts) && pts.length > 0){
+                    liveCoords = pts;
+                }
+            } catch(e){ console.error(e); }
+        }
         if(liveCoords.length<2){notify(t.transectRequires2);return}
         const coords=liveCoords.map(x=>x.slice()),tr={id:uuid(),name:$('trackName').value.trim()||t.transectFallback,mode:trackMode||'manual',time:new Date().toISOString(),coords,length_m:trackLength(coords),profile:[],profileError:null};
         trackMode=null;renderLiveTrack();

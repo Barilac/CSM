@@ -3,6 +3,7 @@ package csm.czechsoilmap.ui.home
 import android.Manifest
 import android.content.ContentValues
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -80,6 +81,28 @@ class HomeFragment : Fragment() {
         checkLocationPermission()
         setupBackPressHandler()
         setupFabControls()
+        observeTransectService()
+    }
+
+    private fun observeTransectService() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            csm.czechsoilmap.service.TransectTrackingService.trackState.collect { points ->
+                if (points.isNotEmpty()) {
+                    val jsonArray = org.json.JSONArray()
+                    for (p in points) {
+                        val pt = org.json.JSONArray()
+                        pt.put(p.longitude)
+                        pt.put(p.latitude)
+                        jsonArray.put(pt)
+                    }
+                    val jsonStr = jsonArray.toString()
+                    _binding?.activityMainWebview?.evaluateJavascript(
+                        "if (window.updateNativeTrackPoints) { window.updateNativeTrackPoints($jsonStr); }",
+                        null
+                    )
+                }
+            }
+        }
     }
 
     private fun setupFabControls() {
@@ -117,6 +140,7 @@ class HomeFragment : Fragment() {
         webSettings.setGeolocationEnabled(true)
         webSettings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         webSettings.allowFileAccess = true
+        webSettings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
         webSettings.userAgentString = "CzechSoilMap/0.5 (Android; https://humanearthlab.eu/)"
 
         val assetLoader = WebViewAssetLoader.Builder()
@@ -302,6 +326,39 @@ class HomeFragment : Fragment() {
     inner class AndroidBridge {
         @JavascriptInterface
         fun getLanguage(): String = getAppLanguage()
+
+        @JavascriptInterface
+        fun startBackgroundTracking(trackName: String) {
+            val ctx = context ?: return
+            val intent = Intent(ctx, csm.czechsoilmap.service.TransectTrackingService::class.java).apply {
+                action = csm.czechsoilmap.service.TransectTrackingService.ACTION_START
+                putExtra(csm.czechsoilmap.service.TransectTrackingService.EXTRA_TRACK_NAME, trackName)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                ctx.startForegroundService(intent)
+            } else {
+                ctx.startService(intent)
+            }
+        }
+
+        @JavascriptInterface
+        fun stopBackgroundTracking(): String {
+            val ctx = context ?: return "[]"
+            val points = csm.czechsoilmap.service.TransectTrackingService.activePoints()
+            val intent = Intent(ctx, csm.czechsoilmap.service.TransectTrackingService::class.java).apply {
+                action = csm.czechsoilmap.service.TransectTrackingService.ACTION_STOP
+            }
+            ctx.startService(intent)
+
+            val jsonArray = org.json.JSONArray()
+            for (p in points) {
+                val ptObj = org.json.JSONArray()
+                ptObj.put(p.longitude)
+                ptObj.put(p.latitude)
+                jsonArray.put(ptObj)
+            }
+            return jsonArray.toString()
+        }
 
         @JavascriptInterface
         fun setLanguage(lang: String) {

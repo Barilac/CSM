@@ -23,9 +23,33 @@ Public distribution prepared for **Human Earth Lab** ([humanearthlab.eu](https:/
 ## 🛠️ Tech Stack & Architecture
 
 * **Language**: Kotlin 1.8+ / Android SDK 34 (Target SDK 34, Min SDK 28)
-* **Architecture**: Modern Android Architecture Components (ViewBinding, Navigation Component, ViewModel, Fragment, Edge-to-Edge WindowInsets)
-* **Map Engine**: Android WebView + Leaflet.js 1.9.4 (ArcGIS REST & OpenStreetMap tile services with CORS headers)
-* **Local Storage**: IndexedDB (photos) + LocalStorage / Backup JSON (field points, transects, & full backup serialization)
+* **Architecture**: Modern Android Architecture Components, Hilt DI, Room Database, StateFlow & Coroutines.
+* **UI Framework**: Transitioning to 100% Jetpack Compose & Material 3 (Single Activity Architecture).
+* **Map Engine**: MapLibre Native SDK migration in progress (currently Android WebView + Leaflet.js with OkHttp caching, migrating to `org.maplibre.gl:android-sdk` for native vector tiles, 3D terrain mesh & MBTiles).
+* **Local Storage**: Room DB (field points, transects, photos) + TileCacheManager (OkHttp offline caching) + IndexedDB/Backup JSON.
+
+---
+
+## 🚀 Modernization Roadmap (Dlouhodobý plán rozvoje)
+
+* 🎨 **Phase 1: 100% Jetpack Compose & Material 3 UI Migration**
+  - [ ] Refactor remaining XML layout fragments (`AcknowledgmentFragment`, `LicenseFragment`, `PrivacyFragment`, `DataSourcesFragment`) to Compose.
+  - [ ] Migrate `DetailActivity` to `SoilDetailScreen` in Compose within `MainActivity` single activity scope.
+  - [ ] Adopt Material 3 NavigationBar, NavigationRail, and Dynamic Color themes.
+
+* 📦 **Phase 2: Enhanced Offline Data & WorkManager Sync**
+  - [ ] Implement `OfflineRegionManager` for BBOX offline map downloads.
+  - [ ] Add `WorkManager` for background data backup and cloud synchronization.
+  - [ ] Expand export formats to GeoPackage (`.gpkg`), Shapefile (`.shp`), and KMZ.
+
+* 🗺️ **Phase 3: Native MapLibre SDK Integration**
+  - [ ] Integrate `org.maplibre.gl:android-sdk` to replace WebView Leaflet mapping engine.
+  - [ ] Implement native 3D terrain mesh rendering (DEM / DMR 5G).
+  - [ ] Add support for Vector Tiles (`.pbf`) and offline MBTiles packages.
+
+* 🔬 **Phase 4: Advanced Pedological & Agro-GIS Tools**
+  - [ ] Soil profile deterministic wizard & Munsell color camera assistant.
+  - [ ] RÚIAN parcel lookup & BPEJ / LPIS registry integration.
 
 ---
 
